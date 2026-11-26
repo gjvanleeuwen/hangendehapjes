@@ -291,6 +291,7 @@ export const en: Translations = {
 			bruidstaart: 'Classic wedding cake',
 			millefeuille: 'Italian millefeuille',
 			tiramisuTaart: 'Tiramisu cake',
+			sweettable: 'Sweet table',
 			anders: 'Something else',
 			andersNote: 'Made to measure'
 		},

@@ -184,6 +184,13 @@
 				image: italiaansImg ? { src: italiaansImg } : undefined
 			},
 			{
+				key: 'sweettable',
+				serviceType: 'taart',
+				label: t.contact.options.sweettable,
+				group: taarten,
+				image: { src: '/images/noa_sweets_tafel.jpeg' }
+			},
+			{
 				key: 'anders',
 				serviceType: 'anders',
 				label: t.contact.options.anders,
@@ -192,8 +199,12 @@
 		];
 	});
 	// Blog pages offer only the cards that fit the post, in the order given.
+	// Without a list (homepage) the sweettable stays out: it's an add-on to a cake,
+	// and the six-column grid there is sized for six cards.
 	const choiceCards = $derived(
-		cards ? cards.flatMap((key) => allCards.filter((c) => c.key === key)) : allCards
+		cards
+			? cards.flatMap((key) => allCards.filter((c) => c.key === key))
+			: allCards.filter((c) => c.key !== 'sweettable')
 	);
 
 	const selectedChoice = $derived(choiceCards.find((c) => c.key === choiceKey) ?? null);
@@ -434,16 +445,21 @@
 			{#if step === 1}
 				<fieldset class="space-y-3">
 					<legend class="mb-2 text-sm font-medium">{t.contact.labels.serviceType}</legend>
+					<!-- Blog lists: one row from md up. At least 5 columns, so short lists (2-3 cards)
+					     keep small cards, and 5 cards never leave a lonely "anders" on a second row. -->
 					<div
 						class={cn(
 							'grid grid-cols-2 gap-2',
-							cards ? 'md:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]' : 'md:grid-cols-6'
+							cards ? 'md:grid-cols-[repeat(var(--cols),minmax(0,1fr))]' : 'md:grid-cols-6'
 						)}
+						style:--cols={Math.max(choiceCards.length, 5)}
 					>
 						{#each choiceCards as card (card.key)}
 							<label
 								class={cn(
 									'flex cursor-pointer items-center overflow-hidden rounded-lg border bg-card text-left transition-colors md:flex-col md:items-stretch',
+									// Odd count on the 2-column mobile grid: let the last card fill the row.
+									'odd:last:col-span-2 md:odd:last:col-span-1',
 									choiceKey === card.key
 										? 'border-primary ring-2 ring-primary'
 										: 'border-input hover:border-primary/50',

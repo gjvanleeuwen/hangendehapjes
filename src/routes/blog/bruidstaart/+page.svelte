@@ -18,6 +18,7 @@
 	import BlogContactForm from '$lib/blog/BlogContactForm.svelte';
 	import BlogTopCta from '$lib/blog/BlogTopCta.svelte';
 	import { trackInView } from '$lib/inView';
+	import HeartIcon from '@lucide/svelte/icons/heart';
 
 	const headline = 'Klassieke bruidstaart bestellen, helemaal op maat';
 	const title = 'Klassieke bruidstaart bestellen: op maat en eerst proeven';
@@ -95,13 +96,19 @@
 			id: 'bruidstaart-aantal-etages',
 			question: 'Hoeveel etages heb ik nodig voor mijn aantal gasten?',
 			answer:
-				'We maken klassieke bruidstaarten vanaf 25 personen. Onder de 50 gasten worden dat vaak twee etages, vanaf 50 personen kan het ook in drie. We passen de breedte en hoogte van de lagen aan op basis van het aantal personen. In ons gesprek bespreken we altijd even de wensen van hoe groot jullie de taart willen hebben. Voor elke laag kan je een andere smaak kiezen.'
+				'We maken klassieke bruidstaarten vanaf 25 personen. Onder de 50 gasten worden dat vaak twee etages, vanaf 50 personen kan het ook in drie. We passen de breedte en hoogte van de lagen aan op basis van het aantal personen. In ons gesprek bespreken we altijd even de wensen van hoe groot jullie de taart willen hebben. Voor elke laag kan je een andere smaak kiezen. We maken de taart altijd iets groter dan nodig zodat je niet te kort komt bij een ongeluk of snijverlies.'
 		},
 		{
 			id: 'bruidstaart-proeven',
 			question: 'Kunnen we de bruidstaart eerst proeven?',
 			answer:
 				'Ja, proeven hoort bij het bestellen: zo kiezen jullie de smaken. Je proeft alle zes smaken en kiest per laag wat je wilt. Bestel je daarna de taart, dan zit de proeverij bij de prijs in. Zie je ervan af, dan rekenen we €35.'
+		},
+		{
+			id: 'bruidstaart-sweets',
+			question: 'Maken jullie ook sweettables of kunnen we extra gebak bestellen?',
+			answer:
+				"Ja, wij maken ook verscheidene sweets als tartelletes, cookies, brownies en cupcakes. Je kan de gewenste hoeveelheid porties zelf verdelen tussen de bruidstaart en sweets zoals je zelf wilt. Sommige paren nemen een kleinere taart en vullen die aan met sweets of nemen juist extra zodat elke gast 2 dingen kan proeven. Sweets kosten zo'n €6 tot €8 per portie, afhankelijk van de keuze."
 		},
 		{
 			id: 'bruidstaart-bloemen',
@@ -113,7 +120,7 @@
 			id: 'bruidstaart-hoog-stevig',
 			question: 'Blijft een bruidstaart wel stevig staan, ook buiten?',
 			answer:
-				'Ja. Een klassieke bruidstaart bouwen we op met een stevige interne constructie, zodat de etages elkaar dragen en de taart strak blijft staan. Charlotte heeft veel patisserie-ervaring en bakte al talloze taarten zelfs met een buitentemperatuur van 40 graden. Op een warme trouwdag hebben we alleen een koel hoekje nodig om hem op te bouwen.'
+				'Ja. Een klassieke bruidstaart bouwen we op met een stevige interne constructie, zodat de etages elkaar dragen en de taart strak blijft staan. Zelfs met buitentemperaturen van 40 graden hebben wij bruidstaarten geleverd, we got you.'
 		},
 		{
 			id: 'bruidstaart-bezorgen',
@@ -125,23 +132,86 @@
 			id: 'bruidstaart-allergies',
 			question: 'Hebben jullie opties voor allergieën of dieetwensen?',
 			answer:
-				'Ja, geef allergieën en dieetwensen altijd vooraf door. Een klassieke bruidstaart bevat standaard gluten, lactose en ei. Afhankelijk van de smaak kunnen daar noten, chocolade of fruit bij komen. We kunnen losse alternatieven meenemen voor gasten die vegan eten of een complexe allergie hebben. De taart zelf passen we alleen aan als iedereen dezelfde aangepaste receptuur krijgt. Voor strenge allergieën kunnen we geen volledig kruisbesmettingsvrije productie garanderen.'
+				'Ja, geef allergieën en dieetwensen altijd vooraf door. Een klassieke bruidstaart bevat standaard gluten, lactose en ei. Afhankelijk van de smaak kunnen daar noten, chocolade of fruit bij komen. We kunnen losse alternatieven meenemen voor gasten die vegan eten of een complexe allergie hebben, zoals vegan en glutenvrije carrot cupcakes of glutenvrije merengue schuimpjes. De taart zelf passen we alleen aan als iedereen dezelfde aangepaste receptuur krijgt. Voor strenge allergieën kunnen we geen volledig kruisbesmettingsvrije productie garanderen.'
 		},
 		BLOG_FAQS_NL.leadtime
 	];
 
 	const faqJsonLd = buildFaqJsonLd(faqList, { id: canonical + '#faq' });
 
-	/** Indicative sizes from the facts above: 2 tiers from 25 guests, 3 possible from 50. */
-	const GUEST_ROWS = [
-		{ guests: 25, tiers: '2' },
-		{ guests: 50, tiers: '2 of 3' },
-		{ guests: 75, tiers: '2 of 3' },
-		{ guests: 100, tiers: '2 of 3' }
+	/** Sweets for 2027, ordered per batch. Add-on next to (or partly instead of) the cake. */
+	/** A plain flavour, or one with a "favoriet" sticker: whose favourite it is. */
+	type FavouriteOf = 'gijs' | 'charlotte' | 'beide';
+	type SweetItem = string | { name: string; favourite: FavouriteOf };
+	const FAVOURITE_STICKER: Record<FavouriteOf, { label: string; class: string }> = {
+		gijs: { label: 'Favoriet van Gijs', class: 'bg-(--brand-teal)' },
+		charlotte: { label: 'Favoriet van Charlotte', class: 'bg-(--brand-magenta)' },
+		beide: { label: 'Onze favoriet', class: 'bg-(--brand-amaranth)' }
+	};
+	const SWEETS: { name: string; unit: number; note?: string; items: SweetItem[] }[] = [
+		{
+			name: 'Cookies',
+			unit: 10,
+			items: [
+				'Nutella churro cookie',
+				'Red velvet cookie',
+				{ name: 'Mango witte chocolade cookie', favourite: 'gijs' },
+				'Triple chocolate cookie'
+			]
+		},
+		{
+			name: 'Brownies',
+			unit: 20,
+			items: [
+				{ name: 'Brownie melk en pure chocolade', favourite: 'charlotte' },
+				'Blondie witte chocola met pistache en framboos'
+			]
+		},
+		{
+			name: 'Cupcakes of plakken',
+			unit: 12,
+			items: [
+				'Carrot cake (vegan en glutenvrij)',
+				'Banaan karamel',
+				'Of in een van de bruidstaartsmaken hierboven'
+			]
+		},
+		{
+			name: 'Crumble bars',
+			unit: 15,
+			note: 'vegan mogelijk',
+			items: [{ name: 'Appel', favourite: 'beide' }, 'Bosvruchten']
+		},
+		{
+			name: 'Merengue schuimpjes',
+			unit: 30,
+			note: 'glutenvrij',
+			items: []
+		},
+		{
+			name: 'Tartelettes',
+			unit: 30,
+			items: ['Chocolade framboos', 'Citroen merengue']
+		}
 	];
 
-	/** Rounded to €5, written like the rest of the site: €1.150 (no space after €). */
-	const formatEur = (value: number) => '€' + (Math.round(value / 5) * 5).toLocaleString('nl-NL');
+	const SWEETS_PHOTOS = [
+		{
+			src: '/images/noa_red_velvet_cookies.jpeg',
+			alt: 'Red velvet cookies met witte chocolade op een taartplateau',
+			caption: 'Red velvet cookies'
+		},
+		{
+			src: '/images/noa_brownies.jpeg',
+			alt: 'Stapel chocolade brownies op een glazen schaal',
+			caption: 'Brownies'
+		},
+		{
+			src: '/images/noa_bananencake.jpeg',
+			alt: 'Plakken bananencake met karamelcrème op een glazen schaal',
+			caption: 'Bananencake met karamel'
+		}
+	];
 
 	const articleJsonLdHtml = jsonLdScript(articleJsonLd);
 	const faqJsonLdHtml = jsonLdScript(faqJsonLd);
@@ -200,26 +270,24 @@
 
 			<BlogSummary reviews={nl.reviews.items} quotes={2}>
 				<li>
-					<strong>Op maat:</strong> in een online videogesprek bespreken we jullie wensen, daarna bakt
-					Charlotte de taart in jullie kleur en stijl.
+					<strong>Op maat:</strong> we bespreken jullie wensen in een videogesprek, zo kunnen we alles
+					bakken en afwerken aan de hand van jullie kleuren en stijlkeuzes.
 				</li>
 				<li>
-					<strong>6 smaken:</strong> per laag te kiezen na een proeverij. Bestel je de taart, dan zit
-					het proeven in de prijs, anders €35.
+					<strong>6 smaken:</strong> per laag te kiezen, eerst proeven met een proefdoosje.
 				</li>
 				<li>
-					<strong>Formaat:</strong> vanaf 25 personen in twee etages, vanaf 50 personen ook in drie.
+					<strong>Formaat:</strong> vanaf 25 personen, in twee of drie etages.
 				</li>
 				<li>
-					<strong>Prijs:</strong> richtprijs €11,50 per persoon, excl. btw. Voor 50 gasten is dat ongeveer
-					€575. Elke taart is op maat, dus dit is een indicatie. Bezorgen is inbegrepen tot 30km vanaf
-					Hilversum, daarbuiten rekenen we extra reiskosten per km.
+					<strong>Prijs:</strong> richtprijs €11,50 per persoon, sweets €6 tot €8 per portie (excl. btw).
+					Bezorgen is inbegrepen tot 30km vanaf Hilversum.
 				</li>
 			</BlogSummary>
 
 			<BlogTopCta event="bruidstaart_klassiek" />
 
-			<figure class="mt-10 overflow-hidden rounded-xl bg-muted">
+			<figure class="relative mt-10 overflow-hidden rounded-xl bg-muted">
 				<div class="aspect-3/2">
 					<Picture
 						src="/images/bruitstaart_120_pers.jpeg"
@@ -229,7 +297,9 @@
 						class="size-full object-cover"
 					/>
 				</div>
-				<figcaption class="px-4 py-3 text-sm text-muted-foreground">
+				<figcaption
+					class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-sm text-white"
+				>
 					Deze bruidstaart was voor 120 personen.
 				</figcaption>
 			</figure>
@@ -252,54 +322,60 @@
 				>
 					<li>
 						<strong>De smaak van elke laag:</strong> Afhankelijk van de grootte kan je zo soms wel 4 smaken
-						aan je gasten serveren. Van klassiek met rood fruit of chocolade tot gezouten karamel en thee.
+						aan je gasten serveren. Van fris met citroen en blauwe bes tot chocolade hazelnoot karamel
+						of kardemom chai.
 					</li>
 					<li>
-						<strong>De afwerking:</strong> botercrème in elke kleur die je wilt, strak afgesmeerd of juist
-						rustiek, opgespoten of semi-naked. Jij bepaalt de look.
+						<strong>De afwerking:</strong> botercrème in elke kleur die je wilt, strak afgesmeerd, rustiek,
+						met een patroon of semi-naked. Jullie bepalen de look.
 					</li>
 					<li>
 						<strong>De details:</strong> verse bloemen, vers fruit, parels, een pipingtechniek of een
 						topper met speciale betekenis. Het wordt helemaal zoals je bedacht hebt.
 					</li>
 					<li>
-						<strong>Het formaat:</strong> vanaf 25 personen maken we twee etages, vanaf 50 personen kan
-						het ook in drie. Hoeveel porties erin zitten, hangt af van hoe breed de etages zijn en wij
-						zullen je helpen met het bepalen van de juiste grootte.
+						<strong>Het formaat:</strong> Je hebt vrije keuze over het aantal etages en de hoogte en breedte
+						van de taart. We helpen graag met advies over wat er goed uit ziet voor jullie aantal gasten.
+						We rekenen altijd een snijmarge mee, zodat er genoeg is, ook als er wat grotere stukken worden
+						gesneden of er wat taart verloren gaat..
 					</li>
 				</ul>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-					Charlotte bakt de taart in lagen en levert deze gestapeld af bij de locatie zodat deze
-					klaarstaat voor het aansnijmoment. Kort voor de bruiloft hebben we altijd nog even contact
-					om de bezorging en de laatste dingen kort te sluiten.
+					De taart wordt gestapeld afgeleverd bij de locatie zodat deze op tijd klaarstaat voor het
+					aansnijmoment. Kort voor de bruiloft hebben we altijd nog even contact om de bezorging en
+					de laatste elementen kort te sluiten. Zo weten we zeker dat alles perfect naar wens is.
 				</p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
-					<figure class="overflow-hidden rounded-xl bg-muted">
-						<div class="aspect-3/4">
+					<figure class="relative overflow-hidden rounded-xl bg-muted">
+						<div class="aspect-2/3">
 							<Picture
-								src="/images/bruidstaart_bloemen.jpeg"
-								alt="Klassieke bruidstaart van drie etages in witte botercrème met kleurrijke verse bloemen"
+								src="/images/noa_bruidstaart_kader.jpeg"
+								alt="Semi-naked bruidstaart van drie etages met kleurrijke verse bloemen op een boomstamschijf"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
 								class="size-full object-cover"
 							/>
 						</div>
-						<figcaption class="px-4 py-3 text-sm text-muted-foreground">
+						<figcaption
+							class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-sm text-white"
+						>
 							Voor 50 personen.
 						</figcaption>
 					</figure>
-					<figure class="overflow-hidden rounded-xl bg-muted">
-						<div class="aspect-3/4">
+					<figure class="relative overflow-hidden rounded-xl bg-muted">
+						<div class="aspect-2/3">
 							<Picture
-								src="/images/bruidstaart_orchidee.jpeg"
+								src="/images/bruidstaart_orchidee_kader.jpeg"
 								alt="Klassieke hoge bruidstaart in botercrème met witte orchideeën en parels op een houten plak"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
 								class="size-full object-cover"
 							/>
 						</div>
-						<figcaption class="px-4 py-3 text-sm text-muted-foreground">
-							Voor 75 personen.
+						<figcaption
+							class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-sm text-white"
+						>
+							Voor 85 personen.
 						</figcaption>
 					</figure>
 				</div>
@@ -310,44 +386,20 @@
 					Bruidstaart proeven: zo kiezen jullie de smaken
 				</h2>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-					Welke smaak wordt het? Dat kies je het makkelijkst door te proeven. De proeverij hoort bij
-					het bestellen van jullie taart: je proeft alle zes smaken en kiest per laag wat je wilt.
-					Bestel je daarna de taart, dan zit de proeverij bij de prijs in. Zie je ervan af, dan
-					rekenen we €35.
+					Welke smaak wordt het kan je het best bepalen door zelf te proeven. De proeverij is
+					inbegrepen bij het bestellen van jullie taart: je krijgt een proefdoosje met alle zes
+					smaken en kiest daarna voor elke laag de smaak die jullie willen. Proeven is gratis maar
+					mocht de taart bestelling toch niet doorgaan dan brengen we €35 in rekening.
+				</p>
+				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
+					Dit zijn onze smaken voor 2027:
 				</p>
 				<ul
 					class="ml-6 list-disc space-y-2 text-base leading-relaxed text-muted-foreground md:text-lg"
 				>
 					<li>
-						<strong>Smaken tijdelijk niet vermeld:</strong> Wij zijn druk bezig met receptontwikkeling
-						van onze nieuwe smaken. Hierdoor hebben wij tijdelijk geen smaken op de website staan. Stuur
-						ons een berichtje om een proefdoosje op te halen met de nieuwe combinaties.
-					</li>
-					<!-- <li>
-						<strong>Passie witte choco:</strong> vanille witte chocoladecake met een passievruchten-curd
+						<strong>Passievrucht witte choco:</strong> vanille witte chocoladecake gevuld met een passievruchtencurd
 						en witte chocolade ganache.
-					</li>
-					<li>
-						<strong>Red velvet:</strong> red velvet cake met een vulling van cream cheese, oreo en witte
-						chocolade drops.
-					</li>
-					<li>
-						<strong>Citroen aardbei:</strong> frisse citroencake gevuld met een vanille-mascarpone crème
-						en verse aardbeien.
-					</li>
-					<li>
-						<strong>Vanille bosbes:</strong> vanillecake met bosbessen, gevuld met lemoncurd.
-					</li>
-					<li>
-						<strong>Banaan karamel:</strong> smeuïge bananencake gevuld met een gezouten karamel en pecannoten.
-					</li>
-					<li>
-						<strong>Earl grey sinaasappel:</strong> earl grey cake gevuld met een frisse sinaasappel-mascarpone
-						crème.
-					</li>
-					<li>
-						<strong>Kardemom chai:</strong> kruidige kardemomcake gevuld met een chai spiced witte chocolade
-						ganache.
 					</li>
 					<li>
 						<strong>Tiramisu:</strong> vanillecake met een koffie-amaretto siroop, gevuld met
@@ -355,17 +407,154 @@
 						<a href="/blog/tiramisu-bruiloft" class="underline hover:text-foreground"
 							>tiramisucrème</a
 						>, lange vingers en cacao.
-					</li> -->
+					</li>
+					<li>
+						<strong>Red velvet:</strong> red velvet cake met een vulling van cream cheese, oreo en witte
+						chocolade drops.
+					</li>
+					<li>
+						<strong>Kardemom chai:</strong> kruidige kardemomcake gevuld met een chai spiced witte chocolade
+						ganache.
+					</li>
+					<li>
+						<strong>Chocolade hazelnoot karamel:</strong> chocoladecake met hazelnootjes, gevuld met een
+						knapperige hazelnootpraline en smeuïge karamelsaus.
+					</li>
+					<li>
+						<strong>Citroen blauwe bes:</strong> citroencake met blauwe bessen, gevuld met een citroen-blauwe
+						bes curd.
+					</li>
 				</ul>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Mooie combinaties of een eigen idee? We denken graag mee.
 				</p>
+				<div class="mt-6 grid gap-4 sm:grid-cols-2">
+					<figure class="relative overflow-hidden rounded-xl bg-muted">
+						<div class="aspect-2/3">
+							<Picture
+								src="/images/bruidstaart_herfst_kader.jpeg"
+								alt="Bruidstaart van drie etages in geribbelde botercrème met herfstdecoratie van paddenstoelen, pompoentjes en dennenappels"
+								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
+								loading="lazy"
+								class="size-full object-cover"
+							/>
+						</div>
+						<figcaption
+							class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-sm text-white"
+						>
+							Voor 70 personen.
+						</figcaption>
+					</figure>
+					<figure class="relative overflow-hidden rounded-xl bg-muted">
+						<div class="aspect-2/3">
+							<Picture
+								src="/images/bruidstaart_80_pers_kader.jpeg"
+								alt="Hoge bruidstaart in geribbelde witte botercrème met perzikkleurige rozen en een gouden Mr &amp; Mrs topper"
+								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
+								loading="lazy"
+								class="size-full object-cover"
+							/>
+						</div>
+						<figcaption
+							class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-sm text-white"
+						>
+							Voor 80 personen.
+						</figcaption>
+					</figure>
+				</div>
 			</section>
 
-			<BlogOtherCakes ids={['tiramisutaart', 'italiaans']} event="bruidstaart_klassiek">
-				Liever iets anders? Wij maken ook een tiramisutaart en een Italiaanse millefoglie. Echte
-				showstoppers die we ter plekke opbouwen.
+			<BlogOtherCakes
+				ids={['italiaans', 'tiramisutaart']}
+				event="bruidstaart_klassiek"
+				heading="Liever een liveshow?"
+				compact
+			>
+				Ga dan voor onze Italiaanse millefeuille of tiramisutaart. Die bouwen we ter plekke op, waar
+				jullie gasten bij staan.
 			</BlogOtherCakes>
+
+			<section
+				class="mt-12 space-y-4"
+				use:trackInView={{ event: 'blog_bruidstaart_klassiek_sweets_view' }}
+			>
+				<h2 class="font-heading text-2xl tracking-tight md:text-3xl">Maak er een sweettable van</h2>
+				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
+					Naast de bruidstaart maken we ook sweets, van cookies en brownies tot tartelettes. Samen
+					met de taart wordt dat een complete sweettable. De porties verdeel je zoals jullie willen:
+					een kleinere taart met meer sweets, of juist extra van allebei zodat niemand misgrijpt.
+					Sweets kosten zo'n €6 tot €8 per portie, afhankelijk van wat je kiest.
+				</p>
+				<figure class="relative overflow-hidden rounded-xl bg-muted">
+					<div class="aspect-3/2">
+						<Picture
+							src="/images/noa_sweets_tafel.jpeg"
+							alt="Sweettable met een bruidstaart met bloemen, red velvet cookies, brownies, bananencake en merengues"
+							sizes="(min-width: 768px) 768px, 100vw"
+							loading="lazy"
+							class="size-full object-cover"
+						/>
+					</div>
+					<figcaption
+						class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-sm text-white"
+					>
+						Voor 110 porties.
+					</figcaption>
+				</figure>
+				<div class="grid gap-6 md:grid-cols-[1fr_11rem] md:items-start">
+					<ul
+						class="ml-6 list-disc space-y-2 text-base leading-relaxed text-muted-foreground md:text-lg"
+					>
+						{#each SWEETS as group (group.name)}
+							<li>
+								<strong>{group.name}</strong>
+								(per {group.unit}{group.note ? `, ${group.note}` : ''})
+								{#if group.items.length}
+									<ul class="mt-1 ml-6 list-[circle] space-y-1">
+										{#each group.items as item (typeof item === 'string' ? item : item.name)}
+											{#if typeof item === 'string'}
+												<li>{item}</li>
+											{:else}
+												<li>
+													{item.name}
+													<span
+														class="ml-1.5 inline-flex -rotate-3 items-center gap-1 rounded-full px-2 py-0.5 align-middle text-xs font-semibold whitespace-nowrap text-white {FAVOURITE_STICKER[
+															item.favourite
+														].class}"
+													>
+														<HeartIcon class="size-3 fill-current" aria-hidden="true" />
+														{FAVOURITE_STICKER[item.favourite].label}
+													</span>
+												</li>
+											{/if}
+										{/each}
+									</ul>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+					<div class="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-1">
+						{#each SWEETS_PHOTOS as photo (photo.src)}
+							<figure class="relative overflow-hidden rounded-xl bg-muted">
+								<div class="aspect-square">
+									<Picture
+										src={photo.src}
+										alt={photo.alt}
+										sizes="(min-width: 768px) 176px, 33vw"
+										loading="lazy"
+										class="size-full object-cover"
+									/>
+								</div>
+								<figcaption
+									class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-3 pt-6 pb-2 text-xs text-white sm:text-sm"
+								>
+									{photo.caption}
+								</figcaption>
+							</figure>
+						{/each}
+					</div>
+				</div>
+			</section>
 
 			<section
 				class="mt-12 space-y-4"
@@ -378,39 +567,14 @@
 					je uitgaan van zo'n €11,50 per persoon (excl. btw). Je krijgt altijd een offerte op maat,
 					op basis van jullie moodboard en ons gesprek. Dit kan ook lager uitvallen.
 				</p>
-				<h3 class="font-heading text-xl tracking-tight">
-					Hoeveel taart voor jullie aantal gasten?
-				</h3>
-				<div class="overflow-x-auto">
-					<table class="w-full border-collapse text-sm md:text-base">
-						<thead>
-							<tr class="border-b border-border text-left">
-								<th class="py-3 pr-4 font-heading font-semibold">Gasten</th>
-								<th class="py-3 pr-4 font-heading font-semibold">Etages</th>
-								<th class="py-3 font-heading font-semibold">Indicatie, excl. btw</th>
-							</tr>
-						</thead>
-						<tbody class="text-muted-foreground">
-							{#each GUEST_ROWS as row (row.guests)}
-								<tr class="border-b border-border/60 last:border-b-0">
-									<td class="py-3 pr-4 text-foreground">{row.guests}</td>
-									<td class="py-3 pr-4">{row.tiers}</td>
-									<td class="py-3">ongeveer {formatEur(row.guests * PRICE_PER_PERSON_EUR)}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-				<p class="text-sm leading-relaxed text-muted-foreground md:text-base">
-					Dit zijn indicaties op basis van de richtprijs van €11,50 per persoon. Omdat we elke taart
-					op maat maken, hangt de echte prijs af van de breedte en hoogte van de etages, de
-					afwerking en de bloemen. In de offerte zie je precies wat jullie taart kost.
-				</p>
-				<div class="rounded-xl border border-border px-5 py-4">
-					<h3 class="font-heading text-lg tracking-tight">Klassieke bruidstaart</h3>
-					<div class="mt-2 flex items-baseline justify-between gap-3 text-sm">
+				<div class="rounded-xl bg-muted/40 px-5 py-4">
+					<div class="flex items-baseline justify-between gap-3 text-sm">
 						<span class="text-muted-foreground">Richtprijs, excl. btw</span>
 						<span class="font-medium text-foreground">€11,50 per persoon</span>
+					</div>
+					<div class="mt-1 flex items-baseline justify-between gap-3 text-sm">
+						<span class="text-muted-foreground">Sweets erbij, excl. btw</span>
+						<span class="font-medium text-foreground">€6 tot €8 per portie</span>
 					</div>
 					<p class="mt-3 text-xs leading-relaxed text-muted-foreground">
 						Bezorgen is inbegrepen. Het serveren wordt gedaan door de locatie.
@@ -427,7 +591,7 @@
 				heading="Een klassieke bruidstaart op jullie dag? Stuur ons je datum."
 				intro="Stuur ons je datum, locatie en aantal gasten. Je hoort dezelfde dag nog of we nog vrij zijn, met een voorstel erbij: een klassieke bruidstaart, een Italiaanse millefoglie, of de taart samen met live hapjes."
 				preselect="bruidstaart"
-				cards={['bruidstaart', 'millefeuille', 'tiramisu-taart', 'anders']}
+				cards={['bruidstaart', 'sweettable', 'millefeuille', 'tiramisu-taart', 'anders']}
 			/>
 
 			<BlogFaqSection

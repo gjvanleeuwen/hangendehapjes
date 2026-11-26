@@ -16,14 +16,34 @@ export const IMAGE_MANIFEST = {
 		height: 4000,
 		widths: [320, 640, 960, 1280, 1920]
 	},
+	bruidstaart_80_pers_kader: {
+		width: 2285,
+		height: 3427,
+		widths: [320, 640, 960, 1280, 1920]
+	},
 	bruidstaart_bloemen: {
 		width: 882,
 		height: 1567,
 		widths: [320, 640]
 	},
+	bruidstaart_herfst: {
+		width: 2252,
+		height: 4000,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	bruidstaart_herfst_kader: {
+		width: 2194,
+		height: 3291,
+		widths: [320, 640, 960, 1280, 1920]
+	},
 	bruidstaart_orchidee: {
 		width: 2040,
 		height: 3444,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	bruidstaart_orchidee_kader: {
+		width: 2040,
+		height: 3060,
 		widths: [320, 640, 960, 1280, 1920]
 	},
 	bruitstaart_120_pers: {
@@ -135,6 +155,46 @@ export const IMAGE_MANIFEST = {
 		width: 1600,
 		height: 1067,
 		widths: [320, 640, 960, 1280]
+	},
+	noa_aansnijden: {
+		width: 3168,
+		height: 4752,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	noa_bananencake: {
+		width: 4752,
+		height: 3168,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	noa_brownies: {
+		width: 2895,
+		height: 4342,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	noa_bruidstaart: {
+		width: 3168,
+		height: 4752,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	noa_bruidstaart_kader: {
+		width: 2628,
+		height: 3942,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	noa_red_velvet_cookies: {
+		width: 3168,
+		height: 4752,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	noa_sweets_tafel: {
+		width: 4752,
+		height: 3168,
+		widths: [320, 640, 960, 1280, 1920]
+	},
+	noa_sweets_tafel_dichtbij: {
+		width: 4434,
+		height: 2956,
+		widths: [320, 640, 960, 1280, 1920]
 	},
 	owners: {
 		width: 4100,

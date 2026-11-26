@@ -294,6 +294,7 @@ export const nl: Translations = {
 			bruidstaart: 'Klassieke bruidstaart',
 			millefeuille: 'Italiaanse millefeuille',
 			tiramisuTaart: 'Tiramisu Taart',
+			sweettable: 'Sweettable',
 			anders: 'Anders',
 			andersNote: 'Iets op maat'
 		},

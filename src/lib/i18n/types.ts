@@ -135,6 +135,8 @@ export type Translations = {
 			bruidstaart: string;
 			millefeuille: string;
 			tiramisuTaart: string;
+			/** Add-on next to a cake; only offered on pages that ask for it (not on the homepage). */
+			sweettable: string;
 			/** Sixth card: a custom request. */
 			anders: string;
 			andersNote: string;
