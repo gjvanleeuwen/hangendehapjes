@@ -50,10 +50,16 @@
 		BLOG_FAQS_NL.allergies,
 		BLOG_FAQS_NL.leadtime,
 		{
-			id: 'occasion-mix',
-			question: 'Hoeveel hapjes per persoon op een verjaardag of zakelijke borrel?',
+			id: 'occasion-verjaardag',
+			question: 'Hoeveel hapjes per persoon op een verjaardag?',
 			answer:
-				'De vuistregel van 5–7 hapjes per persoon werkt ook voor verjaardagen, zakelijke borrels en jubilea, mits de borrel een paar uur duurt. Bij een korte zakelijke receptie van 1 à 2 uur kom je vaak weg met 3 à 4 hapjes per persoon. Vervangen de hapjes op een verjaardag het diner? Reken dan op 10–15 stuks per persoon. Onze 1 à 2 porties per gast passen overal: borrel, dessert of midnight snack.'
+				"De vuistregel van 5–7 hapjes per persoon werkt ook voor een verjaardag, mits het feestje een paar uur duurt. Vervangen de hapjes op een verjaardag het diner? Reken dan op 10–15 stuks per persoon. Onze hapjes zijn groter: een portie staat gelijk aan zo'n 2 à 3 standaard hapjes, dus 1 à 2 porties per gast is vaak genoeg voor je feest."
+		},
+		{
+			id: 'occasion-mix',
+			question: 'Hoeveel hapjes per persoon op een zakelijke borrel?',
+			answer:
+				"Ook voor zakelijke borrels en jubilea werkt de vuistregel van 5–7 hapjes per persoon, als de borrel een paar uur duurt. Bij een korte zakelijke receptie van 1 à 2 uur kom je vaak weg met 3 à 4 hapjes per persoon. Onze hapjes zijn groter: een portie staat gelijk aan zo'n 2 à 3 standaard hapjes, dus 1 à 2 porties per gast is vaak genoeg voor je borrel."
 		},
 		{
 			id: 'guest-count-change',

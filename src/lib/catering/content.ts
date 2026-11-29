@@ -362,12 +362,12 @@ const WEDDING_CAKE_GALLERY_EN: CollageImage[] = [
 
 const BRUILOFT_NL: LocationContent = {
 	slug: 'bruiloft',
-	title: 'Catering bruiloft: live hapjes op locatie | Hangende Hapjes',
+	title: 'Hapjes op je bruiloft: live catering op locatie | Hangende Hapjes',
 	description:
-		'Catering voor je bruiloft: verse tiramisu en burrata-bowls, ter plekke gemaakt tussen jullie gasten door. Ook bruidstaarten. Vanaf 50 porties, vanaf €425.',
+		'Hapjes en catering voor je bruiloft: verse tiramisu en burrata-bowls, ter plekke gemaakt tussen jullie gasten door. Ook bruidstaarten. Vanaf 50 porties, vanaf €425.',
 	ogImage: 'https://hangendehapjes.nl/og-catering-bruiloft.jpg',
 	kicker: 'Bruiloft catering · live tussen jullie gasten door',
-	h1: 'Catering voor je bruiloft: hapjes die we live voor elke gast maken',
+	h1: 'Hapjes en catering voor je bruiloft, live gemaakt voor elke gast',
 	intro: [
 		'Zoeken jullie catering voor je bruiloft die meer is dan een schaal met hapjes? Wij lopen met een dienblad om de nek tussen jullie gasten door en maken voor iedere gast ter plekke een verse portie. Zoet, hartig of allebei, en als jullie willen ook de bruidstaart. Zo wordt eten gewoon een van de leuke momenten van de dag.'
 	],
@@ -385,7 +385,7 @@ const BRUILOFT_NL: LocationContent = {
 				'Wij lopen minimaal een uur tussen de gasten door, op het moment dat jullie kiezen. Dit zijn de momenten waarop bruidsparen ons het vaakst inzetten:'
 			],
 			bullets: [
-				'Receptie na de ceremonie: verse burrata-bowls bij de borrel',
+				'Receptie na de ceremonie: verse burrata-bowls als receptiehapje bij de borrel',
 				'Walking dinner: als voorgerecht of als aanvulling op de cateraar van de locatie',
 				'Dessert: tiramisu die we per gast opbouwen, in plaats van een dessertbuffet of sweet table',
 				'Taartmoment: een bruidstaart die we op locatie opbouwen',
@@ -407,7 +407,7 @@ const BRUILOFT_NL: LocationContent = {
 			]
 		},
 		{
-			heading: 'Hoeveel heb je nodig?',
+			heading: 'Hoeveel hapjes per persoon op een bruiloft?',
 			body: [
 				'Een portie van ons staat gelijk aan ongeveer 2 à 3 standaard hapjes, dus reken op 1 à 2 porties per gast. Een volledig walking dinner vervangen we niet, maar we werken graag samen met de cateraar of locatie die de basis verzorgt. Meer over hoeveelheden lees je in <strong><a href="/blog/hoeveel-hapjes-per-persoon">hoeveel hapjes per persoon</a></strong>.'
 			]
@@ -489,6 +489,12 @@ const BRUILOFT_NL: LocationContent = {
 			answer:
 				'Zeker. Je kunt beide concepten los of samen op één bruiloft boeken, bijvoorbeeld burrata bij de receptie en tiramisu als dessert. Samen krijg je ongeveer €125 korting op de vanafprijzen.'
 		},
+		{
+			id: 'bruiloft-leuke-hapjes',
+			question: 'Wat zijn leuke hapjes voor een bruiloft?',
+			answer:
+				'Hapjes die gasten niet alleen eten maar ook beleven. Onze burrata-bowls en tiramisu maken we ter plekke voor elke gast, terwijl we tussen jullie gasten door lopen. Hartig bij de receptie, zoet als dessert of als midnight snack. Zo is het hapje meteen een moment van de dag, en krijgt iedereen er een praatje bij.'
+		},
 		BLOG_FAQS_NL.allergies
 	]
 };
@@ -540,7 +546,7 @@ const BRUILOFT_EN: LocationContent = {
 			]
 		},
 		{
-			heading: 'How much do you need?',
+			heading: 'How many bites per person at a wedding?',
 			body: [
 				'One of our portions equals about 2 to 3 standard bites, so count on 1 to 2 portions per guest. We don’t replace a full walking dinner, but we’re happy to work alongside the caterer or venue that handles the main food.'
 			]
@@ -623,6 +629,12 @@ const BRUILOFT_EN: LocationContent = {
 				'Absolutely. You can book both concepts separately or together at one wedding, for example burrata at the reception and tiramisu for dessert. Together you get about €125 off the combined starting prices.'
 		},
 		{
+			id: 'bruiloft-leuke-hapjes',
+			question: 'What are fun bites for a wedding?',
+			answer:
+				'Bites your guests don’t just eat but experience. We make our burrata bowls and tiramisu on the spot for every guest, while we walk around among them. Savoury at the reception, sweet for dessert or as a midnight snack. That way the bite becomes a moment of the day, and everyone gets a chat with it.'
+		},
+		{
 			id: 'allergies',
 			question: 'Do you have options for allergies or dietary preferences?',
 			answer:
@@ -633,12 +645,12 @@ const BRUILOFT_EN: LocationContent = {
 
 const BEDRIJFSFEEST_NL: LocationContent = {
 	slug: 'bedrijfsfeest',
-	title: 'Live catering bedrijfsfeest en borrel | Hangende Hapjes',
+	title: 'Catering bedrijfsfeest en zakelijke borrel: live hapjes | Hangende Hapjes',
 	description:
 		'Catering voor je bedrijfsfeest of zakelijke borrel: verse burrata-bowls en tiramisu, live gemaakt tussen je gasten door. Vaste prijs, factuur achteraf.',
 	ogImage: 'https://hangendehapjes.nl/og-catering-bedrijfsfeest.jpg',
 	kicker: 'Zakelijk · bedrijfsfeest, borrel en events',
-	h1: 'Catering voor je bedrijfsfeest: live hapjes die mensen met elkaar laten praten',
+	h1: 'Catering voor je bedrijfsfeest of zakelijke borrel: live hapjes die mensen laten praten',
 	intro: [
 		'Organiseer je een bedrijfsfeest, personeelsfeest of zakelijke borrel? Wij lopen met een dienblad om de nek tussen je gasten door en maken voor iedereen ter plekke een verse portie. Hartig, zoet of allebei. Lekker eten, en een moment waar je collega’s en relaties het nog even over hebben.'
 	],
@@ -677,7 +689,7 @@ const BEDRIJFSFEEST_NL: LocationContent = {
 			],
 			bullets: [
 				'Kantooropeningen en jubilea',
-				'Personeelsfeesten en vrijdagmiddagborrels',
+				'Personeelsfeesten, bedrijfsborrels en vrijdagmiddagborrels',
 				'Relatie-events, recepties en netwerkborrels',
 				'Als aanvulling naast de cateraar van de locatie'
 			]
@@ -751,6 +763,12 @@ const BEDRIJFSFEEST_NL: LocationContent = {
 			answer:
 				'Een klein hoekje voor onze koelkast, en stroom en water als dat er is. Verder nemen we alles zelf mee, dus op kantoor of op de eventlocatie hoeft niemand iets voor ons te regelen.'
 		},
+		{
+			id: 'zakelijk-prijs-pp',
+			question: 'Wat kost catering voor een bedrijfsfeest per persoon?',
+			answer:
+				'Bij 50 gasten kom je op €8,50 per persoon voor tiramisu en €9 voor burrata. Bij 100 gasten zakt dat naar €6,50 en €7 per persoon. Alles exclusief btw, en het maken, serveren, servies en de afwas zitten erin. Je krijgt altijd een offerte met een vaste prijs.'
+		},
 		BLOG_FAQS_NL.leadtime
 	]
 };
@@ -801,7 +819,7 @@ const BEDRIJFSFEEST_EN: LocationContent = {
 			],
 			bullets: [
 				'Office openings and anniversaries',
-				'Staff parties and Friday afternoon drinks',
+				'Staff parties, company drinks and Friday afternoon drinks',
 				'Client events, receptions and networking drinks',
 				'Alongside the venue’s own caterer'
 			]
@@ -874,6 +892,12 @@ const BEDRIJFSFEEST_EN: LocationContent = {
 			question: 'What do you need on location?',
 			answer:
 				'A small corner for our fridge, plus power and water if available. We bring everything else ourselves, so nobody at the office or venue has to arrange anything for us.'
+		},
+		{
+			id: 'zakelijk-prijs-pp',
+			question: 'What does company party catering cost per person?',
+			answer:
+				'At 50 guests it comes to €8.50 per person for tiramisu and €9 for burrata. At 100 guests that drops to €6.50 and €7 per person. All excluding VAT, with making, serving, tableware and the washing up included. You always get a fixed-price quote.'
 		},
 		{
 			id: 'leadtime',

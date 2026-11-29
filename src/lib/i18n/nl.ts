@@ -374,6 +374,10 @@ export const nl: Translations = {
 			{
 				label: 'Klassieke bruidstaart',
 				href: '/blog/bruidstaart'
+			},
+			{
+				label: 'Alternatief voor een bruidstaart',
+				href: '/blog/alternatief-bruidstaart'
 			}
 		],
 		resourceLinks: [

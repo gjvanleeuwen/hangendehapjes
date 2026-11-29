@@ -231,6 +231,8 @@ PAGE_TARGETS: dict[str, list[str]] = {
     "blog/tiramisu-bruiloft": ["tiramisu bruiloft", "tiramisu bruidstaart", "tiramisu taart bestellen",
                                "tiramisu toren"],
     "blog/italiaanse-bruidstaart": ["italiaanse bruidstaart", "millefoglie bruidstaart", "millefoglie taart"],
+    "blog/alternatief-bruidstaart": ["alternatief bruidstaart", "alternatief voor bruidstaart",
+                                     "bruidstaart alternatief", "alternatieve bruidstaart"],
 }
 
 # --- Scoring -----------------------------------------------------------------------

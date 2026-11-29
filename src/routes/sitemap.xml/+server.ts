@@ -33,6 +33,7 @@ const urls: UrlEntry[] = [
 	{ loc: SITE_URL + '/blog/burrata-catering', priority: '0.7' },
 	{ loc: SITE_URL + '/blog/italiaanse-bruidstaart', priority: '0.7' },
 	{ loc: SITE_URL + '/blog/bruidstaart', priority: '0.7' },
+	{ loc: SITE_URL + '/blog/alternatief-bruidstaart', priority: '0.7' },
 	{ loc: SITE_URL + '/terms', priority: '0.3' }
 ];
 

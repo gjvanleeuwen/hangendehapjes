@@ -94,9 +94,9 @@
 	const faqList: BlogFaq[] = [
 		{
 			id: 'bruidstaart-aantal-etages',
-			question: 'Hoeveel etages heb ik nodig voor mijn aantal gasten?',
+			question: 'Hoe groot moet de bruidstaart zijn voor 25, 50 of 100 personen?',
 			answer:
-				'We maken klassieke bruidstaarten vanaf 25 personen. Onder de 50 gasten worden dat vaak twee etages, vanaf 50 personen kan het ook in drie. We passen de breedte en hoogte van de lagen aan op basis van het aantal personen. In ons gesprek bespreken we altijd even de wensen van hoe groot jullie de taart willen hebben. Voor elke laag kan je een andere smaak kiezen. We maken de taart altijd iets groter dan nodig zodat je niet te kort komt bij een ongeluk of snijverlies.'
+				'We maken klassieke bruidstaarten vanaf 25 personen, dus ook een kleine bruidstaart kan. Onder de 50 gasten worden dat vaak twee etages, vanaf 50 personen kan het ook in drie. Voor 100 personen of meer bouwen we hoger en breder, zoals de taart bovenaan voor 120 personen. We passen de breedte en hoogte van de lagen aan op basis van het aantal personen. In ons gesprek bespreken we altijd even de wensen van hoe groot jullie de taart willen hebben. Voor elke laag kan je een andere smaak kiezen. We maken de taart altijd iets groter dan nodig zodat je niet te kort komt bij een ongeluk of snijverlies.'
 		},
 		{
 			id: 'bruidstaart-proeven',
@@ -386,10 +386,10 @@
 					Bruidstaart proeven: zo kiezen jullie de smaken
 				</h2>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-					Welke smaak wordt het kan je het best bepalen door zelf te proeven. De proeverij is
-					inbegrepen bij het bestellen van jullie taart: je krijgt een proefdoosje met alle zes
-					smaken en kiest daarna voor elke laag de smaak die jullie willen. Proeven is gratis maar
-					mocht de taart bestelling toch niet doorgaan dan brengen we €35 in rekening.
+					Welke smaak het wordt kan je het best bepalen door zelf te proeven. De bruidstaart
+					proeverij is inbegrepen bij het bestellen van jullie taart: je krijgt een proefdoosje met
+					alle zes smaken en kiest daarna voor elke laag de smaak die jullie willen. Proeven is
+					gratis maar mocht de taart bestelling toch niet doorgaan dan brengen we €35 in rekening.
 				</p>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Dit zijn onze smaken voor 2027:
@@ -480,10 +480,14 @@
 			>
 				<h2 class="font-heading text-2xl tracking-tight md:text-3xl">Maak er een sweettable van</h2>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-					Naast de bruidstaart maken we ook sweets, van cookies en brownies tot tartelettes. Samen
+					Naast de bruidstaart maken we ook sweets en gebak, van cookies en brownies tot tartelettes. Samen
 					met de taart wordt dat een complete sweettable. De porties verdeel je zoals jullie willen:
 					een kleinere taart met meer sweets, of juist extra van allebei zodat niemand misgrijpt.
-					Sweets kosten zo'n €6 tot €8 per portie, afhankelijk van wat je kiest.
+					Sweets kosten zo'n €6 tot €8 per portie, afhankelijk van wat je kiest. Ook iets hartigs
+					voor de receptie? Kijk bij
+					<a href="/catering/bruiloft" class="underline hover:text-foreground"
+						>hapjes op je bruiloft</a
+					>.
 				</p>
 				<figure class="relative overflow-hidden rounded-xl bg-muted">
 					<div class="aspect-3/2">
@@ -564,7 +568,8 @@
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Een klassieke bruidstaart maken we helemaal op maat, dus de prijs hangt af van het aantal
 					etages, de afwerking, de bloemen en andere extra's die jullie kiezen. Als richtprijs kun
-					je uitgaan van zo'n €11,50 per persoon (excl. btw). Je krijgt altijd een offerte op maat,
+					je uitgaan van zo'n €11,50 per persoon (excl. btw). Een bruidstaart voor 50 personen kost
+					dan rond de €575, voor 100 personen rond de €1.150. Wij hanteren vaste prijzen maar je krijgt altijd een offerte op maat,
 					op basis van jullie moodboard en ons gesprek. Dit kan ook lager uitvallen.
 				</p>
 				<div class="rounded-xl bg-muted/40 px-5 py-4">

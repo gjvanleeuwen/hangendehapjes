@@ -100,6 +100,12 @@
 				'Nee, helaas leveren wij geen gebouwde tiramisu toren. Dat is een bewuste keuze: onze kracht zit in tiramisu vers op locatie opbouwen, als hangend hapje tussen de gasten of als tiramisutaart. Een toren met losse glaasjes moet je eigenlijk vooraf maken; als wij dat allemaal vers op locatie vullen, wordt het onnodig duur en omslachtig. Willen jullie de tiramisu toch in glas presenteren, dan denken we graag mee over coupes of glaswerk.'
 		},
 		{
+			id: 'tiramisu-bar',
+			question: 'Is dit een soort tiramisu bar?',
+			answer:
+				'Een beetje, maar dan lopend. Geen bar waar je gasten voor in de rij staan: we hangen het dienblad om onze nek, lopen tussen jullie gasten door en bouwen elke portie tiramisu ter plekke op. Zo komt de tiramisu bar eigenlijk naar je gasten toe.'
+		},
+		{
 			id: 'tiramisu-sjabloon',
 			question: 'Kan er iets persoonlijks op de taart?',
 			answer:
@@ -272,7 +278,10 @@
 					<p class="mt-1 text-base leading-relaxed text-muted-foreground">
 						Een tiramisu Hangend Hapje past goed tijden je receptie of als walking dinner dessert.
 						Maar onze favoriet: ruil je midnight snack in voor tiramisu! Wij dansen graag tussen je
-						gasten door en serveren een echte crowdpleaser.
+						gasten door en serveren een echte crowdpleaser. Hartig erbij bij de receptie? Kijk bij
+						<a href="/catering/bruiloft" class="underline hover:text-foreground"
+							>hapjes op je bruiloft</a
+						>.
 					</p>
 				</aside>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -439,7 +448,7 @@
 					</div>
 
 					<div class="rounded-xl border border-border px-5 py-4">
-						<h3 class="font-heading text-lg tracking-tight">Tiramisutaart</h3>
+						<h3 class="font-heading text-lg tracking-tight">Tiramisutaart bestellen</h3>
 						<table class="mt-2 w-full border-collapse text-sm">
 							<thead class="sr-only">
 								<tr>
