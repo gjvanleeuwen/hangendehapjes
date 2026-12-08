@@ -3,248 +3,575 @@ export type OptimizedImage = {
 	width: number;
 	height: number;
 	widths: number[];
+	/** Width of the JPEG fallback rendition (`<name>-<fallback>.jpg`). */
+	fallback: number;
 };
 
 export const IMAGE_MANIFEST = {
-	'02': {
-		width: 1280,
-		height: 1600,
-		widths: [320, 640, 960, 1280]
+	"02": {
+		"width": 1280,
+		"height": 1600,
+		"widths": [
+			320,
+			640,
+			960,
+			1280
+		],
+		"fallback": 1280
 	},
-	bruidstaart_80_pers: {
-		width: 3000,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"bananencake-karamelcreme": {
+		"width": 4752,
+		"height": 3168,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	bruidstaart_80_pers_kader: {
-		width: 2285,
-		height: 3427,
-		widths: [320, 640, 960, 1280, 1920]
+	"bruidstaart_80_pers": {
+		"width": 3000,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	bruidstaart_bloemen: {
-		width: 882,
-		height: 1567,
-		widths: [320, 640]
+	"bruidstaart_bloemen": {
+		"width": 882,
+		"height": 1567,
+		"widths": [
+			320,
+			640
+		],
+		"fallback": 882
 	},
-	bruidstaart_herfst: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"bruidstaart_herfst": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	bruidstaart_herfst_kader: {
-		width: 2194,
-		height: 3291,
-		widths: [320, 640, 960, 1280, 1920]
+	"bruidstaart_orchidee": {
+		"width": 2040,
+		"height": 3444,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	bruidstaart_orchidee: {
-		width: 2040,
-		height: 3444,
-		widths: [320, 640, 960, 1280, 1920]
+	"bruidstaart-aansnijden-rode-rozen": {
+		"width": 5120,
+		"height": 3413,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	bruidstaart_orchidee_kader: {
-		width: 2040,
-		height: 3060,
-		widths: [320, 640, 960, 1280, 1920]
+	"bruidstaart-botercreme-orchidee": {
+		"width": 2040,
+		"height": 3060,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	bruitstaart_120_pers: {
-		width: 5120,
-		height: 3413,
-		widths: [320, 640, 960, 1280, 1920]
+	"bruidstaart-botercreme-perzik-rozen": {
+		"width": 2285,
+		"height": 3427,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	burrata_closeup: {
-		width: 5000,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"bruidstaart-herfst-paddenstoelen": {
+		"width": 2194,
+		"height": 3291,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	burrata_trio: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"burrata_trio": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	charlotte_2: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"burrata-bowl-live-opmaken": {
+		"width": 5000,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	charlotte_3: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"burrata-bowl-prosciutto-pijnboompitten": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	charlotte_evenement: {
-		width: 2500,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"burrata-bowl-tomaat-pesto": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	charlotte_main: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"charlotte_2": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	gijs_2: {
-		width: 3000,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"charlotte_3": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	gijs_3: {
-		width: 3000,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"charlotte-gijs-hangende-hapjes": {
+		"width": 4100,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	gijs_evenement: {
-		width: 3414,
-		height: 4552,
-		widths: [320, 640, 960, 1280, 1920]
+	"charlotte-hangend-dienblad-evenement": {
+		"width": 2500,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	gijs_main: {
-		width: 3000,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"charlotte-hangend-dienblad-tussen-gasten": {
+		"width": 5000,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	'GuidoDijkstraFotografie.com-DSC07206': {
-		width: 5000,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"charlotte-hangende-hapjes": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	hero: {
-		width: 5000,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"chocolade-brownies": {
+		"width": 2895,
+		"height": 4342,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	'HH_burrata_3 (1)': {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"gijs_2": {
+		"width": 3000,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	HH_burrata_Parma: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"gijs-burrata-bowl-evenement": {
+		"width": 3414,
+		"height": 4552,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	HH_burrata_Peach: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"gijs-hangend-dienblad": {
+		"width": 3000,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	HH_burrata_T: {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"gijs-hangende-hapjes": {
+		"width": 3000,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	lage_bruidstaart: {
-		width: 3000,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"GuidoDijkstraFotografie.com-DSC07206": {
+		"width": 5000,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	millefoglie_aansnijden: {
-		width: 5000,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"HH_burrata_3 (1)": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	millefoglie_banner: {
-		width: 4400,
-		height: 2316,
-		widths: [320, 640, 960, 1280, 1920]
+	"HH_burrata_Peach": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	millefoglie_charlotte: {
-		width: 5000,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"lage_bruidstaart": {
+		"width": 3000,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	millefoglie_ons: {
-		width: 1600,
-		height: 1067,
-		widths: [320, 640, 960, 1280]
+	"millefoglie-bruidstaart-aansnijden": {
+		"width": 5000,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	noa_aansnijden: {
-		width: 3168,
-		height: 4752,
-		widths: [320, 640, 960, 1280, 1920]
+	"millefoglie-bruidstaart-charlotte-gijs": {
+		"width": 1600,
+		"height": 1067,
+		"widths": [
+			320,
+			640,
+			960,
+			1280
+		],
+		"fallback": 1600
 	},
-	noa_bananencake: {
-		width: 4752,
-		height: 3168,
-		widths: [320, 640, 960, 1280, 1920]
+	"millefoglie-bruidstaart-room-spuiten": {
+		"width": 5000,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	noa_brownies: {
-		width: 2895,
-		height: 4342,
-		widths: [320, 640, 960, 1280, 1920]
+	"millefoglie-italiaanse-bruidstaart": {
+		"width": 4400,
+		"height": 2316,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	noa_bruidstaart: {
-		width: 3168,
-		height: 4752,
-		widths: [320, 640, 960, 1280, 1920]
+	"noa_aansnijden": {
+		"width": 3168,
+		"height": 4752,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	noa_bruidstaart_kader: {
-		width: 2628,
-		height: 3942,
-		widths: [320, 640, 960, 1280, 1920]
+	"noa_bruidstaart": {
+		"width": 3168,
+		"height": 4752,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	noa_red_velvet_cookies: {
-		width: 3168,
-		height: 4752,
-		widths: [320, 640, 960, 1280, 1920]
+	"noa_sweets_tafel_dichtbij": {
+		"width": 4434,
+		"height": 2956,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	noa_sweets_tafel: {
-		width: 4752,
-		height: 3168,
-		widths: [320, 640, 960, 1280, 1920]
+	"red-velvet-cookies": {
+		"width": 3168,
+		"height": 4752,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	noa_sweets_tafel_dichtbij: {
-		width: 4434,
-		height: 2956,
-		widths: [320, 640, 960, 1280, 1920]
+	"semi-naked-bruidstaart-verse-bloemen": {
+		"width": 2628,
+		"height": 3942,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	owners: {
-		width: 4100,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"sweettable-bruiloft": {
+		"width": 4752,
+		"height": 3168,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	tiramisu_dienblad_gijs: {
-		width: 1080,
-		height: 1800,
-		widths: [320, 640, 960]
+	"tiramisu-cacao-strooien-dienblad": {
+		"width": 1080,
+		"height": 1800,
+		"widths": [
+			320,
+			640,
+			960
+		],
+		"fallback": 1080
 	},
-	tiramisu_dienblad_handen: {
-		width: 950,
-		height: 800,
-		widths: [320, 640]
+	"tiramisu-hangend-dienblad": {
+		"width": 950,
+		"height": 800,
+		"widths": [
+			320,
+			640
+		],
+		"fallback": 950
 	},
-	tiramisutaart_bruiloft_aansnijden: {
-		width: 2000,
-		height: 1333,
-		widths: [320, 640, 960, 1280, 1920]
+	"tiramisutaart-bruiloft-aansnijden": {
+		"width": 2000,
+		"height": 1333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	tiramisutaart_bruiloft_punt: {
-		width: 2000,
-		height: 1333,
-		widths: [320, 640, 960, 1280, 1920]
+	"tiramisutaart-bruiloft-punt": {
+		"width": 2000,
+		"height": 1333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	tiramisutaart_cacao: {
-		width: 5000,
-		height: 3333,
-		widths: [320, 640, 960, 1280, 1920]
+	"tiramisutaart-cacao": {
+		"width": 5000,
+		"height": 3333,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	tiramisutaart_hapje: {
-		width: 3333,
-		height: 5000,
-		widths: [320, 640, 960, 1280, 1920]
+	"tiramisutaart-hapje": {
+		"width": 3333,
+		"height": 5000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	tiramisutaart_opbouw: {
-		width: 3333,
-		height: 5000,
-		widths: [320, 640, 960, 1280, 1920]
+	"tiramisutaart-opbouw": {
+		"width": 3333,
+		"height": 5000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	},
-	'WhatsApp Image 2026-04-26 at 17.13.04': {
-		width: 1452,
-		height: 1600,
-		widths: [320, 640, 960, 1280]
+	"WhatsApp Image 2026-04-26 at 17.13.04": {
+		"width": 1452,
+		"height": 1600,
+		"widths": [
+			320,
+			640,
+			960,
+			1280
+		],
+		"fallback": 1452
 	},
-	'WhatsApp Image 2026-09-27 at 19.08.30': {
-		width: 2252,
-		height: 4000,
-		widths: [320, 640, 960, 1280, 1920]
+	"WhatsApp Image 2026-09-27 at 19.08.30": {
+		"width": 2252,
+		"height": 4000,
+		"widths": [
+			320,
+			640,
+			960,
+			1280,
+			1920
+		],
+		"fallback": 1920
 	}
 } as const satisfies Record<string, OptimizedImage>;
 

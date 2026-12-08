@@ -3,9 +3,6 @@
 	import type { Locale, Translations } from '$lib/i18n/types';
 	import {
 		BUILD_DATE,
-		CONTACT_EMAIL,
-		FACEBOOK_URL,
-		INSTAGRAM_URL,
 		OG_IMAGE_HEIGHT,
 		OG_IMAGE_PATH,
 		OG_IMAGE_WIDTH,
@@ -16,7 +13,8 @@
 		SITE_URL,
 		TIKTOK_URL
 	} from '$lib/site-config';
-	import { jsonLdScript, aggregateRatingJsonLd } from '$lib/seo';
+	import { BUSINESS_ID, jsonLdScript, aggregateRatingJsonLd, localBusinessNode } from '$lib/seo';
+	import { imageUrl } from '$lib/images';
 
 	type Props = { t: Translations; locale: Locale };
 	let { t, locale }: Props = $props();
@@ -28,7 +26,7 @@
 	const ogLocale = $derived(locale === 'nl' ? 'nl_NL' : 'en_US');
 	const ogLocaleAlt = $derived(locale === 'nl' ? 'en_US' : 'nl_NL');
 
-	const businessId = SITE_URL + '/#localbusiness';
+	const businessId = BUSINESS_ID;
 
 	// The homepage carries the overall, business-wide rating (Google Business Profile
 	// style: one score + count across all reviews). The individual product reviews
@@ -40,33 +38,9 @@
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
-				'@type': 'LocalBusiness',
-				'@id': businessId,
-				name: SITE_NAME,
+				...localBusinessNode(),
 				description: t.meta.description,
-				url: canonical,
-				image: ogImage,
-				email: CONTACT_EMAIL,
-				telephone: '+31 6 36111564',
-				address: {
-					'@type': 'PostalAddress',
-					streetAddress: 'Hilvertsweg 128',
-					postalCode: '1214 JK',
-					addressLocality: 'Hilversum',
-					addressCountry: 'NL'
-				},
-				geo: {
-					'@type': 'GeoCoordinates',
-					latitude: 52.2292,
-					longitude: 5.1669
-				},
-				areaServed: [
-					{ '@type': 'Country', name: 'Netherlands' },
-					{ '@type': 'Country', name: 'Belgium' }
-				],
 				founder: [{ '@id': SITE_URL + '/#charlotte' }, { '@id': SITE_URL + '/#gijs' }],
-				sameAs: [INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL],
-				priceRange: '€€',
 				inLanguage: locale === 'nl' ? 'nl-NL' : 'en-US',
 				...businessAggregate
 			},
@@ -76,7 +50,7 @@
 				name: 'Charlotte',
 				jobTitle: 'Co-founder & pastry chef',
 				worksFor: { '@id': businessId },
-				image: SITE_URL + '/images/charlotte_main.jpeg',
+				image: imageUrl('/images/charlotte-hangende-hapjes.jpg'),
 				sameAs: ['https://www.instagram.com/charlottefaas_/']
 			},
 			{
@@ -85,7 +59,7 @@
 				name: 'Gijs van Leeuwen',
 				jobTitle: 'Co-founder & chef',
 				worksFor: { '@id': businessId },
-				image: SITE_URL + '/images/gijs_main.jpeg',
+				image: imageUrl('/images/gijs-hangende-hapjes.jpg'),
 				sameAs: ['https://www.instagram.com/gijs_vanleeuwen/']
 			},
 			...t.products.items.map((product) => ({
@@ -99,7 +73,7 @@
 					{ '@type': 'Country', name: 'Netherlands' },
 					{ '@type': 'Country', name: 'Belgium' }
 				],
-				image: SITE_URL + product.image,
+				image: imageUrl(product.image),
 				offers: {
 					'@type': 'Offer',
 					priceCurrency: 'EUR',

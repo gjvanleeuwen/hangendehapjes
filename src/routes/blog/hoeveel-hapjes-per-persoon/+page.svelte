@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { articleImages } from '$lib/images';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
-	import { jsonLdScript } from '$lib/seo';
+	import { businessJsonLdHtml, jsonLdScript } from '$lib/seo';
 	import {
 		BUILD_DATE,
 		OG_IMAGE_HEIGHT,
@@ -24,6 +25,15 @@
 	const slug = '/blog/hoeveel-hapjes-per-persoon';
 	const canonical = SITE_URL + slug;
 	const ogImage = SITE_URL + '/og-blog-hoeveel-hapjes-per-persoon.jpg';
+	// Photos shown in this post, for Article / Product structured data.
+	const ARTICLE_PHOTOS = [
+		'/images/charlotte-hangend-dienblad-evenement.jpg',
+		'/images/gijs-hangend-dienblad.jpg',
+		'/images/tiramisu-cacao-strooien-dienblad.jpg',
+		'/images/gijs-burrata-bowl-evenement.jpg',
+		'/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
+		'/images/charlotte-gijs-hangende-hapjes.jpg'
+	];
 	const datePublished = '2026-04-28';
 
 	const articleJsonLd = {
@@ -36,12 +46,7 @@
 		dateModified: BUILD_DATE,
 		inLanguage: 'nl-NL',
 		mainEntityOfPage: canonical,
-		image: {
-			'@type': 'ImageObject',
-			url: ogImage,
-			width: OG_IMAGE_WIDTH,
-			height: OG_IMAGE_HEIGHT
-		},
+		image: articleImages(ogImage, ARTICLE_PHOTOS),
 		author: [{ '@id': SITE_URL + '/#charlotte' }, { '@id': SITE_URL + '/#gijs' }],
 		publisher: { '@id': SITE_URL + '/#localbusiness' }
 	};
@@ -101,6 +106,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
 
+	{@html businessJsonLdHtml}
 	{@html articleJsonLdHtml}
 	{@html faqJsonLdHtml}
 </svelte:head>
@@ -193,15 +199,15 @@
 				<PhotoCollage
 					images={[
 						{
-							src: '/images/charlotte_evenement.jpeg',
+							src: '/images/charlotte-hangend-dienblad-evenement.jpg',
 							alt: 'Charlotte geeft een gast een vers opgemaakte portie vanaf het hangende dienblad'
 						},
 						{
-							src: '/images/gijs_3.jpeg',
+							src: '/images/gijs-hangend-dienblad.jpg',
 							alt: 'Gijs met het hangende dienblad om de nek, klaar om een portie af te maken'
 						},
 						{
-							src: '/images/tiramisu_dienblad_gijs.jpeg',
+							src: '/images/tiramisu-cacao-strooien-dienblad.jpg',
 							alt: 'Gijs strooit cacao over een verse portie tiramisu boven het dienblad'
 						}
 					]}
@@ -302,15 +308,15 @@
 				<PhotoCollage
 					images={[
 						{
-							src: '/images/gijs_evenement.jpeg',
+							src: '/images/gijs-burrata-bowl-evenement.jpg',
 							alt: 'Gijs maakt een burrata-bowl af met saus, tussen de gasten van een evenement'
 						},
 						{
-							src: '/images/hero.jpeg',
+							src: '/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
 							alt: 'Charlotte met het hangende dienblad om de nek tussen de gasten van een borrel'
 						},
 						{
-							src: '/images/owners.jpeg',
+							src: '/images/charlotte-gijs-hangende-hapjes.jpg',
 							alt: 'Charlotte en Gijs van Hangende Hapjes samen met hun hangende dienblad'
 						}
 					]}

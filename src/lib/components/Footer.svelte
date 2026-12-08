@@ -1,6 +1,12 @@
 <script lang="ts">
 	import type { Translations } from '$lib/i18n/types';
-	import { FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL, WHATSAPP_URL } from '$lib/site-config';
+	import {
+		BUSINESS_CITY,
+		FACEBOOK_URL,
+		INSTAGRAM_URL,
+		TIKTOK_URL,
+		WHATSAPP_URL
+	} from '$lib/site-config';
 	import MailIcon from '@lucide/svelte/icons/mail';
 
 	type Props = { t: Translations };
@@ -20,7 +26,9 @@
 				</p>
 				<p class="text-sm text-muted-foreground">{t.footer.tagline}</p>
 			</div>
-			<p class="text-xs text-muted-foreground md:mt-auto">© {year} Hangende Hapjes</p>
+			<p class="text-xs text-muted-foreground md:mt-auto">
+				© {year} Hangende Hapjes · {BUSINESS_CITY}
+			</p>
 		</div>
 		{#if t.footer.readingLinks && t.footer.readingLinks.length > 0}
 			<div class="flex flex-col gap-2 text-sm">

@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { articleImages, imageUrl } from '$lib/images';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Picture from '$lib/components/Picture.svelte';
-	import { jsonLdScript } from '$lib/seo';
+	import { businessJsonLdHtml, jsonLdScript } from '$lib/seo';
 	import BlogSummary from '$lib/blog/BlogSummary.svelte';
 	import BlogOtherCakes from '$lib/blog/BlogOtherCakes.svelte';
 	import {
@@ -31,6 +32,13 @@
 	const slug = '/blog/italiaanse-bruidstaart';
 	const canonical = SITE_URL + slug;
 	const ogImage = SITE_URL + '/og-blog-italiaanse-bruidstaart.jpg';
+	// Photos shown in this post, for Article / Product structured data.
+	const ARTICLE_PHOTOS = [
+		'/images/millefoglie-italiaanse-bruidstaart.jpg',
+		'/images/millefoglie-bruidstaart-room-spuiten.jpg',
+		'/images/millefoglie-bruidstaart-aansnijden.jpg',
+		'/images/millefoglie-bruidstaart-charlotte-gijs.jpg'
+	];
 	const serviceId = SITE_URL + '/#service-toetjes';
 	const datePublished = '2026-06-29';
 	const millefogliePriceFrom = 395;
@@ -46,12 +54,7 @@
 		dateModified: BUILD_DATE,
 		inLanguage: 'nl-NL',
 		mainEntityOfPage: canonical,
-		image: {
-			'@type': 'ImageObject',
-			url: ogImage,
-			width: OG_IMAGE_WIDTH,
-			height: OG_IMAGE_HEIGHT
-		},
+		image: articleImages(ogImage, ARTICLE_PHOTOS),
 		author: [{ '@id': SITE_URL + '/#charlotte' }, { '@id': SITE_URL + '/#gijs' }],
 		publisher: { '@id': SITE_URL + '/#localbusiness' },
 		about: { '@id': serviceId },
@@ -68,7 +71,7 @@
 		'@id': serviceId,
 		name: 'Italiaanse bruidstaart (millefoglie) catering',
 		description,
-		image: ogImage,
+		image: [ogImage, ...ARTICLE_PHOTOS.map(imageUrl)],
 		brand: { '@type': 'Brand', name: SITE_NAME },
 		serviceType: 'Catering',
 		provider: { '@id': SITE_URL + '/#localbusiness' },
@@ -173,6 +176,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
 
+	{@html businessJsonLdHtml}
 	{@html articleJsonLdHtml}
 	{@html faqJsonLdHtml}
 	{@html productJsonLdHtml}
@@ -217,7 +221,7 @@
 			<figure class="mt-10 overflow-hidden rounded-xl bg-muted">
 				<div class="aspect-[19/10]">
 					<Picture
-						src="/images/millefoglie_banner.jpeg"
+						src="/images/millefoglie-italiaanse-bruidstaart.jpg"
 						alt="Italiaanse bruidstaart millefoglie met gelaagd bladerdeeg, Zwitserse room en vers rood fruit"
 						sizes="(min-width: 768px) 768px, 100vw"
 						loading="lazy"
@@ -255,7 +259,7 @@
 				<figure class="mt-6 overflow-hidden rounded-xl bg-muted">
 					<div class="aspect-3/2">
 						<Picture
-							src="/images/millefoglie_charlotte.jpeg"
+							src="/images/millefoglie-bruidstaart-room-spuiten.jpg"
 							alt="Charlotte van Hangende Hapjes spuit verse Zwitserse room op een Italiaanse millefoglie bruidstaart op locatie"
 							sizes="(min-width: 768px) 768px, 100vw"
 							loading="lazy"
@@ -272,7 +276,7 @@
 				<figure class="mt-6 overflow-hidden rounded-xl bg-muted">
 					<div class="aspect-3/2">
 						<Picture
-							src="/images/millefoglie_aansnijden.jpeg"
+							src="/images/millefoglie-bruidstaart-aansnijden.jpg"
 							alt="Een bruidspaar snijdt samen hun Italiaanse millefoglie bruidstaart aan tussen de gasten"
 							sizes="(min-width: 768px) 768px, 100vw"
 							loading="lazy"
@@ -318,7 +322,7 @@
 				<figure class="mt-6 overflow-hidden rounded-xl bg-muted">
 					<div class="aspect-[19/10]">
 						<Picture
-							src="/images/millefoglie_ons.jpeg"
+							src="/images/millefoglie-bruidstaart-charlotte-gijs.jpg"
 							alt="Charlotte en Gijs met een Italiaanse millefoglie bruidstaart op hun bruiloft"
 							sizes="(min-width: 768px) 768px, 100vw"
 							loading="lazy"

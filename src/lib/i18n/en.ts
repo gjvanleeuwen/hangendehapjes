@@ -1,9 +1,9 @@
 import type { Translations } from './types';
 
-const HERO_IMAGE = '/images/hero.jpeg';
-const HERO_CAKE_IMAGE = '/images/tiramisutaart_bruiloft_aansnijden.jpeg';
-const TOETJES_IMAGE = '/images/tiramisu_dienblad_handen.jpeg';
-const BORREL_IMAGE = '/images/burrata_closeup.jpeg';
+const HERO_IMAGE = '/images/charlotte-hangend-dienblad-tussen-gasten.jpg';
+const HERO_CAKE_IMAGE = '/images/tiramisutaart-bruiloft-aansnijden.jpg';
+const TOETJES_IMAGE = '/images/tiramisu-hangend-dienblad.jpg';
+const BORREL_IMAGE = '/images/burrata-bowl-live-opmaken.jpg';
 
 export const en: Translations = {
 	meta: {
@@ -28,8 +28,7 @@ export const en: Translations = {
 			'Right in the middle of your guests, we make the tastiest bites live, with a chat and a smile. We even build wedding cakes on location, so everything is just perfect.',
 		secondaryCta: 'See our concepts',
 		image: HERO_IMAGE,
-		imageAlt:
-			'Charlotte and Gijs of Hangende Hapjes with a tray hanging from their neck between guests',
+		imageAlt: 'Charlotte of Hangende Hapjes with the hanging tray around her neck among the guests',
 		cakeImage: HERO_CAKE_IMAGE,
 		cakeImageAlt: 'A newlywed couple cutting a big tiramisu cake together'
 	},
@@ -41,7 +40,7 @@ export const en: Translations = {
 			'Lucky for you, that only works in your favour! Two really fun concepts, savoury and sweet, for your wedding, drinks, reception, walking dinner or corporate event.'
 		],
 		photo: {
-			src: '/images/owners.jpeg',
+			src: '/images/charlotte-gijs-hangende-hapjes.jpg',
 			alt: 'Charlotte and Gijs of Hangende Hapjes together with their hanging tray'
 		}
 	},
@@ -112,7 +111,7 @@ export const en: Translations = {
 					priceFrom: 'From €475',
 					priceNote: 'for 50 guests',
 					href: '/blog/tiramisu-bruiloft',
-					image: '/images/tiramisutaart_bruiloft_punt.jpeg',
+					image: '/images/tiramisutaart-bruiloft-punt.jpg',
 					imageAlt: 'A newlywed couple serving a slice of tiramisu cake onto a plate',
 					position: 'object-[30%_50%]'
 				},
@@ -124,7 +123,7 @@ export const en: Translations = {
 					priceFrom: 'From €11.50',
 					priceNote: 'per person',
 					href: '/blog/bruidstaart',
-					image: '/images/bruitstaart_120_pers.jpeg',
+					image: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
 					imageAlt: 'A couple cutting a tall classic wedding cake'
 				},
 				{
@@ -135,7 +134,7 @@ export const en: Translations = {
 					priceFrom: 'From €525',
 					priceNote: 'for 50 guests',
 					href: '/blog/italiaanse-bruidstaart',
-					image: '/images/millefoglie_aansnijden.jpeg',
+					image: '/images/millefoglie-bruidstaart-aansnijden.jpg',
 					imageAlt: 'A couple cutting an Italian millefoglie wedding cake together'
 				}
 			]

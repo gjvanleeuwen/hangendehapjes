@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { articleImages } from '$lib/images';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Picture from '$lib/components/Picture.svelte';
-	import { jsonLdScript } from '$lib/seo';
+	import { businessJsonLdHtml, jsonLdScript } from '$lib/seo';
 	import BlogSummary from '$lib/blog/BlogSummary.svelte';
 	import BlogOtherCakes from '$lib/blog/BlogOtherCakes.svelte';
 	import {
@@ -47,7 +48,7 @@
 			id: 'tiramisutaart',
 			heading: 'Een tiramisutaart',
 			text: 'Een grote, ronde open taart die we op locatie opbouwen, stevig genoeg om echt te snijden. Jullie maken hem zelf af met cacao.',
-			image: '/images/tiramisutaart_bruiloft_aansnijden.jpeg',
+			image: '/images/tiramisutaart-bruiloft-aansnijden.jpg',
 			imageAlt:
 				'Bruidspaar snijdt samen een tiramisutaart aan als alternatief voor een bruidstaart',
 			href: '/blog/tiramisu-bruiloft',
@@ -57,7 +58,7 @@
 			id: 'millefoglie',
 			heading: 'Een Italiaanse millefoglie',
 			text: 'Laag op laag knapperig bladerdeeg, luchtige Zwitserse room en een gulle laag vers rood fruit. Het laatste fruit mogen jullie zelf leggen.',
-			image: '/images/millefoglie_aansnijden.jpeg',
+			image: '/images/millefoglie-bruidstaart-aansnijden.jpg',
 			imageAlt:
 				'Bruidspaar snijdt samen een Italiaanse millefoglie aan in plaats van een klassieke bruidstaart',
 			href: '/blog/italiaanse-bruidstaart',
@@ -67,7 +68,7 @@
 			id: 'sweets',
 			heading: 'Een sweettable',
 			text: 'Cookies, brownies en tartelettes, naast een kleinere taart of in plaats van de taart. De porties verdeel je zoals jullie willen.',
-			image: '/images/noa_sweets_tafel.jpeg',
+			image: '/images/sweettable-bruiloft.jpg',
 			imageAlt:
 				'Sweettable met een kleine bruidstaart, red velvet cookies, brownies, bananencake en merengues',
 			href: '/blog/bruidstaart',
@@ -77,7 +78,7 @@
 			id: 'tiramisu',
 			heading: 'Live tiramisu tussen je gasten door',
 			text: 'We lopen rond met een dienblad om de nek en bouwen elke portie waar de gast bij staat. Onze favoriet: ruil je midnight snack in voor tiramisu!',
-			image: '/images/tiramisu_dienblad_gijs.jpeg',
+			image: '/images/tiramisu-cacao-strooien-dienblad.jpg',
 			imageAlt: 'Gijs met een hangend dienblad vol verse tiramisu tussen de gasten op een bruiloft',
 			imagePosition: 'object-[50%_30%]',
 			href: '/blog/tiramisu-bruiloft',
@@ -87,7 +88,7 @@
 			id: 'burrata',
 			heading: 'Liever hartig: live burrata',
 			text: 'Elke gast krijgt een eigen burrata-bowl met verse stracciatella en Italiaanse toppings en saus naar keuze. Perfect als midnight snack, hartig maar niet zwaar.',
-			image: '/images/burrata_closeup.jpeg',
+			image: '/images/burrata-bowl-live-opmaken.jpg',
 			imageAlt: 'Een burrata-bowl met verse stracciatella en Italiaanse toppings',
 			href: '/blog/burrata-catering',
 			linkLabel: 'Lees meer over de burrata bar'
@@ -96,7 +97,15 @@
 	const slug = '/blog/alternatief-bruidstaart';
 	const canonical = SITE_URL + slug;
 	// Reuses the tiramisu OG image until this post has its own crop in scripts/generate-og.ts.
-	const ogImage = SITE_URL + '/og-blog-tiramisu-bruiloft.jpg';
+	const ogImage = SITE_URL + '/og-blog-alternatief-bruidstaart.jpg';
+	// Photos shown in this post, for Article / Product structured data.
+	const ARTICLE_PHOTOS = [
+		'/images/tiramisutaart-bruiloft-aansnijden.jpg',
+		'/images/millefoglie-bruidstaart-aansnijden.jpg',
+		'/images/sweettable-bruiloft.jpg',
+		'/images/tiramisu-cacao-strooien-dienblad.jpg',
+		'/images/burrata-bowl-live-opmaken.jpg'
+	];
 	const datePublished = '2026-11-27';
 
 	const articleJsonLd = {
@@ -109,12 +118,7 @@
 		dateModified: BUILD_DATE,
 		inLanguage: 'nl-NL',
 		mainEntityOfPage: canonical,
-		image: {
-			'@type': 'ImageObject',
-			url: ogImage,
-			width: OG_IMAGE_WIDTH,
-			height: OG_IMAGE_HEIGHT
-		},
+		image: articleImages(ogImage, ARTICLE_PHOTOS),
 		author: [{ '@id': SITE_URL + '/#charlotte' }, { '@id': SITE_URL + '/#gijs' }],
 		publisher: { '@id': SITE_URL + '/#localbusiness' },
 		mentions: [
@@ -184,6 +188,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
 
+	{@html businessJsonLdHtml}
 	{@html articleJsonLdHtml}
 	{@html faqJsonLdHtml}
 </svelte:head>

@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { articleImages, imageUrl } from '$lib/images';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Picture from '$lib/components/Picture.svelte';
-	import { jsonLdScript, aggregateRatingJsonLd } from '$lib/seo';
+	import { businessJsonLdHtml, jsonLdScript, aggregateRatingJsonLd } from '$lib/seo';
 	import BlogSummary from '$lib/blog/BlogSummary.svelte';
 	import {
 		BUILD_DATE,
@@ -27,6 +28,12 @@
 	const slug = '/blog/burrata-catering';
 	const canonical = SITE_URL + slug;
 	const ogImage = SITE_URL + '/og-blog-burrata-catering.jpg';
+	// Photos shown in this post, for Article / Product structured data.
+	const ARTICLE_PHOTOS = [
+		'/images/burrata-bowl-live-opmaken.jpg',
+		'/images/burrata-bowl-prosciutto-pijnboompitten.jpg',
+		'/images/burrata-bowl-tomaat-pesto.jpg'
+	];
 	const serviceId = SITE_URL + '/#service-borrel';
 
 	const articleJsonLd = {
@@ -39,12 +46,7 @@
 		dateModified: BUILD_DATE,
 		inLanguage: 'nl-NL',
 		mainEntityOfPage: canonical,
-		image: {
-			'@type': 'ImageObject',
-			url: ogImage,
-			width: OG_IMAGE_WIDTH,
-			height: OG_IMAGE_HEIGHT
-		},
+		image: articleImages(ogImage, ARTICLE_PHOTOS),
 		author: [{ '@id': SITE_URL + '/#charlotte' }, { '@id': SITE_URL + '/#gijs' }],
 		publisher: { '@id': SITE_URL + '/#localbusiness' },
 		about: { '@id': serviceId },
@@ -62,7 +64,7 @@
 		'@id': serviceId,
 		name: 'Live burrata bar catering',
 		description,
-		image: ogImage,
+		image: [ogImage, ...ARTICLE_PHOTOS.map(imageUrl)],
 		brand: { '@type': 'Brand', name: SITE_NAME },
 		serviceType: 'Catering',
 		provider: { '@id': SITE_URL + '/#localbusiness' },
@@ -163,6 +165,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
 
+	{@html businessJsonLdHtml}
 	{@html articleJsonLdHtml}
 	{@html faqJsonLdHtml}
 	{@html productJsonLdHtml}
@@ -203,7 +206,7 @@
 			<figure class="mt-10 overflow-hidden rounded-xl bg-muted">
 				<div class="aspect-3/2">
 					<Picture
-						src="/images/burrata_closeup.jpeg"
+						src="/images/burrata-bowl-live-opmaken.jpg"
 						alt="Een verse burrata-bowl wordt live opgebouwd met toppings en saus tussen de gasten"
 						sizes="(min-width: 768px) 768px, 100vw"
 						loading="lazy"
@@ -262,7 +265,7 @@
 					<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 						<div class="aspect-3/4 overflow-hidden rounded-lg bg-muted">
 							<Picture
-								src="/images/HH_burrata_Parma.jpeg"
+								src="/images/burrata-bowl-prosciutto-pijnboompitten.jpg"
 								alt="Burrata-bowl met crispy prosciutto, pijnboompitten en balsamico, vastgehouden tijdens een live burrata bar"
 								sizes="(min-width: 640px) 240px, 100vw"
 								loading="lazy"
@@ -271,7 +274,7 @@
 						</div>
 						<div class="aspect-3/4 overflow-hidden rounded-lg bg-muted">
 							<Picture
-								src="/images/HH_burrata_T.jpeg"
+								src="/images/burrata-bowl-tomaat-pesto.jpg"
 								alt="Vegetarische burrata-bowl met tomatensalsa, parmigiano en pesto in een duurzaam bakje"
 								sizes="(min-width: 640px) 240px, 100vw"
 								loading="lazy"

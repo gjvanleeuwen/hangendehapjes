@@ -1,6 +1,8 @@
 import { redirect, type Handle, type HandleServerError } from '@sveltejs/kit';
 import { notifyError } from '$lib/server/notify';
 import { ADMIN_COOKIE, verifyToken } from '$lib/server/admin-auth';
+import { RENAMED_IMAGES } from '$lib/server/image-redirects';
+import { fallbackSrc } from '$lib/images';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname;
@@ -21,6 +23,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 			const next = encodeURIComponent(path + event.url.search);
 			throw redirect(303, `/admin/login?next=${next}`);
 		}
+	}
+
+	// Renamed photos: 301 the old /images/<name> URL to the current JPEG rendition.
+	// Files that still exist in static/ are served before this hook ever runs.
+	if (path.startsWith('/images/') && !path.startsWith('/images/optimized/')) {
+		const renamed = RENAMED_IMAGES[decodeURIComponent(path.slice('/images/'.length))];
+		if (renamed) throw redirect(301, fallbackSrc(`/images/${renamed}`));
 	}
 
 	const lang = path.startsWith('/en') ? 'en' : 'nl';

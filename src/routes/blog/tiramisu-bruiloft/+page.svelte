@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { articleImages, imageUrl } from '$lib/images';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import MuxClips from '$lib/components/MuxClips.svelte';
 	import Picture from '$lib/components/Picture.svelte';
-	import { jsonLdScript, aggregateRatingJsonLd } from '$lib/seo';
+	import { businessJsonLdHtml, jsonLdScript, aggregateRatingJsonLd } from '$lib/seo';
 	import BlogSummary from '$lib/blog/BlogSummary.svelte';
 	import BlogOtherCakes from '$lib/blog/BlogOtherCakes.svelte';
 	import {
@@ -29,6 +30,13 @@
 	const slug = '/blog/tiramisu-bruiloft';
 	const canonical = SITE_URL + slug;
 	const ogImage = SITE_URL + '/og-blog-tiramisu-bruiloft.jpg';
+	// Photos shown in this post, for Article / Product structured data.
+	const ARTICLE_PHOTOS = [
+		'/images/tiramisutaart-bruiloft-punt.jpg',
+		'/images/tiramisutaart-opbouw.jpg',
+		'/images/tiramisutaart-hapje.jpg',
+		'/images/tiramisutaart-cacao.jpg'
+	];
 	const serviceId = SITE_URL + '/#service-toetjes';
 	const datePublished = '2026-05-09';
 
@@ -42,12 +50,7 @@
 		dateModified: BUILD_DATE,
 		inLanguage: 'nl-NL',
 		mainEntityOfPage: canonical,
-		image: {
-			'@type': 'ImageObject',
-			url: ogImage,
-			width: OG_IMAGE_WIDTH,
-			height: OG_IMAGE_HEIGHT
-		},
+		image: articleImages(ogImage, ARTICLE_PHOTOS),
 		author: [{ '@id': SITE_URL + '/#charlotte' }, { '@id': SITE_URL + '/#gijs' }],
 		publisher: { '@id': SITE_URL + '/#localbusiness' },
 		about: { '@id': serviceId },
@@ -65,7 +68,7 @@
 		'@id': serviceId,
 		name: 'Live tiramisu catering',
 		description,
-		image: ogImage,
+		image: [ogImage, ...ARTICLE_PHOTOS.map(imageUrl)],
 		brand: { '@type': 'Brand', name: SITE_NAME },
 		serviceType: 'Catering',
 		provider: { '@id': SITE_URL + '/#localbusiness' },
@@ -177,6 +180,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
 
+	{@html businessJsonLdHtml}
 	{@html articleJsonLdHtml}
 	{@html faqJsonLdHtml}
 	{@html productJsonLdHtml}
@@ -196,7 +200,7 @@
 				<figure class="overflow-hidden rounded-xl bg-muted">
 					<div class="aspect-2/1 md:aspect-21/9">
 						<Picture
-							src="/images/tiramisutaart_bruiloft_punt.jpeg"
+							src="/images/tiramisutaart-bruiloft-punt.jpg"
 							alt="Bruidspaar met een punt verse tiramisutaart op een bordje"
 							sizes="(min-width: 768px) 720px, 100vw"
 							loading="eager"
@@ -312,7 +316,7 @@
 					<figure class="overflow-hidden rounded-xl bg-muted">
 						<div class="aspect-3/4">
 							<Picture
-								src="/images/tiramisutaart_opbouw.jpg"
+								src="/images/tiramisutaart-opbouw.jpg"
 								alt="Charlotte en Gijs bouwen ter plekke een verse tiramisu taart op met lange vingers en koffie"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
@@ -323,7 +327,7 @@
 					<figure class="overflow-hidden rounded-xl bg-muted">
 						<div class="aspect-3/4">
 							<Picture
-								src="/images/tiramisutaart_hapje.jpg"
+								src="/images/tiramisutaart-hapje.jpg"
 								alt="Bruidegom geeft de bruid een hapje van de verse tiramisu taart"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
@@ -343,7 +347,7 @@
 				<figure class="mt-6 overflow-hidden rounded-xl bg-muted">
 					<div class="aspect-3/2">
 						<Picture
-							src="/images/tiramisutaart_cacao.jpg"
+							src="/images/tiramisutaart-cacao.jpg"
 							alt="Bruidspaar bestrooit samen de tiramisu taart met een laatste laag cacao"
 							sizes="(min-width: 768px) 768px, 100vw"
 							loading="lazy"

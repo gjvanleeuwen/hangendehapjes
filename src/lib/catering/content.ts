@@ -101,15 +101,15 @@ const HILVERSUM_NL: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/bruitstaart_120_pers.jpeg',
+					src: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
 					alt: 'Bruidspaar snijdt een hoge klassieke bruidstaart aan'
 				},
 				{
-					src: '/images/tiramisutaart_bruiloft_aansnijden.jpeg',
+					src: '/images/tiramisutaart-bruiloft-aansnijden.jpg',
 					alt: 'Bruidspaar snijdt samen een grote tiramisutaart aan'
 				},
 				{
-					src: '/images/millefoglie_aansnijden.jpeg',
+					src: '/images/millefoglie-bruidstaart-aansnijden.jpg',
 					alt: 'Bruidspaar snijdt samen een Italiaanse millefoglie bruidstaart aan'
 				}
 			]
@@ -129,15 +129,15 @@ const HILVERSUM_NL: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/gijs_evenement.jpeg',
+					src: '/images/gijs-burrata-bowl-evenement.jpg',
 					alt: 'Gijs maakt een burrata-bowl af met saus, tussen de gasten van een evenement'
 				},
 				{
-					src: '/images/charlotte_evenement.jpeg',
+					src: '/images/charlotte-hangend-dienblad-evenement.jpg',
 					alt: 'Charlotte geeft een gast een vers opgemaakte portie vanaf het hangende dienblad'
 				},
 				{
-					src: '/images/hero.jpeg',
+					src: '/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
 					alt: 'Charlotte met het hangende dienblad om de nek tussen de gasten van een borrel'
 				}
 			]
@@ -230,15 +230,15 @@ const HILVERSUM_EN: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/bruitstaart_120_pers.jpeg',
+					src: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
 					alt: 'A couple cutting a tall classic wedding cake'
 				},
 				{
-					src: '/images/tiramisutaart_bruiloft_aansnijden.jpeg',
+					src: '/images/tiramisutaart-bruiloft-aansnijden.jpg',
 					alt: 'A newlywed couple cutting a large tiramisu cake together'
 				},
 				{
-					src: '/images/millefoglie_aansnijden.jpeg',
+					src: '/images/millefoglie-bruidstaart-aansnijden.jpg',
 					alt: 'A couple cutting an Italian millefoglie wedding cake together'
 				}
 			]
@@ -258,15 +258,15 @@ const HILVERSUM_EN: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/gijs_evenement.jpeg',
+					src: '/images/gijs-burrata-bowl-evenement.jpg',
 					alt: 'Gijs finishing a burrata bowl with sauce among the guests at an event'
 				},
 				{
-					src: '/images/charlotte_evenement.jpeg',
+					src: '/images/charlotte-hangend-dienblad-evenement.jpg',
 					alt: 'Charlotte handing a guest a freshly made portion from the hanging tray'
 				},
 				{
-					src: '/images/hero.jpeg',
+					src: '/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
 					alt: 'Charlotte with the hanging tray among the guests at a drinks reception'
 				}
 			]
@@ -332,30 +332,30 @@ const HILVERSUM_EN: LocationContent = {
 
 const WEDDING_CAKE_GALLERY_NL: CollageImage[] = [
 	{
-		src: '/images/bruitstaart_120_pers.jpeg',
+		src: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
 		alt: 'Bruidspaar snijdt een hoge klassieke bruidstaart aan'
 	},
 	{
-		src: '/images/tiramisutaart_bruiloft_aansnijden.jpeg',
+		src: '/images/tiramisutaart-bruiloft-aansnijden.jpg',
 		alt: 'Bruidspaar snijdt samen een grote tiramisutaart aan'
 	},
 	{
-		src: '/images/millefoglie_ons.jpeg',
+		src: '/images/millefoglie-bruidstaart-charlotte-gijs.jpg',
 		alt: 'Charlotte en Gijs met een Italiaanse millefoglie bruidstaart op hun eigen bruiloft'
 	}
 ];
 
 const WEDDING_CAKE_GALLERY_EN: CollageImage[] = [
 	{
-		src: '/images/bruitstaart_120_pers.jpeg',
+		src: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
 		alt: 'A couple cutting a tall classic wedding cake'
 	},
 	{
-		src: '/images/tiramisutaart_bruiloft_aansnijden.jpeg',
+		src: '/images/tiramisutaart-bruiloft-aansnijden.jpg',
 		alt: 'A newlywed couple cutting a large tiramisu cake together'
 	},
 	{
-		src: '/images/millefoglie_ons.jpeg',
+		src: '/images/millefoglie-bruidstaart-charlotte-gijs.jpg',
 		alt: 'Charlotte and Gijs with an Italian millefoglie wedding cake at their own wedding'
 	}
 ];
@@ -393,15 +393,15 @@ const BRUILOFT_NL: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/hero.jpeg',
+					src: '/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
 					alt: 'Charlotte met het hangende dienblad om de nek tussen de gasten van een feest'
 				},
 				{
-					src: '/images/tiramisu_dienblad_gijs.jpeg',
+					src: '/images/tiramisu-cacao-strooien-dienblad.jpg',
 					alt: 'Gijs strooit cacao over een verse portie tiramisu boven het dienblad'
 				},
 				{
-					src: '/images/gijs_evenement.jpeg',
+					src: '/images/gijs-burrata-bowl-evenement.jpg',
 					alt: 'Gijs maakt een burrata-bowl af met saus, tussen de gasten van een feest'
 				}
 			]
@@ -532,15 +532,15 @@ const BRUILOFT_EN: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/hero.jpeg',
+					src: '/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
 					alt: 'Charlotte with the hanging tray among the guests at a party'
 				},
 				{
-					src: '/images/tiramisu_dienblad_gijs.jpeg',
+					src: '/images/tiramisu-cacao-strooien-dienblad.jpg',
 					alt: 'Gijs dusting cocoa over a fresh portion of tiramisu above the tray'
 				},
 				{
-					src: '/images/gijs_evenement.jpeg',
+					src: '/images/gijs-burrata-bowl-evenement.jpg',
 					alt: 'Gijs finishing a burrata bowl with sauce among the guests at a party'
 				}
 			]
@@ -669,15 +669,15 @@ const BEDRIJFSFEEST_NL: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/gijs_evenement.jpeg',
+					src: '/images/gijs-burrata-bowl-evenement.jpg',
 					alt: 'Gijs maakt een burrata-bowl af met saus, tussen de gasten van een evenement'
 				},
 				{
-					src: '/images/charlotte_evenement.jpeg',
+					src: '/images/charlotte-hangend-dienblad-evenement.jpg',
 					alt: 'Charlotte geeft een gast een vers opgemaakte portie vanaf het hangende dienblad'
 				},
 				{
-					src: '/images/hero.jpeg',
+					src: '/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
 					alt: 'Charlotte met het hangende dienblad om de nek tussen de gasten van een borrel'
 				}
 			]
@@ -799,15 +799,15 @@ const BEDRIJFSFEEST_EN: LocationContent = {
 			],
 			gallery: [
 				{
-					src: '/images/gijs_evenement.jpeg',
+					src: '/images/gijs-burrata-bowl-evenement.jpg',
 					alt: 'Gijs finishing a burrata bowl with sauce among the guests at an event'
 				},
 				{
-					src: '/images/charlotte_evenement.jpeg',
+					src: '/images/charlotte-hangend-dienblad-evenement.jpg',
 					alt: 'Charlotte handing a guest a freshly made portion from the hanging tray'
 				},
 				{
-					src: '/images/hero.jpeg',
+					src: '/images/charlotte-hangend-dienblad-tussen-gasten.jpg',
 					alt: 'Charlotte with the hanging tray among the guests at a drinks reception'
 				}
 			]

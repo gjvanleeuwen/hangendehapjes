@@ -9,6 +9,11 @@ const MANIFEST_PATH = path.resolve('src/lib/image-manifest.ts');
 const WIDTHS = [320, 640, 960, 1280, 1920] as const;
 const WEBP_QUALITY = 82;
 const AVIF_QUALITY = 55;
+// One plain JPEG per image, used as the <img src> fallback. That URL is what Google
+// Images indexes and what JSON-LD / the sitemap point at, so it should be a sane
+// size instead of the multi-MB camera original.
+const FALLBACK_MAX_WIDTH = 1920;
+const FALLBACK_JPEG_QUALITY = 80;
 
 type Manifest = Record<
 	string,
@@ -16,6 +21,7 @@ type Manifest = Record<
 		width: number;
 		height: number;
 		widths: number[];
+		fallback: number;
 	}
 >;
 
@@ -54,14 +60,25 @@ async function processImage(srcPath: string, manifest: Manifest) {
 		widthsToRender.push(srcWidth);
 	}
 
+	const fallbackWidth = Math.min(FALLBACK_MAX_WIDTH, srcWidth);
+
 	manifest[baseName] = {
 		width: srcWidth,
 		height: metadata.height,
-		widths: widthsToRender
+		widths: widthsToRender,
+		fallback: fallbackWidth
 	};
 
 	const bytesIn = await fileSize(srcPath);
 	let bytesOut = 0;
+
+	const fallbackPath = path.join(OUT_DIR, `${baseName}-${fallbackWidth}.jpg`);
+	await image
+		.clone()
+		.resize({ width: fallbackWidth, withoutEnlargement: true })
+		.jpeg({ quality: FALLBACK_JPEG_QUALITY, mozjpeg: true, progressive: true })
+		.toFile(fallbackPath);
+	bytesOut += await fileSize(fallbackPath);
 
 	for (const w of widthsToRender) {
 		const resized = image.clone().resize({ width: w, withoutEnlargement: true });
@@ -80,7 +97,7 @@ async function processImage(srcPath: string, manifest: Manifest) {
 	console.log(
 		`  ${baseName}: ${formatBytes(bytesIn)} src → ${formatBytes(bytesOut)} for ${
 			widthsToRender.length
-		} widths (webp+avif)`
+		} widths (webp+avif) + jpg fallback`
 	);
 
 	return { bytesIn, bytesOut };
@@ -95,6 +112,8 @@ export type OptimizedImage = {
 	width: number;
 	height: number;
 	widths: number[];
+	/** Width of the JPEG fallback rendition (\`<name>-<fallback>.jpg\`). */
+	fallback: number;
 };
 
 export const IMAGE_MANIFEST = ${JSON.stringify(sorted, null, '\t')} as const satisfies Record<string, OptimizedImage>;

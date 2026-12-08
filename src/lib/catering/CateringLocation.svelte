@@ -10,7 +10,7 @@
 	import BlogReviewTeaser from '$lib/blog/BlogReviewTeaser.svelte';
 	import FeaturedReview from '$lib/blog/FeaturedReview.svelte';
 	import { buildFaqJsonLd } from '$lib/blog/faqs';
-	import { jsonLdScript } from '$lib/seo';
+	import { businessJsonLdHtml, jsonLdScript } from '$lib/seo';
 	import {
 		OG_IMAGE_HEIGHT,
 		OG_IMAGE_WIDTH,
@@ -151,6 +151,7 @@
 	<meta name="twitter:description" content={content.description} />
 	<meta name="twitter:image" content={content.ogImage} />
 
+	{@html businessJsonLdHtml}
 	{@html serviceJsonLdHtml}
 	{@html breadcrumbJsonLdHtml}
 	{@html faqJsonLdHtml}
@@ -311,7 +312,7 @@
 
 			<section class="mt-12 flex items-center gap-4">
 				<Picture
-					src="/images/owners.jpeg"
+					src="/images/charlotte-gijs-hangende-hapjes.jpg"
 					alt={content.about.imageAlt}
 					sizes="192px"
 					class="h-16 w-32 shrink-0 rounded-full object-cover md:h-20 md:w-44"

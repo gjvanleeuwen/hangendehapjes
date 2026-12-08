@@ -188,7 +188,7 @@
 				serviceType: 'taart',
 				label: t.contact.options.sweettable,
 				group: taarten,
-				image: { src: '/images/noa_sweets_tafel.jpeg' }
+				image: { src: '/images/sweettable-bruiloft.jpg' }
 			},
 			{
 				key: 'anders',

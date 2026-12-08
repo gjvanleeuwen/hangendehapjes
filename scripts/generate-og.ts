@@ -8,7 +8,7 @@ import path from 'node:path';
 // The page title and description already travel along in og:title / og:description.
 
 const ROOT = path.resolve(import.meta.dir, '..');
-const DEFAULT_SRC = path.join(ROOT, 'static/images/hero.jpeg');
+const DEFAULT_SRC = path.join(ROOT, 'static/images/charlotte-hangend-dienblad-tussen-gasten.jpg');
 
 const W = 1200;
 const H = 630;
@@ -57,13 +57,13 @@ const variants: Variant[] = [
 		out: 'static/og-image.jpg',
 		// Same two photos and the same diagonal as the homepage hero.
 		split: {
-			// Charlotte sits right of centre in hero.jpeg; nudge the window right so
+			// Charlotte sits right of centre in the hero photo; nudge the window right so
 			// she lands around a third of the card, clear of the seam.
-			left: { src: img('hero.jpeg'), focusX: 0.6 },
+			left: { src: img('charlotte-hangend-dienblad-tussen-gasten.jpg'), focusX: 0.6 },
 			// Zoom in a touch and favour the top so the couple's faces stay in and
 			// the watermark along the bottom edge drops out.
 			right: {
-				src: img('tiramisutaart_bruiloft_aansnijden.jpeg'),
+				src: img('tiramisutaart-bruiloft-aansnijden.jpg'),
 				focusX: 0.24,
 				focusY: 0.35,
 				zoom: 1.2
@@ -76,30 +76,30 @@ const variants: Variant[] = [
 		// things we do for a bruiloft, in one card.
 		split: {
 			left: { src: img('bruidstaart_bloemen.jpeg'), focusY: 0.35 },
-			right: { src: img('tiramisutaart_hapje.jpg'), focusY: 0.3 }
+			right: { src: img('tiramisutaart-hapje.jpg'), focusY: 0.3 }
 		}
 	},
 	{
 		out: 'static/og-catering-bedrijfsfeest.jpg',
 		// Zoet en hartig side by side, hands and trays only: the concept, not us.
 		split: {
-			left: { src: img('tiramisu_dienblad_handen.jpeg'), focusY: 0.4 },
-			right: { src: img('burrata_closeup.jpeg'), focusX: 0.6 }
+			left: { src: img('tiramisu-hangend-dienblad.jpg'), focusY: 0.4 },
+			right: { src: img('burrata-bowl-live-opmaken.jpg'), focusX: 0.6 }
 		}
 	},
 	{
 		out: 'static/og-catering-hilversum.jpg',
 		// Both of us at work at an event, trays in frame but faces still visible.
 		split: {
-			left: { src: img('charlotte_evenement.jpeg'), focusY: 0.5 },
-			right: { src: img('gijs_evenement.jpeg'), focusX: 0.45, focusY: 0.42 }
+			left: { src: img('charlotte-hangend-dienblad-evenement.jpg'), focusY: 0.5 },
+			right: { src: img('gijs-burrata-bowl-evenement.jpg'), focusX: 0.45, focusY: 0.42 }
 		}
 	},
 	{ out: 'static/og-blog-hoeveel-hapjes-per-persoon.jpg' },
-	{ out: 'static/og-blog-burrata-catering.jpg', src: img('burrata_closeup.jpeg') },
+	{ out: 'static/og-blog-burrata-catering.jpg', src: img('burrata-bowl-live-opmaken.jpg') },
 	{
 		out: 'static/og-blog-tiramisu-bruiloft.jpg',
-		src: img('tiramisutaart_cacao.jpg'),
+		src: img('tiramisutaart-cacao.jpg'),
 		// Keep the lower part of the frame so both the live hapje (the cup) and the
 		// cacao taart underneath stay visible.
 		position: 'bottom'
@@ -107,14 +107,23 @@ const variants: Variant[] = [
 	{
 		out: 'static/og-blog-italiaanse-bruidstaart.jpg',
 		// 4400x2316 is already ~1.9:1, so this is a near-lossless crop.
-		src: img('millefoglie_banner.jpeg')
+		src: img('millefoglie-italiaanse-bruidstaart.jpg')
 	},
 	{
 		out: 'static/og-blog-bruidstaart.jpg',
-		src: img('bruitstaart_120_pers.jpeg'),
+		src: img('bruidstaart-aansnijden-rode-rozen.jpg'),
 		// 3:2 photo. A third of the way down keeps both faces and the cake topper in
 		// frame and only loses the base of the lowest tier.
 		cropY: 0.33
+	},
+	{
+		out: 'static/og-blog-alternatief-bruidstaart.jpg',
+		// The two taarten you can pick instead of a classic bruidstaart, both at the
+		// moment of cutting: tiramisutaart left, millefoglie right.
+		split: {
+			left: { src: img('tiramisutaart-bruiloft-aansnijden.jpg'), focusX: 0.24, focusY: 0.35 },
+			right: { src: img('millefoglie-bruidstaart-aansnijden.jpg'), focusX: 0.5, focusY: 0.4 }
+		}
 	}
 ];
 

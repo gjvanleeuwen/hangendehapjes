@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { IMAGE_MANIFEST, type OptimizedImageName } from '$lib/image-manifest';
+	import { IMAGE_MANIFEST } from '$lib/image-manifest';
+	import { fallbackSrc, imageName } from '$lib/images';
 
 	type Props = {
 		src: string;
@@ -21,7 +22,7 @@
 		decoding = 'async'
 	}: Props = $props();
 
-	const baseName = $derived(src.replace(/^.*\//, '').replace(/\.[^.]+$/, '') as OptimizedImageName);
+	const baseName = $derived(imageName(src));
 	const entry = $derived(IMAGE_MANIFEST[baseName]);
 
 	const avifSrcset = $derived(buildSrcset(baseName, entry?.widths ?? [], 'avif'));
@@ -37,7 +38,7 @@
 		<source type="image/avif" srcset={avifSrcset} {sizes} />
 		<source type="image/webp" srcset={webpSrcset} {sizes} />
 		<img
-			{src}
+			src={fallbackSrc(src)}
 			{alt}
 			width={entry.width}
 			height={entry.height}

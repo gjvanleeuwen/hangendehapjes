@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { articleImages, imageUrl } from '$lib/images';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Picture from '$lib/components/Picture.svelte';
-	import { jsonLdScript } from '$lib/seo';
+	import { businessJsonLdHtml, jsonLdScript } from '$lib/seo';
 	import BlogSummary from '$lib/blog/BlogSummary.svelte';
 	import BlogOtherCakes from '$lib/blog/BlogOtherCakes.svelte';
 	import {
@@ -27,6 +28,18 @@
 	const slug = '/blog/bruidstaart';
 	const canonical = SITE_URL + slug;
 	const ogImage = SITE_URL + '/og-blog-bruidstaart.jpg';
+	// Photos shown in this post, for Article / Product structured data.
+	const ARTICLE_PHOTOS = [
+		'/images/red-velvet-cookies.jpg',
+		'/images/chocolade-brownies.jpg',
+		'/images/bananencake-karamelcreme.jpg',
+		'/images/bruidstaart-aansnijden-rode-rozen.jpg',
+		'/images/semi-naked-bruidstaart-verse-bloemen.jpg',
+		'/images/bruidstaart-botercreme-orchidee.jpg',
+		'/images/bruidstaart-herfst-paddenstoelen.jpg',
+		'/images/bruidstaart-botercreme-perzik-rozen.jpg',
+		'/images/sweettable-bruiloft.jpg'
+	];
 	// Own ID: the classic cake is a different product (and price) than the tiramisu.
 	const serviceId = SITE_URL + '/#service-bruidstaart-klassiek';
 	const PRICE_PER_PERSON_EUR = 11.5;
@@ -42,12 +55,7 @@
 		dateModified: BUILD_DATE,
 		inLanguage: 'nl-NL',
 		mainEntityOfPage: canonical,
-		image: {
-			'@type': 'ImageObject',
-			url: ogImage,
-			width: OG_IMAGE_WIDTH,
-			height: OG_IMAGE_HEIGHT
-		},
+		image: articleImages(ogImage, ARTICLE_PHOTOS),
 		author: [{ '@id': SITE_URL + '/#charlotte' }, { '@id': SITE_URL + '/#gijs' }],
 		publisher: { '@id': SITE_URL + '/#localbusiness' },
 		about: { '@id': serviceId },
@@ -64,7 +72,7 @@
 		'@id': serviceId,
 		name: 'Klassieke bruidstaart op maat',
 		description,
-		image: ogImage,
+		image: [ogImage, ...ARTICLE_PHOTOS.map(imageUrl)],
 		brand: { '@type': 'Brand', name: SITE_NAME },
 		serviceType: 'Catering',
 		provider: { '@id': SITE_URL + '/#localbusiness' },
@@ -197,17 +205,17 @@
 
 	const SWEETS_PHOTOS = [
 		{
-			src: '/images/noa_red_velvet_cookies.jpeg',
+			src: '/images/red-velvet-cookies.jpg',
 			alt: 'Red velvet cookies met witte chocolade op een taartplateau',
 			caption: 'Red velvet cookies'
 		},
 		{
-			src: '/images/noa_brownies.jpeg',
+			src: '/images/chocolade-brownies.jpg',
 			alt: 'Stapel chocolade brownies op een glazen schaal',
 			caption: 'Brownies'
 		},
 		{
-			src: '/images/noa_bananencake.jpeg',
+			src: '/images/bananencake-karamelcreme.jpg',
 			alt: 'Plakken bananencake met karamelcrème op een glazen schaal',
 			caption: 'Bananencake met karamel'
 		}
@@ -244,6 +252,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
 
+	{@html businessJsonLdHtml}
 	{@html articleJsonLdHtml}
 	{@html faqJsonLdHtml}
 	{@html productJsonLdHtml}
@@ -290,7 +299,7 @@
 			<figure class="relative mt-10 overflow-hidden rounded-xl bg-muted">
 				<div class="aspect-3/2">
 					<Picture
-						src="/images/bruitstaart_120_pers.jpeg"
+						src="/images/bruidstaart-aansnijden-rode-rozen.jpg"
 						alt="Bruidspaar snijdt een hoge klassieke bruidstaart met rode rozen aan terwijl gasten toekijken"
 						sizes="(min-width: 768px) 768px, 100vw"
 						loading="lazy"
@@ -349,7 +358,7 @@
 					<figure class="relative overflow-hidden rounded-xl bg-muted">
 						<div class="aspect-2/3">
 							<Picture
-								src="/images/noa_bruidstaart_kader.jpeg"
+								src="/images/semi-naked-bruidstaart-verse-bloemen.jpg"
 								alt="Semi-naked bruidstaart van drie etages met kleurrijke verse bloemen op een boomstamschijf"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
@@ -365,7 +374,7 @@
 					<figure class="relative overflow-hidden rounded-xl bg-muted">
 						<div class="aspect-2/3">
 							<Picture
-								src="/images/bruidstaart_orchidee_kader.jpeg"
+								src="/images/bruidstaart-botercreme-orchidee.jpg"
 								alt="Klassieke hoge bruidstaart in botercrème met witte orchideeën en parels op een houten plak"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
@@ -432,7 +441,7 @@
 					<figure class="relative overflow-hidden rounded-xl bg-muted">
 						<div class="aspect-2/3">
 							<Picture
-								src="/images/bruidstaart_herfst_kader.jpeg"
+								src="/images/bruidstaart-herfst-paddenstoelen.jpg"
 								alt="Bruidstaart van drie etages in geribbelde botercrème met herfstdecoratie van paddenstoelen, pompoentjes en dennenappels"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
@@ -448,7 +457,7 @@
 					<figure class="relative overflow-hidden rounded-xl bg-muted">
 						<div class="aspect-2/3">
 							<Picture
-								src="/images/bruidstaart_80_pers_kader.jpeg"
+								src="/images/bruidstaart-botercreme-perzik-rozen.jpg"
 								alt="Hoge bruidstaart in geribbelde witte botercrème met perzikkleurige rozen en een gouden Mr &amp; Mrs topper"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
@@ -480,11 +489,11 @@
 			>
 				<h2 class="font-heading text-2xl tracking-tight md:text-3xl">Maak er een sweettable van</h2>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-					Naast de bruidstaart maken we ook sweets en gebak, van cookies en brownies tot tartelettes. Samen
-					met de taart wordt dat een complete sweettable. De porties verdeel je zoals jullie willen:
-					een kleinere taart met meer sweets, of juist extra van allebei zodat niemand misgrijpt.
-					Sweets kosten zo'n €6 tot €8 per portie, afhankelijk van wat je kiest. Ook iets hartigs
-					voor de receptie? Kijk bij
+					Naast de bruidstaart maken we ook sweets en gebak, van cookies en brownies tot
+					tartelettes. Samen met de taart wordt dat een complete sweettable. De porties verdeel je
+					zoals jullie willen: een kleinere taart met meer sweets, of juist extra van allebei zodat
+					niemand misgrijpt. Sweets kosten zo'n €6 tot €8 per portie, afhankelijk van wat je kiest.
+					Ook iets hartigs voor de receptie? Kijk bij
 					<a href="/catering/bruiloft" class="underline hover:text-foreground"
 						>hapjes op je bruiloft</a
 					>.
@@ -492,7 +501,7 @@
 				<figure class="relative overflow-hidden rounded-xl bg-muted">
 					<div class="aspect-3/2">
 						<Picture
-							src="/images/noa_sweets_tafel.jpeg"
+							src="/images/sweettable-bruiloft.jpg"
 							alt="Sweettable met een bruidstaart met bloemen, red velvet cookies, brownies, bananencake en merengues"
 							sizes="(min-width: 768px) 768px, 100vw"
 							loading="lazy"
@@ -569,8 +578,9 @@
 					Een klassieke bruidstaart maken we helemaal op maat, dus de prijs hangt af van het aantal
 					etages, de afwerking, de bloemen en andere extra's die jullie kiezen. Als richtprijs kun
 					je uitgaan van zo'n €11,50 per persoon (excl. btw). Een bruidstaart voor 50 personen kost
-					dan rond de €575, voor 100 personen rond de €1.150. Wij hanteren vaste prijzen maar je krijgt altijd een offerte op maat,
-					op basis van jullie moodboard en ons gesprek. Dit kan ook lager uitvallen.
+					dan rond de €575, voor 100 personen rond de €1.150. Wij hanteren vaste prijzen maar je
+					krijgt altijd een offerte op maat, op basis van jullie moodboard en ons gesprek. Dit kan
+					ook lager uitvallen.
 				</p>
 				<div class="rounded-xl bg-muted/40 px-5 py-4">
 					<div class="flex items-baseline justify-between gap-3 text-sm">

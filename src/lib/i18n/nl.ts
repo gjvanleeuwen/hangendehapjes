@@ -1,9 +1,9 @@
 import type { Translations } from './types';
 
-const HERO_IMAGE = '/images/hero.jpeg';
-const HERO_CAKE_IMAGE = '/images/tiramisutaart_bruiloft_aansnijden.jpeg';
-const TOETJES_IMAGE = '/images/tiramisu_dienblad_handen.jpeg';
-const BORREL_IMAGE = '/images/burrata_closeup.jpeg';
+const HERO_IMAGE = '/images/charlotte-hangend-dienblad-tussen-gasten.jpg';
+const HERO_CAKE_IMAGE = '/images/tiramisutaart-bruiloft-aansnijden.jpg';
+const TOETJES_IMAGE = '/images/tiramisu-hangend-dienblad.jpg';
+const BORREL_IMAGE = '/images/burrata-bowl-live-opmaken.jpg';
 
 export const nl: Translations = {
 	meta: {
@@ -28,7 +28,7 @@ export const nl: Translations = {
 			'Ten midden van jullie gasten maken wij live met een praatje en een glimlach de lekkerste hapjes. Zelfs bruidstaarten bouwen wij op locatie zodat alles helemaal perfect is.',
 		secondaryCta: 'Bekijk onze concepten',
 		image: HERO_IMAGE,
-		imageAlt: 'Charlotte en Gijs van Hangende Hapjes met een dienblad om de nek tussen gasten',
+		imageAlt: 'Charlotte van Hangende Hapjes met het hangende dienblad om de nek tussen de gasten',
 		cakeImage: HERO_CAKE_IMAGE,
 		cakeImageAlt: 'Bruidspaar snijdt samen een grote tiramisutaart aan'
 	},
@@ -40,7 +40,7 @@ export const nl: Translations = {
 			'Gelukkig hebben jullie daar alleen maar profijt van! Twee super leuke concepten, hartig en zoet, voor jouw bruiloft, borrel, receptie, walking dinner of zakelijk event.'
 		],
 		photo: {
-			src: '/images/owners.jpeg',
+			src: '/images/charlotte-gijs-hangende-hapjes.jpg',
 			alt: 'Charlotte en Gijs van Hangende Hapjes samen met hun hangende dienblad'
 		}
 	},
@@ -114,7 +114,7 @@ export const nl: Translations = {
 					priceFrom: 'Vanaf €475',
 					priceNote: 'voor 50 personen',
 					href: '/blog/tiramisu-bruiloft',
-					image: '/images/tiramisutaart_bruiloft_punt.jpeg',
+					image: '/images/tiramisutaart-bruiloft-punt.jpg',
 					imageAlt: 'Bruidspaar schept samen een punt tiramisutaart op een schaaltje',
 					position: 'object-[30%_50%]'
 				},
@@ -126,7 +126,7 @@ export const nl: Translations = {
 					priceFrom: 'Vanaf €11,50',
 					priceNote: 'per persoon',
 					href: '/blog/bruidstaart',
-					image: '/images/bruitstaart_120_pers.jpeg',
+					image: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
 					imageAlt: 'Bruidspaar snijdt een hoge klassieke bruidstaart aan'
 				},
 				{
@@ -137,7 +137,7 @@ export const nl: Translations = {
 					priceFrom: 'Vanaf €525',
 					priceNote: 'voor 50 personen',
 					href: '/blog/italiaanse-bruidstaart',
-					image: '/images/millefoglie_aansnijden.jpeg',
+					image: '/images/millefoglie-bruidstaart-aansnijden.jpg',
 					imageAlt: 'Bruidspaar snijdt samen een Italiaanse millefoglie bruidstaart aan'
 				}
 			]

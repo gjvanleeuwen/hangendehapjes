@@ -1,0 +1,35 @@
+// Old image URLs from before the files got descriptive names (December 2026). Google
+// Images and a few shared links still point at them; send those to the new source
+// path, which hooks.server.ts then resolves to the resized JPEG rendition.
+export const RENAMED_IMAGES: Record<string, string> = {
+	'HH_burrata_Parma.jpeg': 'burrata-bowl-prosciutto-pijnboompitten.jpg',
+	'HH_burrata_T.jpeg': 'burrata-bowl-tomaat-pesto.jpg',
+	'bruidstaart_80_pers_kader.jpeg': 'bruidstaart-botercreme-perzik-rozen.jpg',
+	'bruidstaart_herfst_kader.jpeg': 'bruidstaart-herfst-paddenstoelen.jpg',
+	'bruidstaart_orchidee_kader.jpeg': 'bruidstaart-botercreme-orchidee.jpg',
+	'bruitstaart_120_pers.jpeg': 'bruidstaart-aansnijden-rode-rozen.jpg',
+	'burrata_closeup.jpeg': 'burrata-bowl-live-opmaken.jpg',
+	'charlotte_evenement.jpeg': 'charlotte-hangend-dienblad-evenement.jpg',
+	'charlotte_main.jpeg': 'charlotte-hangende-hapjes.jpg',
+	'gijs_3.jpeg': 'gijs-hangend-dienblad.jpg',
+	'gijs_evenement.jpeg': 'gijs-burrata-bowl-evenement.jpg',
+	'gijs_main.jpeg': 'gijs-hangende-hapjes.jpg',
+	'hero.jpeg': 'charlotte-hangend-dienblad-tussen-gasten.jpg',
+	'millefoglie_aansnijden.jpeg': 'millefoglie-bruidstaart-aansnijden.jpg',
+	'millefoglie_banner.jpeg': 'millefoglie-italiaanse-bruidstaart.jpg',
+	'millefoglie_charlotte.jpeg': 'millefoglie-bruidstaart-room-spuiten.jpg',
+	'millefoglie_ons.jpeg': 'millefoglie-bruidstaart-charlotte-gijs.jpg',
+	'noa_bananencake.jpeg': 'bananencake-karamelcreme.jpg',
+	'noa_brownies.jpeg': 'chocolade-brownies.jpg',
+	'noa_bruidstaart_kader.jpeg': 'semi-naked-bruidstaart-verse-bloemen.jpg',
+	'noa_red_velvet_cookies.jpeg': 'red-velvet-cookies.jpg',
+	'noa_sweets_tafel.jpeg': 'sweettable-bruiloft.jpg',
+	'owners.jpeg': 'charlotte-gijs-hangende-hapjes.jpg',
+	'tiramisu_dienblad_gijs.jpeg': 'tiramisu-cacao-strooien-dienblad.jpg',
+	'tiramisu_dienblad_handen.jpeg': 'tiramisu-hangend-dienblad.jpg',
+	'tiramisutaart_bruiloft_aansnijden.jpeg': 'tiramisutaart-bruiloft-aansnijden.jpg',
+	'tiramisutaart_bruiloft_punt.jpeg': 'tiramisutaart-bruiloft-punt.jpg',
+	'tiramisutaart_cacao.jpg': 'tiramisutaart-cacao.jpg',
+	'tiramisutaart_hapje.jpg': 'tiramisutaart-hapje.jpg',
+	'tiramisutaart_opbouw.jpg': 'tiramisutaart-opbouw.jpg'
+};
