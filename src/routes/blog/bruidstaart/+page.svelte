@@ -270,10 +270,10 @@
 					{headline}
 				</h1>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-					Een klassieke hoge bruidstaart, maar dan precies zoals jullie in gedachten hebben.
-					Charlotte bakt hem op maat: elke laag in de smaak die jullie kiezen, botercrème in jullie
-					kleur en een afwerking die past bij de bloemen, de jurk of de styling. We laten niks te
-					wensen over.
+					Een klassieke hoge bruidstaart, maar dan precies zoals jullie in gedachten hebben. Wij
+					bakken hem op maat: elke laag in de smaak die jullie kiezen, botercrème in jullie kleur en
+					een afwerking die past bij de bloemen, de jurk of de styling. We laten niks te wensen
+					over.
 				</p>
 			</header>
 

@@ -7,7 +7,7 @@ const BORREL_IMAGE = '/images/burrata-bowl-live-opmaken.jpg';
 
 export const nl: Translations = {
 	meta: {
-		title: 'Live hapjes catering op locatie | Hangende Hapjes',
+		title: 'Live hapjes catering en bruidstaarten | Hangende Hapjes',
 		description:
 			'Verse tiramisu, bruidstaarten en hartige snacks, ter plekke gemaakt voor jouw gasten. Hapjes en borrel catering voor bruiloften, recepties en zakelijke events.'
 	},

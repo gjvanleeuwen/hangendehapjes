@@ -7,9 +7,9 @@ const BORREL_IMAGE = '/images/burrata-bowl-live-opmaken.jpg';
 
 export const en: Translations = {
 	meta: {
-		title: 'Live bites catering on location | Hangende Hapjes',
+		title: 'Live bites catering and wedding cakes | Hangende Hapjes',
 		description:
-			'Fresh tiramisu and burrata bowls, made on the spot for your guests. Bites & drinks catering for weddings, receptions and corporate events. From €425.'
+			'Fresh tiramisu, burrata bowls and wedding cakes, made on the spot for your guests. Catering for weddings, receptions and corporate events. From €425.'
 	},
 	nav: {
 		about: 'About',
