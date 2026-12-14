@@ -48,7 +48,6 @@ const buildConfirmation = (clean: Clean) => {
 				guests: 'Aantal gasten',
 				choice: 'Wat je wilt',
 				serving: 'Geserveerd',
-				referral: 'Hoe ons gevonden',
 				message: 'Bericht'
 			}
 		: {
@@ -58,7 +57,6 @@ const buildConfirmation = (clean: Clean) => {
 				guests: 'Number of guests',
 				choice: 'What you want',
 				serving: 'Served',
-				referral: 'How they found us',
 				message: 'Message'
 			};
 
@@ -72,7 +70,6 @@ const buildConfirmation = (clean: Clean) => {
 		clean.guests ? `${labels.guests}: ${clean.guests}` : null,
 		`${labels.choice}: ${serviceLabel} — ${clean.choice}`,
 		serving ? `${labels.serving}: ${serving}` : null,
-		clean.referral ? `${labels.referral}: ${clean.referral}` : null,
 		'',
 		`${labels.message}:`,
 		clean.message
@@ -148,7 +145,6 @@ const captureDeal = (
 				name: clean.name,
 				email: clean.email,
 				phone: clean.phone,
-				source: clean.referral,
 				firstTouch: clean.attribution,
 				eventDate: toDateOrNull(clean.eventDate),
 				eventDateText: clean.eventDate,
@@ -453,7 +449,6 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 		`Aantal gasten: ${clean.guests}`,
 		`Wat: ${serviceTypeLabel(clean.serviceType, clean.locale !== 'en')} — ${clean.choice}`,
 		serving ? `Geserveerd: ${serving}` : null,
-		clean.referral ? `Hoe ons gevonden: ${clean.referral}` : null,
 		clean.attribution ? `Bron (site): ${describeAttribution(clean.attribution)}` : null,
 		`Taal: ${clean.locale}`,
 		'',

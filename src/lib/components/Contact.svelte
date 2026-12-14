@@ -57,7 +57,6 @@
 	let customChoice = $state(''); // free text when "anders" is picked
 	let dagdeel = $state<'' | 'taartmoment' | 'receptie' | 'feest' | 'dessert' | 'voorgerecht'>('');
 	let servingTime = $state('');
-	let referral = $state('');
 	let message = $state('');
 	let subject = $state(''); // honeypot — must stay empty
 	// Opt-in to tell Meta (server-side, no pixel) that this lead came from an ad.
@@ -310,7 +309,6 @@
 					choice: choiceValue,
 					dagdeel: dagdeel ? t.contact.dagdelen[dagdeel] : '',
 					servingTime,
-					referral,
 					message,
 					subject,
 					locale,
@@ -343,7 +341,6 @@
 				surface,
 				serviceType: serviceType || 'none',
 				choice: choiceKey || 'none',
-				referral: referral ? 'provided' : 'empty',
 				metaConsent: showMetaConsent && metaConsent ? 'yes' : 'no',
 				...touchData()
 			});
@@ -358,7 +355,6 @@
 			customChoice = '';
 			dagdeel = '';
 			servingTime = '';
-			referral = '';
 			message = '';
 			subject = '';
 			metaConsent = false;
@@ -628,19 +624,6 @@
 							maxlength={5000}
 							placeholder={t.contact.placeholders.message}
 							bind:value={message}
-						/>
-					</div>
-					<div class="space-y-2 md:col-span-2">
-						<Label for="referral">
-							{t.contact.labels.referral}
-							<span class="text-xs text-muted-foreground">({t.contact.optional})</span>
-						</Label>
-						<Input
-							id="referral"
-							name="referral"
-							maxlength={200}
-							placeholder={t.contact.placeholders.referral}
-							bind:value={referral}
 						/>
 					</div>
 				</div>

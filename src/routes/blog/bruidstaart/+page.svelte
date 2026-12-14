@@ -99,18 +99,28 @@
 		}
 	};
 
+	/** Richtprijs for a guest count, rounded to €5, e.g. 50 → "575", 100 → "1.150". */
+	const priceFor = (guests: number) =>
+		(Math.round((guests * PRICE_PER_PERSON_EUR) / 5) * 5).toLocaleString('nl-NL');
+
 	const faqList: BlogFaq[] = [
 		{
 			id: 'bruidstaart-aantal-etages',
-			question: 'Hoe groot moet de bruidstaart zijn voor 25, 50 of 100 personen?',
+			question:
+				'Kan het ook een kleine bruidstaart zijn? En hoe groot wordt hij voor 50 of 100 personen?',
 			answer:
-				'We maken klassieke bruidstaarten vanaf 25 personen, dus ook een kleine bruidstaart kan. Onder de 50 gasten worden dat vaak twee etages, vanaf 50 personen kan het ook in drie. Voor 100 personen of meer bouwen we hoger en breder, zoals de taart bovenaan voor 120 personen. We passen de breedte en hoogte van de lagen aan op basis van het aantal personen. In ons gesprek bespreken we altijd even de wensen van hoe groot jullie de taart willen hebben. Voor elke laag kan je een andere smaak kiezen. We maken de taart altijd iets groter dan nodig zodat je niet te kort komt bij een ongeluk of snijverlies.'
+				'Ja, een kleine bruidstaart kan: we maken klassieke bruidstaarten vanaf 25 personen. Voor 25 tot 40 gasten worden dat meestal twee etages, voor 50 tot 80 personen vaak drie. Voor 100 personen of meer bouwen we hoger en breder, zoals de taart bovenaan voor 120 personen. We passen de breedte en hoogte van de lagen aan op basis van het aantal personen. In ons gesprek bespreken we altijd even de wensen van hoe groot jullie de taart willen hebben. Voor elke laag kan je een andere smaak kiezen. We maken de taart altijd iets groter dan nodig zodat je niet te kort komt bij een ongeluk of snijverlies.'
+		},
+		{
+			id: 'bruidstaart-prijs-per-aantal',
+			question: 'Wat kost een bruidstaart voor 30, 50 of 100 personen?',
+			answer: `Met onze richtprijs van €11,50 per persoon (excl. btw) kom je ongeveer hierop uit: 25 personen rond de €${priceFor(25)}, 30 personen €${priceFor(30)}, 40 personen €${priceFor(40)}, 50 personen €${priceFor(50)}, 60 personen €${priceFor(60)}, 80 personen €${priceFor(80)} en 100 personen rond de €${priceFor(100)}. Veel bloemen of een bijzondere afwerking maken het wat duurder, een simpele afwerking soms juist goedkoper. Je krijgt altijd een offerte op maat.`
 		},
 		{
 			id: 'bruidstaart-proeven',
-			question: 'Kunnen we de bruidstaart eerst proeven?',
+			question: 'Kunnen we de bruidstaart of trouwtaart eerst proeven?',
 			answer:
-				'Ja, proeven hoort bij het bestellen: zo kiezen jullie de smaken. Je proeft alle zes smaken en kiest per laag wat je wilt. Bestel je daarna de taart, dan zit de proeverij bij de prijs in. Zie je ervan af, dan rekenen we €35.'
+				'Ja, proeven hoort bij het bestellen: zo kiezen jullie de smaken. Met het proefdoosje proeven jullie alle zes smaken gewoon thuis, op je gemak, en kiezen jullie per laag wat je wilt. Bestel je daarna de taart, dan zit de proeverij bij de prijs in. Zie je ervan af, dan rekenen we €35.'
 		},
 		{
 			id: 'bruidstaart-sweets',
@@ -134,7 +144,7 @@
 			id: 'bruidstaart-bezorgen',
 			question: 'Bezorgen jullie de taart, of moeten we hem ophalen?',
 			answer:
-				'Wij bezorgen de taart al volledig gestapeld. Het kan dan bij de locatie in de koeling tot het taartmoment. Het bezorgen zit bij de prijs in, in het Gooi, Amsterdam en Utrecht. Daar voorbij rekenen we reiskosten voor de extra kilometers. Het aansnijden en serveren doen jullie zelf of je locatie. Wil je liever dat wij tussen je gasten door serveren? Kijk dan naar onze millefoglie of live tiramisu, of vraag ernaar in je aanvraag.'
+				'Wij bezorgen de taart al volledig gestapeld. Het kan dan bij de locatie in de koeling tot het taartmoment. Het bezorgen zit bij de prijs in, in het Gooi, Amsterdam, Utrecht, Amersfoort en Almere. Daar voorbij rekenen we reiskosten voor de extra kilometers. Het aansnijden en serveren doen jullie zelf of je locatie. Wil je liever dat wij tussen je gasten door serveren? Kijk dan naar onze millefoglie of live tiramisu, of vraag ernaar in je aanvraag.'
 		},
 		{
 			id: 'bruidstaart-allergies',
@@ -286,7 +296,8 @@
 					<strong>6 smaken:</strong> per laag te kiezen, eerst proeven met een proefdoosje.
 				</li>
 				<li>
-					<strong>Formaat:</strong> vanaf 25 personen, in twee of drie etages.
+					<strong>Formaat:</strong> vanaf 25 personen, dus ook een kleine bruidstaart, in twee of drie
+					etages.
 				</li>
 				<li>
 					<strong>Prijs:</strong> richtprijs €11,50 per persoon, sweets €6 tot €8 per portie (excl. btw).
@@ -300,7 +311,7 @@
 				<div class="aspect-3/2">
 					<Picture
 						src="/images/bruidstaart-aansnijden-rode-rozen.jpg"
-						alt="Bruidspaar snijdt een hoge klassieke bruidstaart met rode rozen aan terwijl gasten toekijken"
+						alt="Bruidspaar snijdt de trouwtaart aan, een hoge klassieke bruidstaart met rode rozen, terwijl gasten toekijken"
 						sizes="(min-width: 768px) 768px, 100vw"
 						loading="lazy"
 						class="size-full object-cover"
@@ -320,8 +331,8 @@
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Zodra we jullie aanvraag binnenkrijgen plannen we snel een online (video)gesprek in. We
 					bespreken jullie ideeen voor de dag en de taart, het thema, de andere styling en komen tot
-					een wensenlijst voor de bruidstaart. Met wat extra inspiratiefoto's of een moodboard maakt
-					Charlotte dan een plan en offerte.
+					een wensenlijst voor jullie trouwtaart. Met wat extra inspiratiefoto's of een moodboard
+					maakt Charlotte dan een plan en offerte.
 				</p>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Dit kan je allemaal kiezen en bepalen:
@@ -359,7 +370,7 @@
 						<div class="aspect-2/3">
 							<Picture
 								src="/images/semi-naked-bruidstaart-verse-bloemen.jpg"
-								alt="Semi-naked bruidstaart van drie etages met kleurrijke verse bloemen op een boomstamschijf"
+								alt="Semi-naked bruidstaart met verse bloemen, drie etages in kleurrijke tinten op een boomstamschijf"
 								sizes="(min-width: 768px) 376px, (min-width: 640px) 50vw, 100vw"
 								loading="lazy"
 								class="size-full object-cover"
@@ -397,12 +408,13 @@
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Welke smaak het wordt kan je het best bepalen door zelf te proeven. De bruidstaart
 					proeverij is inbegrepen bij het bestellen van jullie taart: je krijgt een proefdoosje met
-					alle zes smaken en kiest daarna voor elke laag de smaak die jullie willen. Proeven is
-					gratis maar mocht de taart bestelling toch niet doorgaan dan brengen we €35 in rekening.
+					alle zes smaken en kiest daarna voor elke laag de smaak die jullie willen. Zo proeven
+					jullie gewoon thuis, samen op de bank. Proeven is gratis maar mocht de taart bestelling
+					toch niet doorgaan dan brengen we €35 in rekening.
 				</p>
-				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-					Dit zijn onze smaken voor 2027:
-				</p>
+				<h3 class="pt-2 font-heading text-xl tracking-tight md:text-2xl">
+					Onze bruidstaart smaken voor 2027
+				</h3>
 				<ul
 					class="ml-6 list-disc space-y-2 text-base leading-relaxed text-muted-foreground md:text-lg"
 				>
@@ -490,10 +502,10 @@
 				<h2 class="font-heading text-2xl tracking-tight md:text-3xl">Maak er een sweettable van</h2>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Naast de bruidstaart maken we ook sweets en gebak, van cookies en brownies tot
-					tartelettes. Samen met de taart wordt dat een complete sweettable. De porties verdeel je
-					zoals jullie willen: een kleinere taart met meer sweets, of juist extra van allebei zodat
-					niemand misgrijpt. Sweets kosten zo'n €6 tot €8 per portie, afhankelijk van wat je kiest.
-					Ook iets hartigs voor de receptie? Kijk bij
+					tartelettes. Samen met de taart wordt dat een complete sweet table voor jullie bruiloft.
+					De porties verdeel je zoals jullie willen: een kleinere taart met meer sweets, of juist
+					extra van allebei zodat niemand misgrijpt. Sweets kosten zo'n €6 tot €8 per portie,
+					afhankelijk van wat je kiest. Ook iets hartigs voor de receptie? Kijk bij
 					<a href="/catering/bruiloft" class="underline hover:text-foreground"
 						>hapjes op je bruiloft</a
 					>.
@@ -573,7 +585,9 @@
 				class="mt-12 space-y-4"
 				use:trackInView={{ event: 'blog_bruidstaart_klassiek_prices_view' }}
 			>
-				<h2 class="font-heading text-2xl tracking-tight md:text-3xl">Wat kost een bruidstaart?</h2>
+				<h2 class="font-heading text-2xl tracking-tight md:text-3xl">
+					Wat kost een bruidstaart? Onze prijzen op een rij
+				</h2>
 				<p class="text-base leading-relaxed text-muted-foreground md:text-lg">
 					Een klassieke bruidstaart maken we helemaal op maat, dus de prijs hangt af van het aantal
 					etages, de afwerking, de bloemen en andere extra's die jullie kiezen. Als richtprijs kun

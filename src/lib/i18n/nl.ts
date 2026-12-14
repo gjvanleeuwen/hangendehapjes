@@ -285,7 +285,6 @@ export const nl: Translations = {
 			choice: 'Wat heb je in gedachten?',
 			dagdeel: 'Als welk onderdeel van je evenement?',
 			servingTime: 'En hoe laat ongeveer?',
-			referral: 'Hoe heb je over ons gehoord?',
 			message: 'Bericht'
 		},
 		options: {
@@ -331,7 +330,6 @@ export const nl: Translations = {
 			guests: 'bijv. 75',
 			location: 'Bijv. De Vorstin, Hilversum',
 			message: 'Vertel ons over je feest, sfeer, locatie, eventuele wensen en meer.',
-			referral: 'Bijv. via Instagram, een vriend, Google…',
 			choice: 'Vertel kort wat je zoekt'
 		},
 		metaConsent: {

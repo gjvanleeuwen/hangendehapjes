@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="nl">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Storyboard statische ads, januari 2027</title>
+		<link rel="stylesheet" href="templates/_fonts.css" />
+		<style>
+			/* Storyboard, geen export. Elke ad is ÉÉN beeld dat het hele verhaal vertelt:
+			   niemand hoeft te swipen. Meerdere foto's zitten in hetzelfde beeld (layouts hieronder).
+			   Kop, primaire tekst en knop zijn de velden uit Ads Manager.
+			   Tekst, foto's en layout per ad: de ADS-lijst onderaan. */
+			body { background: #e9e6dd; color: var(--ink); padding: 40px 32px 80px; }
+			h1 { font-weight: 600; font-size: 28px; }
+			.lead { max-width: 760px; margin-top: 8px; line-height: 1.5; opacity: 0.8; }
+			.bar { margin: 20px 0 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+			.bar button { font: inherit; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--teal); background: transparent; color: var(--teal); cursor: pointer; }
+			.bar button.on { background: var(--teal); color: var(--bone); }
+			.bar .gap { width: 16px; }
+			h2.group { margin-top: 56px; font-weight: 600; font-size: 24px; color: var(--teal); }
+			.wall { display: grid; grid-template-columns: repeat(auto-fill, 340px); gap: 36px 28px; margin-top: 18px; }
+			.ad h3 { font-weight: 600; font-size: 16px; }
+			.meta { margin: 4px 0 10px; font-size: 13px; opacity: 0.75; line-height: 1.45; min-height: 56px; }
+			.meta code { background: rgb(0 70 67 / 0.08); padding: 1px 5px; border-radius: 4px; }
+			.post { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgb(15 26 24 / 0.12); color: #111; font-family: -apple-system, 'Helvetica Neue', sans-serif; }
+			.head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+			.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: var(--bone); display: grid; place-items: center; font: 700 11px 'Outfit', sans-serif; }
+			.who { font-size: 13px; font-weight: 600; line-height: 1.2; }
+			.who small { display: block; font-weight: 400; font-size: 11px; color: #666; }
+			.cta { display: flex; justify-content: space-between; padding: 11px 12px; background: #f1f1f1; font-size: 13px; font-weight: 600; }
+			.headline { padding: 10px 12px 0; font-size: 14px; font-weight: 600; }
+			.primary { padding: 6px 12px 14px; font-size: 13px; line-height: 1.45; color: #222; }
+			.primary b { font-weight: 600; }
+
+			/* Het beeld. Alles in procenten, dus 4:5 en 9:16 gebruiken dezelfde layout. */
+			.frame { position: relative; width: 100%; aspect-ratio: 4 / 5; background: var(--bone); overflow: hidden; }
+			body.story .frame { aspect-ratio: 9 / 16; }
+			.frame .c { position: absolute; overflow: hidden; }
+			.frame .c img { width: 100%; height: 100%; object-fit: cover; display: block; }
+			.g { --g: 1.2%; }
+			/* full: één foto */
+			.full .c:nth-child(1) { inset: 0; width: 100%; height: 100%; }
+			/* split: twee foto's met de diagonale naad van de hero op de site */
+			.split .c:nth-child(1) { left: 0; top: 0; width: 100%; height: 54%; clip-path: polygon(0 0, 100% 0, 100% 73%, 0 99%); }
+			.split .c:nth-child(2) { left: 0; top: 40%; width: 100%; height: 60%; clip-path: polygon(0 24.5%, 100% 1%, 100% 100%, 0 100%); }
+			/* duo: twee staande foto's naast elkaar */
+			.duo .c:nth-child(1) { left: 0; top: 0; width: 49.4%; height: 100%; }
+			.duo .c:nth-child(2) { right: 0; top: 0; width: 49.4%; height: 100%; }
+			/* one-two: één staande foto links, twee gestapeld rechts */
+			.onetwo .c:nth-child(1) { left: 0; top: 0; width: 54%; height: 100%; }
+			.onetwo .c:nth-child(2) { right: 0; top: 0; width: 44.8%; height: 49.5%; }
+			.onetwo .c:nth-child(3) { right: 0; bottom: 0; width: 44.8%; height: 49.5%; }
+			/* bands: drie liggende stroken onder elkaar */
+			.bands .c { left: 0; width: 100%; height: 32.7%; }
+			.bands .c:nth-child(1) { top: 0; }
+			.bands .c:nth-child(2) { top: 33.65%; }
+			.bands .c:nth-child(3) { bottom: 0; }
+			/* hero3: liggende foto boven, drie details eronder */
+			.hero3 .c:nth-child(1) { left: 0; top: 0; width: 100%; height: 61%; }
+			.hero3 .c:nth-child(n + 2) { bottom: 0; width: 32.5%; height: 38%; }
+			.hero3 .c:nth-child(2) { left: 0; }
+			.hero3 .c:nth-child(3) { left: 33.75%; }
+			.hero3 .c:nth-child(4) { right: 0; }
+			/* inset: één foto met een tweede als fotoafdruk erop */
+			.inset .c:nth-child(1) { inset: 0; width: 100%; height: 100%; }
+			.inset .c:nth-child(2) { right: 5%; bottom: 5%; width: 40%; aspect-ratio: 1; border: 6px solid #fff; border-bottom-width: 18px; transform: rotate(4deg); box-shadow: 0 8px 22px rgb(0 0 0 / 0.35); }
+			.inset.left .c:nth-child(2) { right: auto; left: 5%; transform: rotate(-4deg); }
+			/* tags: smaak per laag, hoort bij het beeld (niet het prijslabel) */
+			.tag { position: absolute; left: 50%; transform: translate(-50%, -50%); background: var(--bone); color: var(--ink); font: 500 12px 'Outfit', sans-serif; padding: 6px 11px; border-radius: 999px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); white-space: nowrap; }
+			/* todo: foto die nog gemaakt moet worden (heel beeld, of alleen de onderste helft van een split) */
+			.todo { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 12%; background: repeating-linear-gradient(45deg, #ddd8cc, #ddd8cc 14px, #e6e2d8 14px, #e6e2d8 28px); color: var(--teal); font: 500 15px/1.45 'Outfit', sans-serif; }
+			.split .todo { top: 40%; padding-top: 22%; clip-path: polygon(0 24.5%, 100% 1%, 100% 100%, 0 100%); }
+			/* optioneel prijslabel, klein, in de huisstijl */
+			.label { position: absolute; left: 5%; top: 5%; background: var(--teal); color: var(--bone); font: 500 13px 'Outfit', sans-serif; letter-spacing: 0.02em; padding: 7px 12px; border-radius: 999px; display: none; }
+			body.labels .label { display: block; }
+		</style>
+	</head>
+	<body>
+		<h1>Statische ads, januari 2027</h1>
+		<p class="lead">
+			Elke ad is één beeld. Wie niet swipet heeft toch alles gezien: het product, het moment en
+			(in de kop) de prijs. Waar twee of drie foto's samen meer zeggen, staan ze in hetzelfde beeld.
+			Alle tekst is een voorzet om te herschrijven.
+		</p>
+		<div class="bar">
+			<button id="feed" class="on">Feed 4:5</button>
+			<button id="story">Story / Reels 9:16</button>
+			<span class="gap"></span>
+			<button id="labels">Prijslabel op het beeld aan/uit</button>
+		</div>
+		<main id="ads"></main>
+
+		<script>
+			const IMG = '../../static/images/optimized/';
+			const B2_PRIMARY = 'Trouwen in 2027? Wij bakken jullie bruidstaart: een botercrèmetaart in 6 smaken, met afwerking en bloemen naar keuze. Vanaf €11,50 per persoon. Check of jullie datum nog vrij is.';
+			/* slotkaart van de carrouselopties (ads met `us`) */
+			const US = ['charlotte-gijs-hangende-hapjes', '50% 50%'];
+			const DATUM = ' Check of jullie datum nog vrij is.';
+			/* photos: [naam, object-position, zoom?, zoompunt?]. layout: full | split | duo | onetwo | bands | hero3 | inset (+ ' left') */
+			const GROUPS = [
+				{
+					title: 'Tiramisu',
+					landing: '/blog/tiramisu-bruiloft',
+					ads: [
+						{
+							id: 'T1 · van opbouwen tot proeven',
+							utm: 'tiramisutaart-drieluik',
+							layout: 'onetwo',
+							note: 'Het hele verhaal in één beeld: wij bouwen hem op, jullie strooien de cacao, en dan proeven.',
+							photos: [['tiramisutaart-opbouw', '50% 40%'], ['tiramisutaart-cacao', '50% 50%'], ['tiramisutaart-bruiloft-punt', '55% 50%']],
+							label: 'Vanaf €475 voor 50 gasten',
+							headline: 'Tiramisutaart als bruidstaart',
+							primary: 'Een tiramisutaart als bruidstaart. Wij bouwen hem op locatie op en jullie maken hem zelf af met cacao. Vanaf €475 voor 50 gasten.' + DATUM,
+							us: 'Wij bouwen hem bij jullie op'
+						},
+						{
+							id: 'T2 · het taartmoment',
+							utm: 'tiramisutaart-kasteel',
+							layout: 'inset',
+							note: 'Echte bruiloft groot, de punt als fotoafdruk erop. Het stel in beeld is je doelgroep.',
+							photos: [['tiramisutaart-bruiloft-aansnijden', '50% 50%'], ['tiramisutaart-bruiloft-punt', '60% 45%']],
+							label: 'Vanaf €475 voor 50 gasten',
+							headline: 'Geen fondant. Tiramisu.',
+							primary: 'Trouwen in 2027 en liever tiramisu dan fondant? Onze tiramisutaart snijden jullie samen aan. Vanaf €475 voor 50 gasten.' + DATUM
+						},
+						{
+							id: 'T3 · hapje of taart?',
+							utm: 'tiramisu-hapje-of-taart',
+							layout: 'duo',
+							note: 'Twee staande foto\'s naast elkaar: links de tiramisu per gast vanaf het dienblad, rechts de taart.',
+							photos: [['tiramisu-cacao-strooien-dienblad', '50% 45%'], ['tiramisutaart-hapje', '50% 30%']],
+							label: 'Hapje €425 · taart €475',
+							headline: 'Tiramisu op je bruiloft: hapje of taart?',
+							primary: 'Tiramisu op je bruiloft kan bij ons op twee manieren. Vers per gast gemaakt, lopend tussen jullie gasten door (vanaf €425 voor 50), of als taart die jullie samen aansnijden (vanaf €475 voor 50).' + DATUM
+						},
+						{
+							id: 'T4 · vers per gast',
+							utm: 'tiramisu-hapje',
+							layout: 'split',
+							note: 'De cacao van dichtbij boven, het feest eronder. Dit is de ad voor het hangende hapje zelf.',
+							photos: [['tiramisu-hangend-dienblad.jpg', '50% 45%'], ['charlotte-hangend-dienblad-tussen-gasten', '55% 50%']],
+							label: 'Vanaf €425 voor 50 porties',
+							headline: 'Verse tiramisu, per gast gemaakt',
+							primary: 'Wij lopen met een dienblad om onze nek tussen jouw gasten door en maken elke tiramisu ter plekke: lange vingers, espresso, mascarpone en een mooie laag cacao. Vanaf €425 voor 50 porties.'
+						}
+					]
+				},
+				{
+					title: 'Millefoglie',
+					landing: '/blog/italiaanse-bruidstaart',
+					ads: [
+						{
+							id: 'M1 · de taart zelf',
+							utm: 'millefoglie-hero',
+							layout: 'inset left',
+							note: 'Het rode fruit doet het werk. Het aansnijden als fotoafdruk erop.',
+							photos: [['millefoglie-italiaanse-bruidstaart', '50% 50%'], ['millefoglie-bruidstaart-aansnijden', '50% 55%']],
+							label: 'Vanaf €525 voor 50 gasten',
+							headline: 'Millefoglie: de Italiaanse bruidstaart',
+							primary: 'Dunne lagen bladerdeeg, luchtige room en vers rood fruit. In Italië is dit dé bruidstaart. Vanaf €525 voor 50 gasten.' + DATUM,
+							us: 'Persoonlijk contact, van proeven tot aansnijden'
+						},
+						{
+							id: 'M2 · room spuiten, aansnijden',
+							utm: 'millefoglie-split',
+							layout: 'split',
+							note: 'Twee momenten in één beeld: wij aan het werk, jullie met het mes.',
+							photos: [['millefoglie-bruidstaart-room-spuiten', '50% 45%'], ['millefoglie-bruidstaart-aansnijden', '50% 60%']],
+							label: 'Vanaf €525 voor 50 gasten',
+							headline: 'Een bruidstaart die nog niemand had',
+							primary: 'Zoek je een bruidstaart die net wat anders is? Onze millefoglie: bladerdeeg, room en vers rood fruit. Vanaf €525 voor 50 gasten.' + DATUM
+						}
+					]
+				},
+				{
+					title: 'Bruidstaarten en sweettable',
+					landing: '/blog/bruidstaart',
+					ads: [
+						{
+							id: 'B1 · welke past bij jullie?',
+							utm: 'drie-taarten',
+							layout: 'bands',
+							note: 'Drie taarten in drie stroken: tiramisu boven, de klassieke taart op de sweettable in het midden, het stel dat de millefoglie afmaakt onder.',
+							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '50% 100%', 1.3, '25.5% 100%'], ['sweettable-bruiloft', '50% 70%'], ['millefoglie-bruidstaart-aansnijden.jpg', '50% 79%', 2.4, '47.5% 100%']],
+							label: 'Tiramisu · klassiek · millefoglie',
+							headline: 'Drie bruidstaarten. Welke past bij jullie?',
+							primary: 'Tiramisutaart (vanaf €475 voor 50), klassieke bruidstaart (vanaf €11,50 per persoon) of Italiaanse millefoglie (vanaf €525 voor 50). Welke past bij jullie?' + DATUM
+						},
+						{
+							id: 'B2a · klassiek, rode rozen',
+							utm: 'bruidstaart-rode-rozen',
+							layout: 'full',
+							note: 'Het aansnijmoment op een echte bruiloft. Zelfde tekst op alle vier, alleen de taart verschilt.',
+							photos: [['bruidstaart-aansnijden-rode-rozen', '52% 50%']],
+							label: 'Vanaf €11,50 per persoon',
+							headline: 'Jullie bruidstaart, door ons gebakken',
+							primary: B2_PRIMARY,
+							us: 'Wij bakken hem zelf'
+						},
+						{
+							id: 'B2b · klassiek, orchidee',
+							utm: 'bruidstaart-orchidee',
+							layout: 'full',
+							note: 'Alleen de taart, strak met orchidee.',
+							photos: [['bruidstaart-botercreme-orchidee', '50% 50%']],
+							label: 'Vanaf €11,50 per persoon',
+							headline: 'Jullie bruidstaart, door ons gebakken',
+							primary: B2_PRIMARY
+						},
+						{
+							id: 'B2c · klassiek, semi-naked',
+							utm: 'bruidstaart-semi-naked',
+							layout: 'full',
+							note: 'Semi-naked met verse bloemen.',
+							photos: [['semi-naked-bruidstaart-verse-bloemen', '50% 50%']],
+							label: 'Vanaf €11,50 per persoon',
+							headline: 'Jullie bruidstaart, door ons gebakken',
+							primary: B2_PRIMARY
+						},
+						{
+							id: 'B2d · klassiek, herfst',
+							utm: 'bruidstaart-herfst',
+							layout: 'full',
+							note: 'De herfsttaart met paddenstoelen: de meest afwijkende van de vier.',
+							photos: [['bruidstaart-herfst-paddenstoelen', '50% 50%']],
+							label: 'Vanaf €11,50 per persoon',
+							headline: 'Jullie bruidstaart, door ons gebakken',
+							primary: B2_PRIMARY
+						},
+						{
+							id: 'B3 · elke laag een andere smaak',
+							utm: 'bruidstaart-smaak-per-laag',
+							layout: 'full',
+							note: 'Tegen het idee dat bruidstaart droog is en overal hetzelfde smaakt: de smaak staat per laag op de taart. LET OP: de drie smaken zijn een voorbeeld, vul in wat deze taart echt had.',
+							photos: [['semi-naked-bruidstaart-verse-bloemen', '50% 50%']],
+							tags: [['Citroen blauwe bes', '16%'], ['Red velvet', '40%'], ['Chocolade hazelnoot karamel', '68%']],
+							label: 'Vanaf €11,50 per persoon',
+							headline: 'Elke laag een andere smaak',
+							primary: 'Bruidstaart: mooi, maar droog en overal hetzelfde? Niet bij ons. Wij bakken hem op maat en jullie kiezen per laag de smaak en de vulling, uit 6 smaken. Vanaf €11,50 per persoon.' + DATUM
+						},
+						{
+							id: 'B4 · eerst proeven',
+							utm: 'bruidstaart-proefdoosje',
+							layout: 'full',
+							note: 'Het sterkste bewijs dat hij lekker is: je proeft hem eerst. Deze foto bestaat nog niet.',
+							photos: [],
+							todo: 'Foto nodig: het proefdoosje open, van boven, met de 6 smaken naast elkaar. Liefst met een hand of vork erin.',
+							label: 'Proeven inbegrepen',
+							headline: 'Proef eerst alle 6 smaken, thuis op de bank',
+							primary: 'Twijfel je of een bruidstaart wel lekker is? Proef hem eerst. Jullie krijgen een proefdoosje met alle 6 smaken en kiezen daarna per laag wat het wordt.' + DATUM
+						},
+						{
+							id: 'B5 · de binnenkant',
+							utm: 'bruidstaart-binnenkant',
+							layout: 'split',
+							note: 'Buitenkant boven, binnenkant onder. De onderste foto bestaat nog niet; een beeld uit de bakvideo kan ook.',
+							photos: [['bruidstaart-botercreme-perzik-rozen', '50% 35%']],
+							todo: 'Foto nodig: een aangesneden punt van dichtbij, zodat je de lagen en de vulling ziet.',
+							label: 'Vanaf €11,50 per persoon',
+							headline: 'Zo ziet hij er vanbinnen uit',
+							primary: 'Een bruidstaart moet niet alleen mooi zijn. Jullie kiezen per laag de smaak en de vulling, en proeven eerst. Vanaf €11,50 per persoon.' + DATUM
+						},
+						{
+							id: 'SW1 · sweettable',
+							utm: 'sweettable',
+							layout: 'hero3',
+							note: 'De hele tafel boven (liggende foto past hier wel), drie sweets van dichtbij eronder.',
+							photos: [['sweettable-bruiloft', '50% 55%'], ['red-velvet-cookies', '50% 45%'], ['chocolade-brownies', '50% 45%'], ['bananencake-karamelcreme', '35% 50%']],
+							label: 'Sweets €6 tot €8 per portie',
+							headline: 'Maak er een sweettable van',
+							primary: 'Naast de bruidstaart bakken we cookies, brownies, tartelettes en meer. Jullie verdelen de porties zelf tussen taart en sweets. Sweets zo’n €6 tot €8 per portie.' + DATUM
+						}
+					]
+				},
+				{
+					title: 'Hangende hapjes',
+					landing: '/#products',
+					ads: [
+						{
+							id: 'H1 · hartig of zoet?',
+							utm: 'hartig-zoet',
+							layout: 'split',
+							note: 'Burrata boven, tiramisu onder, de naad van de site ertussen. De vraag staat in de kop. Kaart 1 werkt ook alleen.',
+							photos: [['burrata-bowl-live-opmaken', '50% 50%'], ['tiramisu-hangend-dienblad.jpg', '50% 50%']],
+							label: 'Vanaf €425 voor 50 porties',
+							headline: 'Hartig of zoet?',
+							primary: 'Hartig of zoet? Wij lopen met een dienblad om onze nek tussen jouw gasten door en maken elke portie ter plekke. Burrata vanaf €450, tiramisu vanaf €425, voor 50 porties.',
+							more: [
+								{ photos: [['charlotte-hangend-dienblad-tussen-gasten', '60% 50%']], headline: 'Hartig: burrata, ter plekke gemaakt', label: 'Burrata vanaf €450 voor 50', note: 'Swipe: Charlotte met de burrata tussen de gasten.' },
+								{ photos: [['gijs-burrata-bowl-evenement', '55% 40%']], headline: 'Zoet: tiramisu, vers per gast', label: 'Tiramisu vanaf €425 voor 50', note: 'Swipe: Gijs met de tiramisu. (Bestandsnaam zegt burrata, de foto is tiramisu.)' }
+							]
+						}
+					]
+				}
+			];
+
+			const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+			document.getElementById('ads').innerHTML = GROUPS.map(
+				(g) => `
+				<h2 class="group">${g.title}</h2>
+				<div class="wall">
+					${g.ads
+						.flatMap((ad) => (ad.more ? [ad, ...ad.more.map((m, i) => ({ ...ad, ...m, id: ad.id.split(' · ')[0] + ' · kaart ' + (i + 2) + ' (swipe)', layout: 'full', primary: '', more: null }))] : [ad]))
+						.flatMap((ad) => (ad.us ? [ad, { ...ad, id: ad.id.split(' · ')[0] + ' · kaart 2 (swipe): wij', layout: 'full', photos: [US], headline: ad.us, primary: '', label: 'Gijs en Charlotte', note: 'Carrouseloptie: zelfde ad met ons als tweede en laatste kaart. Kaart 1 werkt ook alleen.' }] : [ad]))
+						.map(
+							(ad) => `
+						<div class="ad">
+							<h3>${esc(ad.id)}</h3>
+							<p class="meta">${esc(ad.note)}<br /><code>${g.landing}</code> · <code>${ad.utm}</code></p>
+							<article class="post">
+								<div class="head"><div class="avatar">HH</div><div class="who">hangendehapjes<small>Gesponsord</small></div></div>
+								<div class="frame ${ad.layout}">
+									${ad.photos.map(([p, pos, zoom, origin]) => `<div class="c"><img src="${p.includes('/') ? p : p.includes('.') ? '../../static/images/' + p : IMG + p + '-960.webp'}" style="object-position:${pos}${zoom ? `;transform:scale(${zoom});transform-origin:${origin || pos}` : ''}" alt="" title="${p}" /></div>`).join('')}
+									${(ad.tags || []).map(([t, y]) => `<div class="tag" style="top:${y}">${esc(t)}</div>`).join('')}${ad.todo ? `<div class="todo">${esc(ad.todo)}</div>` : ''}
+									<div class="label">${esc(ad.label)}</div>
+								</div>
+								<div class="cta"><span>Meer informatie</span><span>›</span></div>
+								<div class="headline">${esc(ad.headline)}</div>
+								<div class="primary">${ad.primary ? `<b>hangendehapjes</b> ${esc(ad.primary)}` : "&nbsp;"}</div>
+							</article>
+						</div>`
+						)
+						.join('')}
+				</div>`
+			).join('');
+
+			const $ = (id) => document.getElementById(id);
+			for (const id of ['feed', 'story'])
+				$(id).onclick = () => {
+					document.body.classList.toggle('story', id === 'story');
+					$('feed').classList.toggle('on', id === 'feed');
+					$('story').classList.toggle('on', id === 'story');
+				};
+			$('labels').onclick = () => $('labels').classList.toggle('on', document.body.classList.toggle('labels'));
+		</script>
+	</body>
+</html>

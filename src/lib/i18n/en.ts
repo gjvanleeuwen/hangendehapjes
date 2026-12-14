@@ -281,7 +281,6 @@ export const en: Translations = {
 			choice: 'What do you have in mind?',
 			dagdeel: 'When should we serve?',
 			servingTime: 'Or a time',
-			referral: 'How did you hear about us?',
 			message: 'Message'
 		},
 		options: {
@@ -327,7 +326,6 @@ export const en: Translations = {
 			guests: 'e.g. 75',
 			location: 'E.g. De Vorstin, Hilversum',
 			message: 'Tell us about your party, the vibe, venue, any wishes and more.',
-			referral: 'E.g. via Instagram, a friend, Google…',
 			choice: 'Tell us briefly what you’re after'
 		},
 		metaConsent: {

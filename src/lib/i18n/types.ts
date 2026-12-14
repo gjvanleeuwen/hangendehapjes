@@ -126,7 +126,6 @@ export type Translations = {
 			choice: string;
 			dagdeel: string;
 			servingTime: string;
-			referral: string;
 			message: string;
 		};
 		options: {
@@ -176,7 +175,6 @@ export type Translations = {
 			guests: string;
 			location: string;
 			message: string;
-			referral: string;
 			choice: string;
 		};
 		/** Opt-in to share a hashed email + ad click id with Meta; only shown to visitors from Instagram/Facebook. */
