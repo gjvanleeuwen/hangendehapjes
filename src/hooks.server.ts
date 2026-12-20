@@ -3,9 +3,28 @@ import { notifyError } from '$lib/server/notify';
 import { ADMIN_COOKIE, verifyToken } from '$lib/server/admin-auth';
 import { RENAMED_IMAGES } from '$lib/server/image-redirects';
 import { fallbackSrc } from '$lib/images';
+import { dev } from '$app/environment';
+
+const FORM_TYPES = ['application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain'];
+const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+/** Server-to-server form POSTs that carry no Origin header. */
+const CSRF_EXEMPT = new Set(['/api/mollie/webhook']);
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname;
+
+	// SvelteKit's own CSRF check, moved here so CSRF_EXEMPT can skip it
+	// (svelte.config.js trusts all origins for that reason). Same rule: a
+	// cross-site form submission is refused. Like SvelteKit, not in dev.
+	if (!dev && UNSAFE_METHODS.has(event.request.method) && !CSRF_EXEMPT.has(path)) {
+		const type = event.request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase();
+		const origin = event.request.headers.get('origin');
+		if (type && FORM_TYPES.includes(type) && origin !== event.url.origin) {
+			return new Response(`Cross-site ${event.request.method} form submissions are forbidden`, {
+				status: 403
+			});
+		}
+	}
 
 	if (path === '/blog/burrata-bruiloft') {
 		throw redirect(301, '/blog/burrata-catering');

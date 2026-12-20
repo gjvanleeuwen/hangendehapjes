@@ -13,8 +13,9 @@
 	} from '$lib/deals';
 	import { keepValues, selectClass } from './shared';
 
-	// Which offerte the client sees, and how they pay. One ?/update form.
-	let { deal }: { deal: Deal } = $props();
+	// Which offerte the client sees, and how they pay. One ?/update form; the
+	// Mollie buttons post the same fields to ?/mollieLink and ?/mollieCheck.
+	let { deal, mollie = null }: { deal: Deal; mollie?: 'test' | 'live' | null } = $props();
 
 	const activeQuoteId = $derived(activeQuoteOf(deal)?.id ?? '');
 
@@ -25,7 +26,10 @@
 	);
 
 	const suggestedFinalPayment = $derived.by(() => {
-		if (deal.finalPaymentAmount != null) return deal.finalPaymentAmount;
+		if (paymentTerm === 'achteraf' && paymentTerm !== deal.paymentTerm)
+			return deal.offerteAmount ?? '';
+		if (paymentTerm === deal.paymentTerm && deal.finalPaymentAmount != null)
+			return deal.finalPaymentAmount;
 		if (deal.offerteAmount == null) return '';
 		const deposit = Number(suggestedDeposit) || 0;
 		return Math.max(0, Math.round((deal.offerteAmount - deposit) * 100) / 100);
@@ -36,6 +40,9 @@
 
 <form method="POST" action="?/update" class="space-y-4" use:enhance={keepValues}>
 	<input type="hidden" name="id" value={deal.id} />
+	<!-- Enter in a field submits the first submit button: keep that a plain save,
+	     not the Mollie buttons further down. -->
+	<button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Opslaan</button>
 
 	<div class="grid gap-3 sm:grid-cols-2">
 		<div class="space-y-1">
@@ -95,8 +102,9 @@
 				type="url"
 				value={deal.depositLink}
 				maxlength={500}
-				placeholder="https://www.mollie.com/checkout/..."
+				placeholder="https://payment-links.mollie.com/payment/..."
 			/>
+			{@render mollieButtons('deposit', deal.depositMollieId, deal.depositStatus)}
 		</div>
 	</div>
 	{#if paymentTerm === 'achteraf'}
@@ -137,10 +145,50 @@
 				type="url"
 				value={deal.finalPaymentLink}
 				maxlength={500}
-				placeholder="https://www.mollie.com/checkout/..."
+				placeholder="https://payment-links.mollie.com/payment/..."
 			/>
+			{@render mollieButtons('final', deal.finalPaymentMollieId, deal.finalPaymentStatus)}
 		</div>
 	</div>
 
-	<Button type="submit">Offerte & betalen opslaan</Button>
+	<div class="flex flex-wrap items-center gap-3">
+		<Button type="submit">Offerte & betalen opslaan</Button>
+		{#if mollie && (deal.depositMollieId || deal.finalPaymentMollieId)}
+			<Button type="submit" variant="outline" formaction="?/mollieCheck">
+				Check betaling bij Mollie
+			</Button>
+		{/if}
+	</div>
+	{#if mollie === 'test'}
+		<p class="text-xs text-muted-foreground">
+			Mollie staat in testmodus: links werken, maar er gaat geen echt geld over.
+		</p>
+	{:else if !mollie}
+		<p class="text-xs text-muted-foreground">
+			Zet MOLLIE_API_KEY in .env om betaallinks hier te maken.
+		</p>
+	{/if}
 </form>
+
+{#snippet mollieButtons(kind: 'deposit' | 'final', mollieId: string, status: string)}
+	{#if mollie}
+		<div class="flex flex-wrap items-center gap-2">
+			<Button
+				type="submit"
+				size="sm"
+				variant="outline"
+				formaction="?/mollieLink"
+				name="mollieKind"
+				value={kind}
+				disabled={status === 'paid' || (kind === 'deposit' && paymentTerm === 'achteraf')}
+			>
+				{mollieId ? 'Nieuwe Mollie-link' : 'Maak Mollie-link'}
+			</Button>
+			{#if mollieId}
+				<span class="text-xs text-muted-foreground">
+					{status === 'paid' ? 'Betaald' : 'Mollie-link actief, wacht op betaling'}
+				</span>
+			{/if}
+		</div>
+	{/if}
+{/snippet}

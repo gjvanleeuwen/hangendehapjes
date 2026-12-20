@@ -151,6 +151,7 @@ export async function ensureSchema(): Promise<Sql | null> {
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS herinnering_2_op date`;
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS gebeld_op date`;
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS kans text NOT NULL DEFAULT ''`;
+			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS draaiboek text NOT NULL DEFAULT '{}'`;
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS event_sheet text NOT NULL DEFAULT '{}'`;
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS invoices text NOT NULL DEFAULT '[]'`;
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS lost_reason text NOT NULL DEFAULT ''`;
@@ -190,6 +191,12 @@ export async function ensureSchema(): Promise<Sql | null> {
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS ops_json text NOT NULL DEFAULT '{}'`;
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS ops_completed_at timestamptz`;
 			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS ops_audit text NOT NULL DEFAULT '[]'`;
+			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS deposit_mollie_id text NOT NULL DEFAULT ''`;
+			// Questions mode replaces the on/off flag. Deals that had them off stay
+			// off; the flag is kept in step on save, so this is a no-op after once.
+			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS portal_questions_mode text NOT NULL DEFAULT 'auto'`;
+			await sql`UPDATE deals SET portal_questions_mode = 'uit' WHERE portal_questions_enabled = false AND portal_questions_mode = 'auto'`;
+			await sql`ALTER TABLE deals ADD COLUMN IF NOT EXISTS final_payment_mollie_id text NOT NULL DEFAULT ''`;
 			await sql`CREATE UNIQUE INDEX IF NOT EXISTS deals_acceptance_token_unique ON deals (acceptance_token) WHERE acceptance_token <> ''`;
 
 			// Doorlopende factuurnummers per handelsnaam en jaar. De teller staat

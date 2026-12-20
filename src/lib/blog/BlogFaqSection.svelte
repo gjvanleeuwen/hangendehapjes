@@ -10,7 +10,7 @@
 	}: Props = $props();
 </script>
 
-<section class="mt-12">
+<section id="faq" class="mt-12 scroll-mt-20">
 	<h2 class="font-heading text-2xl tracking-tight md:text-3xl">{heading}</h2>
 	{#if intro}
 		<p class="mt-2 text-base text-muted-foreground">{intro}</p>

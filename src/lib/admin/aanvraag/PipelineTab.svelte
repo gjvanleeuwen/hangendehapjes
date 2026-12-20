@@ -2,7 +2,7 @@
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { formatEUR } from '$lib/admin/calc';
-	import type { Deal } from '$lib/deals';
+	import { hasPortalAccord, type Deal } from '$lib/deals';
 	import FormCard from './FormCard.svelte';
 
 	// Dates, follow-up and money. Status, reden and kans live in the header and
@@ -29,7 +29,7 @@
 			fields: [
 				{ name: 'firstReplyOn', label: 'Eerste reactie' },
 				{ name: 'offerteVerstuurdOp', label: 'Verstuurd' },
-				{ name: 'geldigTot', label: 'Geldig tot' }
+				{ name: 'geldigTot', label: 'Datum in optie t/m' }
 			]
 		},
 		{
@@ -58,7 +58,7 @@
 		<div class="grid grid-cols-[6rem_1fr] items-start gap-3">
 			<div class="pt-1.5 text-xs text-muted-foreground">{g.title}</div>
 			<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-				{#each g.fields as f (f.name)}
+				{#each g.fields.filter((f) => f.name !== 'geldigTot' || !hasPortalAccord(deal)) as f (f.name)}
 					<div class="space-y-1">
 						<Label for="p-{f.name}" class="text-xs text-muted-foreground">{f.label}</Label>
 						<Input id="p-{f.name}" name={f.name} type="date" value={dateOf(f.name)} />

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import type { Deal } from '$lib/deals';
-	import { dateInputValue, keepValues, portalLinkState } from './shared';
+	import { hasPortalAccord, portalCancelled, type Deal } from '$lib/deals';
+	import { dateInputValue, keepValues, portalExpiryDate, portalLinkState } from './shared';
 
 	// Klantlink in the list: its state, and the end date you can change in place.
 	// Posts ?/update and ?/extendAcceptance.
@@ -15,6 +15,7 @@
 
 	const linkState = $derived(portalLinkState(deal, today));
 
+	const expiry = $derived(portalExpiryDate(deal));
 	const label: Record<string, { text: string; cls: string }> = {
 		accepted: { text: 'Akkoord', cls: 'text-emerald-700' },
 		active: { text: 'Actief', cls: 'text-foreground' },
@@ -31,18 +32,26 @@
 {:else}
 	<div class="space-y-1">
 		<div class="text-xs font-medium {label[linkState].cls}">{label[linkState].text}</div>
-		<form method="POST" action="{actionBase}?/update" use:enhance={keepValues}>
-			<input type="hidden" name="id" value={deal.id} />
-			<input
-				type="date"
-				name="acceptanceExpiresAt"
-				value={dateInputValue(deal.acceptanceExpiresAt)}
-				onchange={submitOnChange}
-				aria-label="Klantlink geldig t/m"
-				class="h-7 w-full rounded-md border border-input bg-background px-1.5 text-xs"
-			/>
-		</form>
-		{#if linkState === 'expired' || linkState === 'soon'}
+		{#if hasPortalAccord(deal)}
+			{#if linkState !== 'off'}
+				<span class="text-xs text-muted-foreground"
+					>{expiry ? expiry.split('-').reverse().join('-') : 'Datum volgt'}</span
+				>
+			{/if}
+		{:else if !portalCancelled(deal)}
+			<form method="POST" action="{actionBase}?/update" use:enhance={keepValues}>
+				<input type="hidden" name="id" value={deal.id} />
+				<input
+					type="date"
+					name="acceptanceExpiresAt"
+					value={dateInputValue(deal.acceptanceExpiresAt)}
+					onchange={submitOnChange}
+					aria-label="Klantlink geldig t/m"
+					class="h-7 w-full rounded-md border border-input bg-background px-1.5 text-xs"
+				/>
+			</form>
+		{/if}
+		{#if !hasPortalAccord(deal) && (linkState === 'expired' || linkState === 'soon')}
 			<form method="POST" action="{actionBase}?/extendAcceptance" use:enhance={keepValues}>
 				<input type="hidden" name="id" value={deal.id} />
 				<input type="hidden" name="days" value="14" />

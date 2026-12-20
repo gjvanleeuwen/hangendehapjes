@@ -1,3 +1,4 @@
+import type { DraaiboekEdits } from '$lib/draaiboek';
 // Client-safe deal types, constants and pure helpers. No DB imports here so it
 // can be used from both server code and Svelte components. The actual database
 // access lives in $lib/server/deals.ts.
@@ -140,7 +141,7 @@ export type Deal = {
 	costs: number | null; // our costs excl. BTW (ingredients, travel, rentals…)
 	timeSpent: Record<string, number>; // hours per process phase (see TIME_PHASES)
 	offerteVerstuurdOp: string | null; // YYYY-MM-DD
-	geldigTot: string | null; // YYYY-MM-DD
+	geldigTot: string | null; // Last day of the event-date hold, not a price expiry.
 	geaccepteerdOp: string | null; // YYYY-MM-DD
 	firstReplyOn: string | null; // YYYY-MM-DD, our first answer (auto-stamped when leaving 'nieuw')
 	afgewezenOp: string | null; // YYYY-MM-DD, client said no (auto-stamped on 'afgewezen')
@@ -151,6 +152,7 @@ export type Deal = {
 	herinnering2Op: string | null; // YYYY-MM-DD
 	gebeldOp: string | null; // YYYY-MM-DD
 	kans: string; // one of KANS_LEVELS: our gut feeling this one books
+	draaiboek: DraaiboekEdits;
 	eventSheet: Record<string, unknown>; // saved edits of the printable event sheet
 	lostReason: string; // one of LOST_REASONS
 	acceptanceToken: string;
@@ -177,10 +179,15 @@ export type Deal = {
 	finalPaymentAmount: number | null;
 	finalPaymentLink: string;
 	finalPaymentStatus: string;
+	/** Mollie payment link ids (pl_…) behind the links above, '' when pasted by hand. */
+	depositMollieId: string;
+	finalPaymentMollieId: string;
 	quoteVersions: QuoteVersion[];
 	invoices: InvoiceRecord[]; // facturen we put in the klantportaal
 	activeQuoteId: string;
 	portalQuestionsEnabled: boolean;
+	/** When the practical questions show in the portal; see questionsOpen(). */
+	portalQuestionsMode: QuestionsMode;
 	portalNote: string; // free note shown to the client in the portal
 	opsQuestions: OpsQuestion[];
 	opsJson: Record<string, string>;
@@ -226,6 +233,7 @@ export type DealInput = {
 	herinnering2Op?: string | null;
 	gebeldOp?: string | null;
 	kans?: string;
+	draaiboek?: DraaiboekEdits;
 	eventSheet?: Record<string, unknown>;
 	lostReason?: string;
 	acceptanceToken?: string;
@@ -248,10 +256,13 @@ export type DealInput = {
 	finalPaymentAmount?: number | null;
 	finalPaymentLink?: string;
 	finalPaymentStatus?: string;
+	depositMollieId?: string;
+	finalPaymentMollieId?: string;
 	quoteVersions?: QuoteVersion[];
 	invoices?: InvoiceRecord[];
 	activeQuoteId?: string;
 	portalQuestionsEnabled?: boolean;
+	portalQuestionsMode?: QuestionsMode;
 	portalNote?: string;
 	opsQuestions?: OpsQuestion[];
 	opsJson?: Record<string, string>;
@@ -266,7 +277,7 @@ export type DealInput = {
 	createdAt?: string | null; // backfill override for past aanvragen
 };
 
-export const TERMS_VERSION = '2026-07-02-v1';
+export const TERMS_VERSION = '2026-12-20-v3';
 
 export type QuoteLineItem = {
 	description: string;
@@ -471,7 +482,10 @@ export function toPublicQuote(quote: QuoteVersion): PublicQuoteVersion {
 	return pub;
 }
 
-export function quoteDealFields(quote: QuoteVersion): Partial<DealInput> {
+export function quoteDealFields(
+	quote: QuoteVersion,
+	paymentTerm: PaymentTerm = 'aanbetaling'
+): Partial<DealInput> {
 	const totals = calcTotals(quote.lineItems, {
 		mode: quote.discountMode,
 		value: quote.discountValue
@@ -483,7 +497,8 @@ export function quoteDealFields(quote: QuoteVersion): Partial<DealInput> {
 		btwAmount,
 		prepaymentAmount: depositAmount,
 		depositAmount,
-		finalPaymentAmount: round2(totals.total - depositAmount)
+		finalPaymentAmount:
+			paymentTerm === 'achteraf' ? totals.total : round2(totals.total - depositAmount)
 	};
 
 	if (quote.costs != null && Number.isFinite(quote.costs)) fields.costs = quote.costs;
@@ -524,6 +539,11 @@ export function normalizePaymentTerm(value: unknown): PaymentTerm {
 	return (PAYMENT_TERMS as readonly string[]).includes(s) ? (s as PaymentTerm) : 'aanbetaling';
 }
 
+// A waived deposit also means there is no upfront payment to agree to.
+export function portalPaymentTerm(deal: Pick<Deal, 'paymentTerm' | 'depositStatus'>): PaymentTerm {
+	return deal.depositStatus === 'waived' ? 'achteraf' : deal.paymentTerm;
+}
+
 /**
  * The lines a client ticks the akkoord box for.
  *
@@ -533,22 +553,11 @@ export function normalizePaymentTerm(value: unknown): PaymentTerm {
  * actually shown, which is the one thing a signature record must never do.
  */
 export function termsSummaryFor(paymentTerm: PaymentTerm): string[] {
-	const signature =
-		'Door dit formulier te verzenden en dit vakje aan te vinken plaats ik een digitale handtekening.';
-
-	if (paymentTerm === 'achteraf') {
-		return [
-			signature,
-			'Ik ga akkoord met de offerte, de algemene voorwaarden en de praktische afspraken.',
-			'De boeking staat hiermee vast. Het totaalbedrag op de eindfactuur is afhankelijk van het aantal gasten en eventuele aanpassingen maar is tenminste 50% van de geaccordeerde offerte.'
-		];
-	}
-
 	return [
-		signature,
-		'Ik ga akkoord met de offerte, de algemene voorwaarden, de praktische afspraken en de aanbetaling.',
-		'Ik begrijp dat de boeking pas definitief is nadat Hangende Hapjes de aanbetaling heeft ontvangen.',
-		'De aanbetaling wordt verrekend met de eindfactuur.'
+		paymentTerm === 'achteraf'
+			? 'Ik ga akkoord met de offerte, de algemene voorwaarden en betaling na het feest.'
+			: 'Ik ga akkoord met de offerte, de algemene voorwaarden en de aanbetaling van 50%.',
+		'Door dit formulier te verzenden plaats ik mijn digitale handtekening.'
 	];
 }
 
@@ -953,23 +962,84 @@ export function toDateOrNull(value: string | null | undefined): string | null {
 	return `${y}-${mo}-${d}`;
 }
 
-// After an akkoord the klantlink stays open until this many days after the
-// event: long enough for the practical questions, the eindfactuur and paying
-// it, also when we mark payments that came in outside the link.
-export const PORTAL_DAYS_AFTER_EVENT = 21;
+export const DATE_HOLD_DAYS = 30;
+
+// The offer price survives the hold. Respect shorter agreed holds and never
+// reserve a date beyond the event. Calendar arithmetic avoids DST shifts.
+export function dateHoldUntil(
+	sentOn: string | null,
+	agreedUntil: string | null,
+	eventDate: string | null
+) {
+	const start = toDateOrNull(sentOn);
+	let until = toDateOrNull(agreedUntil);
+	if (start) {
+		const date = new Date(start + 'T00:00:00Z');
+		date.setUTCDate(date.getUTCDate() + DATE_HOLD_DAYS);
+		const limit = date.toISOString().slice(0, 10);
+		if (!until || until > limit) until = limit;
+	}
+	return until && eventDate && eventDate < until ? eventDate : until;
+}
+
+export const PORTAL_DAYS_AFTER_EVENT = 30;
+
+type PortalBooking = Pick<Deal, 'acceptedTermsAt' | 'geaccepteerdOp' | 'status'>;
+
+// Digital signing and processing the booking in admin can happen days apart.
+export const hasPortalAccord = (deal: PortalBooking) =>
+	Boolean(deal.acceptedTermsAt || deal.geaccepteerdOp || isWon(deal));
+
+export const portalCancelled = (deal: Pick<Deal, 'status'>) =>
+	deal.status === 'afgewezen' || deal.status === 'afgewezen_intern';
+
+type PortalDates = PortalBooking & Pick<Deal, 'eventDate' | 'acceptanceExpiresAt'>;
+
+// Enforce the minimum on reads too, including links issued before this rule.
+// Without an event date there is no safe cutoff for a booked portal yet.
+export function portalExpiry(deal: PortalDates): string | null {
+	const { acceptanceExpiresAt } = deal;
+	if (!hasPortalAccord(deal)) return acceptanceExpiresAt;
+	const eventDate = toDateOrNull(deal.eventDate);
+	if (!eventDate) return null;
+	const target = new Date(`${eventDate}T23:59:59.999Z`);
+	target.setUTCDate(target.getUTCDate() + PORTAL_DAYS_AFTER_EVENT);
+	return acceptanceExpiresAt && Date.parse(acceptanceExpiresAt) > target.getTime()
+		? acceptanceExpiresAt
+		: target.toISOString();
+}
+
+export function portalAccessible(
+	deal: PortalDates & Pick<Deal, 'acceptanceEnabled'>,
+	now = Date.now()
+): boolean {
+	if (!deal.acceptanceEnabled || portalCancelled(deal)) return false;
+	const expiry = portalExpiry(deal);
+	return !expiry || Date.parse(expiry) > now;
+}
 
 /**
- * The klantlink end date (ISO, end of day UTC) for a booked event, or null
- * when the current one already runs that long (we never shorten it) or there
- * is no event date to count from.
+ * When the practical questions open in the klantportaal. 'auto' waits until
+ * the booking is firm: aanbetaling paid or not needed, or for achteraf the
+ * akkoord. Venue details before a yes make the portal feel like admin.
  */
-export function portalExpiryAfterEvent(
-	eventDate: string | null | undefined,
-	currentExpiry: string | null | undefined
-): string | null {
-	if (!eventDate || !/^\d{4}-\d{2}-\d{2}/.test(eventDate)) return null;
-	const target = new Date(`${eventDate.slice(0, 10)}T23:59:59.999Z`);
-	target.setUTCDate(target.getUTCDate() + PORTAL_DAYS_AFTER_EVENT);
-	const iso = target.toISOString();
-	return currentExpiry && currentExpiry >= iso ? null : iso;
+export const QUESTIONS_MODES = ['auto', 'altijd', 'uit'] as const;
+export type QuestionsMode = (typeof QUESTIONS_MODES)[number];
+
+export const QUESTIONS_MODE_LABELS: Record<QuestionsMode, string> = {
+	auto: 'Automatisch na aanbetaling',
+	altijd: 'Altijd tonen',
+	uit: 'Verbergen'
+};
+
+export const normalizeQuestionsMode = (v: unknown): QuestionsMode =>
+	(QUESTIONS_MODES as readonly unknown[]).includes(v) ? (v as QuestionsMode) : 'auto';
+
+export function questionsOpen(
+	d: Pick<Deal, 'portalQuestionsMode' | 'paymentTerm' | 'depositStatus' | 'acceptedTermsAt'>
+): boolean {
+	if (d.portalQuestionsMode === 'altijd') return true;
+	if (d.portalQuestionsMode === 'uit') return false;
+	if (d.paymentTerm === 'achteraf') return Boolean(d.acceptedTermsAt);
+	return d.depositStatus === 'paid' || d.depositStatus === 'waived';
 }

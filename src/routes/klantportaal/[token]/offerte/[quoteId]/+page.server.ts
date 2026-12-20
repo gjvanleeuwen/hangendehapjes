@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { getDealByAcceptanceToken } from '$lib/server/deals';
-import { clientVisibleQuotes, toPublicQuote } from '$lib/deals';
+import { clientVisibleQuotes, hasPortalAccord, toPublicQuote } from '$lib/deals';
 import type { PageServerLoad } from './$types';
 
 const tokenPattern = /^[A-Za-z0-9_-]{24,120}$/;
@@ -14,5 +14,9 @@ export const load: PageServerLoad = async ({ params }) => {
 	// anyone who kept the link from before we hid it.
 	const quote = clientVisibleQuotes(deal).find((q) => q.id === params.quoteId);
 	if (!quote) throw error(404, 'Offerte niet gevonden');
-	return { quote: toPublicQuote(quote) };
+	return {
+		token: params.token,
+		quote: toPublicQuote(quote),
+		holdUntil: hasPortalAccord(deal) ? null : (deal.geldigTot ?? quote.validUntil)
+	};
 };

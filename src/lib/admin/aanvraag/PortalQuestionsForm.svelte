@@ -4,7 +4,13 @@
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Textarea } from '$lib/components/ui/textarea';
-	import { DEFAULT_OPS_QUESTIONS, type Deal } from '$lib/deals';
+	import {
+		DEFAULT_OPS_QUESTIONS,
+		QUESTIONS_MODES,
+		QUESTIONS_MODE_LABELS,
+		questionsOpen,
+		type Deal
+	} from '$lib/deals';
 	import { keepValues, selectClass } from './shared';
 
 	// What the client reads in the portal: a personal note and the practical
@@ -38,15 +44,20 @@
 				<Label for="pq-enabled">Praktische vragen</Label>
 				<select
 					id="pq-enabled"
-					name="portalQuestionsEnabled"
+					name="portalQuestionsMode"
 					class={selectClass}
-					value={deal.portalQuestionsEnabled ? 'true' : 'false'}
+					value={deal.portalQuestionsMode}
 				>
-					<option value="true">Tonen</option>
-					<option value="false">Verbergen</option>
+					{#each QUESTIONS_MODES as mode (mode)}
+						<option value={mode}>{QUESTIONS_MODE_LABELS[mode]}</option>
+					{/each}
 				</select>
 			</div>
 			<p class="text-xs text-muted-foreground sm:pt-6">
+				{#if deal.portalQuestionsMode === 'auto'}
+					Zichtbaar zodra de aanbetaling binnen is (achteraf betalen: na het akkoord). Nu:
+					<b>{questionsOpen(deal) ? 'zichtbaar' : 'nog verborgen'}</b>.
+				{/if}
 				Vink uit wat niet nodig is, pas tekst aan of voeg een losse vraag toe. Houd het kort.
 			</p>
 		</div>

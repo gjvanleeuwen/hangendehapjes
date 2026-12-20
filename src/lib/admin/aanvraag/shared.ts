@@ -4,6 +4,9 @@ import type { SubmitFunction } from '@sveltejs/kit';
 import { formatDateNL } from '$lib/admin/calc';
 import {
 	FOLLOW_UP_DAYS,
+	hasPortalAccord,
+	portalCancelled,
+	portalExpiry,
 	isPending,
 	isWon,
 	needsReason,
@@ -150,21 +153,16 @@ const plusDays = (iso: string, days: number) => {
 };
 
 /** Last day the klantlink works (YYYY-MM-DD), or '' when it never expires. */
-export const portalExpiryDate = (d: Deal) => d.acceptanceExpiresAt?.slice(0, 10) ?? '';
+export const portalExpiryDate = (d: Deal) => portalExpiry(d)?.slice(0, 10) ?? '';
 
-/**
- * Where the klantlink stands. 'expired' and 'soon' only matter while the
- * client still has to sign: after the akkoord the link is a portal for the
- * practical questions and payments, and a lapsed one is worth a nudge too.
- */
 export type PortalLinkState = 'none' | 'accepted' | 'off' | 'expired' | 'soon' | 'active';
 
 export const portalLinkState = (d: Deal, today: string): PortalLinkState => {
 	if (!d.acceptanceToken) return 'none';
+	if (!d.acceptanceEnabled || portalCancelled(d)) return 'off';
 	const expiry = portalExpiryDate(d);
 	if (expiry && expiry < today) return 'expired';
-	if (!d.acceptanceEnabled) return 'off';
-	if (d.acceptedTermsAt) return 'accepted';
+	if (hasPortalAccord(d)) return 'accepted';
 	if (expiry && daysBetween(today, expiry) <= 3) return 'soon';
 	return 'active';
 };
@@ -224,7 +222,7 @@ export type FollowUpStep = {
  */
 export const followUpStep = (d: Deal): FollowUpStep | null => {
 	// Signed in the portal: nothing left to chase.
-	if (!isPending(d) || d.acceptedTermsAt) return null;
+	if (!isPending(d) || hasPortalAccord(d)) return null;
 	const sent = d.offerteVerstuurdOp ?? d.createdAt.slice(0, 10);
 	if (!d.herinnering1Op)
 		return {
@@ -253,7 +251,7 @@ export const followUpStep = (d: Deal): FollowUpStep | null => {
 // Colour the "geldig tot" date for offertes/opties still awaiting a reply, so
 // chasing is readable straight from the table.
 export const geldigClass = (d: Deal, today: string, soon: string) => {
-	if (!d.geldigTot || !isPending(d)) return '';
+	if (!d.geldigTot || !isPending(d) || hasPortalAccord(d)) return '';
 	if (d.geldigTot < today) return 'text-destructive font-medium';
 	if (d.geldigTot <= soon) return 'font-medium text-amber-600';
 	return '';
@@ -302,7 +300,7 @@ export const attentionChips = (d: Deal, today: string, soon: string): Chip[] => 
 		});
 	}
 	const link = portalLinkState(d, today);
-	if ((link === 'expired' || link === 'soon') && (isPending(d) || isWon(d))) {
+	if ((link === 'expired' || link === 'soon') && isPending(d) && !hasPortalAccord(d)) {
 		chips.push({
 			key: 'portaal',
 			label: link === 'expired' ? 'link verlopen' : 'link verloopt',
@@ -320,14 +318,14 @@ export const attentionChips = (d: Deal, today: string, soon: string): Chip[] => 
 			title: 'Datum eerste reactie ontbreekt'
 		});
 	}
-	if (d.geldigTot && isPending(d) && d.geldigTot <= soon) {
+	if (d.geldigTot && isPending(d) && !hasPortalAccord(d) && d.geldigTot <= soon) {
 		const expired = d.geldigTot < today;
 		chips.push({
 			key: 'verloopt',
-			label: expired ? 'verlopen' : 'verloopt',
+			label: expired ? 'optie verlopen' : 'optie verloopt',
 			tone: expired ? 'red' : 'amber',
 			tab: 'pijplijn',
-			title: `Geldig tot ${formatDateNL(d.geldigTot)}`
+			title: `Datum in optie t/m ${formatDateNL(d.geldigTot)}`
 		});
 	}
 	// After-sales: nobody tells the admin the event happened or the money came

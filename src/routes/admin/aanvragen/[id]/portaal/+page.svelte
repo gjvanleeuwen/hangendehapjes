@@ -35,6 +35,8 @@
 	<div class="mb-4 border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
 		{form.error}
 	</div>
+{:else if form?.mollie}
+	<div class="mb-4 border border-primary/30 bg-primary/5 p-3 text-sm">{form.mollie}</div>
 {/if}
 
 <div class="space-y-5">
@@ -46,11 +48,14 @@
 	{/snippet}
 	{@render card('1.', 'Offerte', quotes, newQuote)}
 
-	{#snippet payment()}<PortalPaymentForm {deal} />{/snippet}
+	{#snippet payment()}<PortalPaymentForm {deal} mollie={data.mollie} />{/snippet}
 	{@render card('2.', 'Welke offerte en hoe betalen', payment)}
 
 	{#snippet questions()}<PortalQuestionsForm {deal} />{/snippet}
-	{@render card('3.', 'Wat de klant ziet', questions)}
+	{#snippet draaiboek()}
+		<a class="text-xs underline" href="/admin/aanvragen/{deal.id}/draaiboek">Draaiboek bewerken</a>
+	{/snippet}
+	{@render card('3.', 'Wat de klant ziet', questions, draaiboek)}
 
 	{#snippet link()}<PortalLinkCard {deal} origin={data.origin} today={data.today} />{/snippet}
 	{@render card('4.', 'Klantlink', link)}

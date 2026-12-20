@@ -1,9 +1,13 @@
+import { parseDraaiboek } from '$lib/draaiboek';
 import { ensureSchema } from '$lib/server/db';
 import {
 	activeQuoteOf,
+	dateHoldUntil,
 	normalizeOpsAudit,
 	normalizeOpsQuestions,
 	normalizePaymentTerm,
+	portalAccessible,
+	normalizeQuestionsMode,
 	normalizeInvoices,
 	normalizeQuoteVersions,
 	quoteDealFields,
@@ -141,7 +145,9 @@ function rowToDeal(r: Record<string, unknown>): Deal {
 	const quoteVersions = parseQuoteVersions(r.quote_versions);
 	const activeQuoteId = (r.active_quote_id as string) ?? '';
 	const activeQuote = activeQuoteOf({ quoteVersions, activeQuoteId });
-	const quoteFields = activeQuote ? quoteDealFields(activeQuote) : {};
+	const quoteFields = activeQuote
+		? quoteDealFields(activeQuote, normalizePaymentTerm(r.payment_term))
+		: {};
 
 	return {
 		id: String(r.id),
@@ -171,7 +177,11 @@ function rowToDeal(r: Record<string, unknown>): Deal {
 		costs: asNum(r.costs),
 		timeSpent: parseTimeSpent(r.time_spent),
 		offerteVerstuurdOp: asDateStr(r.offerte_verstuurd_op),
-		geldigTot: asDateStr(r.geldig_tot),
+		geldigTot: dateHoldUntil(
+			asDateStr(r.offerte_verstuurd_op),
+			asDateStr(r.geldig_tot),
+			asDateStr(r.event_date)
+		),
 		geaccepteerdOp: asDateStr(r.geaccepteerd_op),
 		firstReplyOn: asDateStr(r.first_reply_on),
 		afgewezenOp: asDateStr(r.afgewezen_op),
@@ -181,6 +191,7 @@ function rowToDeal(r: Record<string, unknown>): Deal {
 		herinnering2Op: asDateStr(r.herinnering_2_op),
 		gebeldOp: asDateStr(r.gebeld_op),
 		kans: (r.kans as string) ?? '',
+		draaiboek: parseDraaiboek(parseJsonObject(r.draaiboek)),
 		eventSheet: parseJsonObject(r.event_sheet),
 		lostReason: (r.lost_reason as string) ?? '',
 		acceptanceToken: (r.acceptance_token as string) ?? '',
@@ -197,16 +208,23 @@ function rowToDeal(r: Record<string, unknown>): Deal {
 		prepaymentAmount: quoteFields.prepaymentAmount ?? prepaymentAmount,
 		prepaymentLink,
 		prepaymentStatus,
-		depositAmount: quoteFields.depositAmount ?? depositAmount,
+		depositAmount: r.deposit_link
+			? (depositAmount ?? quoteFields.depositAmount ?? null)
+			: (quoteFields.depositAmount ?? depositAmount),
 		depositLink,
 		depositStatus,
-		finalPaymentAmount: quoteFields.finalPaymentAmount ?? asNum(r.final_payment_amount),
+		finalPaymentAmount: r.final_payment_link
+			? (asNum(r.final_payment_amount) ?? quoteFields.finalPaymentAmount ?? null)
+			: (quoteFields.finalPaymentAmount ?? asNum(r.final_payment_amount)),
 		finalPaymentLink: (r.final_payment_link as string) ?? '',
 		finalPaymentStatus: (r.final_payment_status as string) ?? 'not_sent',
+		depositMollieId: (r.deposit_mollie_id as string) ?? '',
+		finalPaymentMollieId: (r.final_payment_mollie_id as string) ?? '',
 		quoteVersions,
 		invoices: parseInvoices(r.invoices),
 		activeQuoteId,
 		portalQuestionsEnabled: r.portal_questions_enabled !== false,
+		portalQuestionsMode: normalizeQuestionsMode(r.portal_questions_mode),
 		portalNote: (r.portal_note as string) ?? '',
 		opsQuestions: parseOpsQuestions(r.ops_questions),
 		opsJson: parseStringRecord(r.ops_json),
@@ -256,6 +274,7 @@ export async function createDeal(input: DealInput): Promise<Deal | null> {
 		herinnering_2_op: input.herinnering2Op ?? null,
 		gebeld_op: input.gebeldOp ?? null,
 		kans: input.kans ?? '',
+		draaiboek: JSON.stringify(input.draaiboek ?? {}),
 		event_sheet: JSON.stringify(input.eventSheet ?? {}),
 		lost_reason: input.lostReason ?? '',
 		acceptance_token: input.acceptanceToken ?? '',
@@ -343,9 +362,10 @@ export async function getDealByAcceptanceToken(token: string): Promise<Deal | nu
 		WHERE acceptance_token = ${token}
 			AND acceptance_token <> ''
 			AND acceptance_enabled = true
-			AND (acceptance_expires_at IS NULL OR acceptance_expires_at > now())
 	`;
-	return row ? rowToDeal(row) : null;
+	if (!row) return null;
+	const deal = rowToDeal(row);
+	return portalAccessible(deal) ? deal : null;
 }
 
 /**
@@ -356,7 +376,7 @@ export async function getDealByAcceptanceToken(token: string): Promise<Deal | nu
 export async function updateDeal(
 	id: string,
 	fields: Partial<DealInput>,
-	opts: { onlyIfNotAccepted?: boolean } = {}
+	opts: { onlyIfNotAccepted?: boolean; revision?: string } = {}
 ): Promise<Deal | null> {
 	const sql = await ensureSchema();
 	if (!sql) return null;
@@ -393,6 +413,7 @@ export async function updateDeal(
 		gebeldOp: 'gebeld_op',
 		kans: 'kans',
 		eventSheet: 'event_sheet',
+		draaiboek: 'draaiboek',
 		lostReason: 'lost_reason',
 		acceptanceToken: 'acceptance_token',
 		acceptanceEnabled: 'acceptance_enabled',
@@ -414,10 +435,13 @@ export async function updateDeal(
 		finalPaymentAmount: 'final_payment_amount',
 		finalPaymentLink: 'final_payment_link',
 		finalPaymentStatus: 'final_payment_status',
+		depositMollieId: 'deposit_mollie_id',
+		finalPaymentMollieId: 'final_payment_mollie_id',
 		quoteVersions: 'quote_versions',
 		invoices: 'invoices',
 		activeQuoteId: 'active_quote_id',
 		portalQuestionsEnabled: 'portal_questions_enabled',
+		portalQuestionsMode: 'portal_questions_mode',
 		portalNote: 'portal_note',
 		opsQuestions: 'ops_questions',
 		opsJson: 'ops_json',
@@ -445,6 +469,7 @@ export async function updateDeal(
 			key === 'quoteVersions' ||
 			key === 'invoices' ||
 			key === 'acceptanceSnapshot' ||
+			key === 'draaiboek' ||
 			key === 'eventSheet'
 				? JSON.stringify(value)
 				: key === 'opsAudit'
@@ -457,6 +482,7 @@ export async function updateDeal(
 	const [updated] = await sql`
 		UPDATE deals SET ${sql(row)}, updated_at = now()
 		WHERE id = ${id}
+		${opts.revision ? sql`AND date_trunc('milliseconds', updated_at) = ${opts.revision}::timestamptz` : sql``}
 		${opts.onlyIfNotAccepted ? sql`AND accepted_terms_at IS NULL` : sql``}
 		RETURNING *
 	`;
@@ -491,7 +517,7 @@ export async function saveQuoteVersion(
 	return updateDeal(id, {
 		quoteVersions,
 		activeQuoteId: activate ? quote.id : deal.activeQuoteId,
-		...(activate ? quoteDealFields(quote) : {})
+		...(activate ? quoteDealFields(quote, deal.paymentTerm) : {})
 	});
 }
 

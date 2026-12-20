@@ -9,6 +9,7 @@
 		PREPAYMENT_STATUS_LABELS,
 		STATUS_LABELS,
 		isValidReason,
+		dateHoldUntil,
 		reasonOptions,
 		type Deal,
 		type DealStatus
@@ -33,11 +34,12 @@
 		onclose: () => void;
 	} = $props();
 
-	// Today and +14 days in local time, as YYYY-MM-DD for <input type="date">.
+	// Today in local time, as YYYY-MM-DD for <input type="date">.
 	const ymd = (d: Date) =>
 		`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 	const today = ymd(new Date());
-	const inTwoWeeks = ymd(new Date(Date.now() + 14 * 86_400_000));
+	let sentOn = $derived(deal.offerteVerstuurdOp ?? today);
+	const holdLimit = $derived(dateHoldUntil(sentOn, null, deal.eventDate));
 
 	const s = $derived(status);
 	const sent = $derived(s === 'offerte_verstuurd' || s === 'in_optie');
@@ -149,17 +151,20 @@
 						name="offerteVerstuurdOp"
 						type="date"
 						required
-						value={deal.offerteVerstuurdOp ?? today}
+						bind:value={sentOn}
 					/>
 				</div>
 				<div class="space-y-1">
-					<Label for="sc-geldigTot">Geldig tot *</Label>
+					<Label for="sc-geldigTot">Datum in optie t/m *</Label>
 					<Input
 						id="sc-geldigTot"
 						name="geldigTot"
 						type="date"
 						required
-						value={deal.geldigTot ?? inTwoWeeks}
+						max={holdLimit ?? undefined}
+						value={deal.geldigTot && holdLimit && deal.geldigTot < holdLimit
+							? deal.geldigTot
+							: (holdLimit ?? '')}
 					/>
 				</div>
 			</div>

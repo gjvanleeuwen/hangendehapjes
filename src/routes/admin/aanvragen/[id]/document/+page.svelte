@@ -8,6 +8,7 @@
 	import { BUSINESS } from '$lib/admin/business';
 	import { enhance } from '$app/forms';
 	import { formatEUR } from '$lib/admin/calc';
+	import { dateHoldUntil } from '$lib/deals';
 	import { docFigures } from '$lib/admin/document';
 	import DocumentView from '$lib/admin/DocumentView.svelte';
 	import type { BtwRate, DocumentKind, DocumentState, InvoiceType } from '$lib/admin/types';
@@ -27,12 +28,20 @@
 	const latestFor = (kind: DocumentKind) =>
 		kind === 'offerte' ? latest.offerte : kind === 'factuur' ? latest.factuur : null;
 
+	const holdText =
+		'We houden je datum maximaal 30 dagen na verzending van de offerte vrij. Daarna blijft de prijs hetzelfde en kijken we of de datum nog vrij is.';
 	const defaultTerms = (kind: DocumentKind) => {
 		const saved = latestFor(kind);
-		if (saved) return saved.terms;
+		if (saved)
+			return kind === 'offerte'
+				? saved.terms.replace(
+						'Voor deze offerte houden wij de evenementdatum vast tot de verloopdatum (14 dagen na verzenden).',
+						holdText
+					)
+				: saved.terms;
 		if (kind === 'offerte') {
 			return [
-				'Voor deze offerte houden wij de evenementdatum vast tot de verloopdatum (14 dagen na verzenden). Bij akkoord vragen wij een aanbetaling van 50% van het totaalbedrag. De boeking is definitief zodra de aanbetaling is ontvangen. De aanbetaling wordt verrekend met de eindfactuur. Het resterende bedrag kan voldaan worden binnen 14 dagen na het evenement.',
+				`${holdText} Bij akkoord vragen wij een aanbetaling van 50% van het totaalbedrag. De boeking is definitief zodra de aanbetaling is ontvangen. De aanbetaling wordt verrekend met de eindfactuur. Het resterende bedrag kan voldaan worden binnen 14 dagen na het evenement.`,
 				'Definitieve aantallen, dieetwensen en praktische locatiegegevens ontvangen wij graag uiterlijk 14 dagen voor het evenement. Op deze offerte zijn onze algemene voorwaarden van toepassing.'
 			].join('\n');
 		}
@@ -108,7 +117,7 @@
 		number: '',
 		date: today,
 		eventDate: fromQuote?.eventDate || deal?.eventDate || '',
-		validUntil: '',
+		validUntil: deal?.geldigTot ?? '',
 		paidOn: today,
 		issuer: storedIssuer() ?? { ...BUSINESS },
 		recipient: fromQuote?.recipient
@@ -401,8 +410,14 @@
 			</div>
 			{#if doc.kind === 'offerte'}
 				<div class="space-y-1.5">
-					<Label for="validUntil">Geldig t/m</Label>
-					<Input id="validUntil" type="date" bind:value={doc.validUntil} />
+					<Label for="validUntil">Datum in optie t/m</Label>
+					<Input
+						id="validUntil"
+						type="date"
+						max={dateHoldUntil(deal.offerteVerstuurdOp || doc.date, null, doc.eventDate) ??
+							undefined}
+						bind:value={doc.validUntil}
+					/>
 				</div>
 			{/if}
 			{#if doc.kind === 'kwitantie'}

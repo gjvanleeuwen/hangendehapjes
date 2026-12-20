@@ -5,7 +5,7 @@
 	import { nl } from '$lib/i18n/nl';
 	import { SITE_URL } from '$lib/site-config';
 
-	const updated = '12 oktober 2026';
+	const updated = '20 december 2026';
 	const metaPolicy = 'https://www.facebook.com/privacy/policy/';
 
 	// Privacy: what the contact form stores and what (only with the checkbox)
@@ -28,7 +28,7 @@
 		{
 			title: '1. Offerte en boeking',
 			body: [
-				'Voor een offerte houden wij de evenementdatum vast tot de verloopdatum die op of bij de offerte staat. Meestal is dat 14 dagen na verzenden.',
+				'We houden de evenementdatum maximaal 30 dagen na verzending van de offerte vrij. De prijs voor dezelfde aanvraag blijft daarna geldig. We controleren dan opnieuw of de datum nog beschikbaar is.',
 				'De offerte vermeldt wat is inbegrepen: datum, locatie, aantal gasten, gekozen concept, service, prijs, btw en eventuele extra afspraken.',
 				'De boeking is definitief zodra de opdrachtgever akkoord geeft en de afgesproken aanbetaling is ontvangen. Is de aanbetaling niet op tijd ontvangen, dan wordt de datum weer vrijgegeven.'
 			]

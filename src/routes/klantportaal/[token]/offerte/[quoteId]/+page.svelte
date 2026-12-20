@@ -44,7 +44,8 @@
 </svelte:head>
 
 <main class="mx-auto max-w-3xl px-4 py-6 print:p-0">
-	<div class="mb-4 flex gap-2 print:hidden">
+	<div class="mb-4 flex flex-wrap gap-2 print:hidden">
+		<Button href="/klantportaal/{data.token}" variant="outline">‹ Terug naar je overzicht</Button>
 		<Button type="button" onclick={() => window.print()}>Download / opslaan als PDF</Button>
 	</div>
 
@@ -76,7 +77,9 @@
 					<div class="text-sm">Ref: <span class="font-medium">{q.version} - {q.label}</span></div>
 					<div class="text-sm">Datum: {formatDateNL(q.date) || '-'}</div>
 					{#if q.eventDate}<div class="text-sm">Eventdatum: {formatDateNL(q.eventDate)}</div>{/if}
-					{#if q.validUntil}<div class="text-sm">Geldig t/m: {formatDateNL(q.validUntil)}</div>{/if}
+					{#if data.holdUntil}<div class="text-sm">
+							Datum in optie t/m: {formatDateNL(data.holdUntil)}
+						</div>{/if}
 				</div>
 			</header>
 

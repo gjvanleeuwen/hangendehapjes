@@ -12,7 +12,7 @@
 	// The printable offerte / factuur / kwitantie. Used by the builder (live
 	// preview) and by the klantportaal (a sent factuur), so the client sees
 	// exactly the document we made.
-	let { doc }: { doc: DocumentState } = $props();
+	let { doc, paid = false }: { doc: DocumentState; paid?: boolean } = $props();
 
 	const f = $derived(docFigures(doc));
 	const totals = $derived(f.totals);
@@ -43,7 +43,7 @@
 			<td class="py-1 text-right tabular-nums">{formatEUR(prepaymentAmount)}</td>
 		</tr>
 		<tr class="border-t border-neutral-400 font-medium">
-			<td class="py-2 pr-6">Nu te voldoen</td>
+			<td class="py-2 pr-6">{paid ? 'Betaald' : 'Nu te voldoen'}</td>
 			<td class="py-2 text-right tabular-nums">{formatEUR(amountDue)}</td>
 		</tr>
 	{:else if doc.kind === 'factuur' && doc.invoiceType === 'eind'}
@@ -56,7 +56,7 @@
 			<td class="py-1 text-right tabular-nums">−{formatEUR(doc.priorInvoiceAmount)}</td>
 		</tr>
 		<tr class="border-t border-neutral-400 font-medium">
-			<td class="py-2 pr-6">Nog te voldoen</td>
+			<td class="py-2 pr-6">{paid ? 'Betaald' : 'Nog te voldoen'}</td>
 			<td class="py-2 text-right tabular-nums">{formatEUR(amountDue)}</td>
 		</tr>
 	{/if}
@@ -95,7 +95,7 @@
 				<div class="text-sm">Eventdatum: {formatDateNL(doc.eventDate)}</div>
 			{/if}
 			{#if doc.kind === 'offerte' && doc.validUntil}
-				<div class="text-sm">Geldig t/m: {formatDateNL(doc.validUntil)}</div>
+				<div class="text-sm">Datum in optie t/m: {formatDateNL(doc.validUntil)}</div>
 			{/if}
 			{#if doc.kind === 'kwitantie' && doc.paidOn}
 				<div class="text-sm">Voldaan op: {formatDateNL(doc.paidOn)}</div>
@@ -240,7 +240,7 @@
 
 	<footer class="mt-12 border-t border-neutral-300 pt-4 text-xs leading-relaxed text-neutral-600">
 		{#if doc.kind === 'factuur'}
-			<div>{paymentInstructionsText}</div>
+			<div>{paid ? 'Deze factuur is betaald. Dankjewel!' : paymentInstructionsText}</div>
 			{#if doc.footerNote}
 				<div class="mt-2">{doc.footerNote}</div>
 			{/if}

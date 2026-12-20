@@ -25,7 +25,8 @@
 		{ key: 'calculator', label: 'Calculator', href: `${base}/calculator` },
 		{ key: 'offerte', label: 'Offerte', href: `${base}/document?kind=offerte` },
 		{ key: 'factuur', label: 'Factuur', href: `${base}/document?kind=factuur` },
-		{ key: 'event-sheet', label: 'Event sheet', href: `${base}/event-sheet` }
+		{ key: 'draaiboek', label: 'Draaiboek', href: `${base}/draaiboek` },
+		{ key: 'event-sheet', label: 'Interne event sheet', href: `${base}/event-sheet` }
 	]);
 
 	const active = $derived.by(() => {

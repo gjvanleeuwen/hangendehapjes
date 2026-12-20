@@ -7,7 +7,10 @@ const config = {
 		runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
 	},
 	kit: {
-		adapter: adapter()
+		adapter: adapter(),
+		// The origin check runs in hooks.server.ts instead, so the Mollie webhook
+		// (a form POST without an Origin header) can be let through on its own.
+		csrf: { trustedOrigins: ['*'] }
 	}
 };
 

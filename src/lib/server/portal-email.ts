@@ -19,6 +19,7 @@ type AcceptedDeal = {
 	guests: string;
 	offerteAmount: number | null;
 	depositAmount: number | null;
+	payAfterwards: boolean;
 	acceptedByName: string;
 	acceptedAtLocation: string;
 };
@@ -37,8 +38,9 @@ const buildClientEmail = (deal: AcceptedDeal, portalUrl: string) => {
 		deal.offerteAmount != null ? `Totaal: ${formatEUR(deal.offerteAmount)}` : null
 	].filter((line): line is string => line !== null);
 
-	const deposit =
-		deal.depositAmount != null
+	const deposit = deal.payAfterwards
+		? 'Je datum staat vast. Na het feest krijg je van ons de factuur. Die betaal je in één keer.'
+		: deal.depositAmount != null
 			? `De aanbetaling van ${formatEUR(deal.depositAmount)} zetten we voor je klaar in het portaal. Zodra die binnen is, staat de datum echt op jouw naam. De aanbetaling verrekenen we met de eindfactuur.`
 			: 'We zetten de aanbetaling voor je klaar in het portaal. Zodra die binnen is, staat de datum echt op jouw naam.';
 
@@ -76,7 +78,11 @@ const buildAdminEmail = (deal: AcceptedDeal, portalUrl: string) => {
 		deal.location ? `Locatie: ${deal.location}` : null,
 		deal.guests ? `Aantal gasten: ${deal.guests}` : null,
 		deal.offerteAmount != null ? `Totaal: ${formatEUR(deal.offerteAmount)}` : null,
-		deal.depositAmount != null ? `Aanbetaling: ${formatEUR(deal.depositAmount)}` : null,
+		deal.payAfterwards
+			? 'Betaling na het feest'
+			: deal.depositAmount != null
+				? `Aanbetaling: ${formatEUR(deal.depositAmount)}`
+				: null,
 		'',
 		`Portaal: ${portalUrl}`
 	]
@@ -154,5 +160,28 @@ export async function sendPortalAcceptedEmails(
 			source: 'klantportaal — acceptance admin notification (non-fatal)',
 			extra: { deal: deal.name }
 		});
+	}
+}
+
+// Only the team receives these messages. The reply address comes from the
+// existing request, never from a field supplied by the bearer of the link.
+export async function sendPortalMessage(
+	deal: Pick<AcceptedDeal, 'name' | 'eventDate' | 'eventDateText' | 'email'>,
+	message: string
+) {
+	if (!env.POSTMARK_TOKEN) return false;
+	try {
+		await new ServerClient(env.POSTMARK_TOKEN).sendEmail({
+			From: FROM,
+			To: ADMIN,
+			ReplyTo: deal.email || ADMIN,
+			Subject: 'Bericht uit het klantportaal',
+			TextBody: [deal.name, eventDateLabel(deal), deal.email, '', message].join('\n'),
+			MessageStream: 'outbound'
+		});
+		return true;
+	} catch {
+		console.error('[portal] message delivery failed');
+		return false;
 	}
 }

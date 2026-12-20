@@ -64,3 +64,30 @@ export async function notifyError(error: unknown, context: NotifyContext): Promi
 		console.error('[notify] Telegram fetch failed', err);
 	}
 }
+
+/** A short HTML message to the same Telegram chat, for good news (a payment came in). */
+export async function notifyInfo(html: string): Promise<void> {
+	const token = env.TELEGRAM_BOT_TOKEN;
+	const chatId = env.TELEGRAM_CHAT_ID;
+	if (!token || !chatId || token.startsWith('replace-with') || chatId.startsWith('replace-with')) {
+		if (dev) console.log('[notify] dev mode, no Telegram creds, would have sent:\n', html);
+		return;
+	}
+	try {
+		const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				chat_id: chatId,
+				text: html,
+				parse_mode: 'HTML',
+				disable_web_page_preview: true
+			})
+		});
+		if (!res.ok) console.error('[notify] Telegram send returned', res.status, await res.text());
+	} catch (err) {
+		console.error('[notify] Telegram fetch failed', err);
+	}
+}
+
+export { escapeHtml };

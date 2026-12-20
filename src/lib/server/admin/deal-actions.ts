@@ -12,6 +12,13 @@ import { isDbConfigured } from '$lib/server/db';
 import { dismissLead, getLead } from '$lib/server/leads';
 import { sendMetaEvent } from '$lib/server/meta-capi';
 import {
+	createDealPaymentLink,
+	isMollieConfigured,
+	isPayKind,
+	syncDealPayment,
+	PAY_KINDS
+} from '$lib/server/mollie';
+import {
 	createDeal,
 	deleteDeal,
 	deleteInvoice,
@@ -28,13 +35,17 @@ import {
 } from '$lib/server/deals';
 import {
 	activeQuoteOf,
+	dateHoldUntil,
 	normalizeOpsQuestions,
 	normalizePaymentTerm,
+	normalizeQuestionsMode,
 	KANS_LEVELS,
 	ALL_REASONS,
 	isValidReason,
 	isWon,
-	portalExpiryAfterEvent,
+	hasPortalAccord,
+	portalCancelled,
+	portalExpiry,
 	PREPAYMENT_STATUSES,
 	TIME_PHASES,
 	type OpsQuestion
@@ -252,8 +263,6 @@ export const updateDealAction = async ({ request }: ActionEvent) => {
 	if (fd.has('paymentTerm')) fields.paymentTerm = normalizePaymentTerm(fd.get('paymentTerm'));
 	if (fd.has('acceptanceEnabled'))
 		fields.acceptanceEnabled = str(fd, 'acceptanceEnabled', 10) === 'true';
-	if (fd.has('acceptanceExpiresAt'))
-		fields.acceptanceExpiresAt = optionalDateTime(fd, 'acceptanceExpiresAt');
 	if (fd.has('prepaymentAmount')) fields.depositAmount = amountOrNull(fd, 'prepaymentAmount');
 	if (fd.has('prepaymentLink')) fields.depositLink = str(fd, 'prepaymentLink', 500);
 	if (fd.has('prepaymentStatus')) fields.depositStatus = paymentStatusOf(fd, 'prepaymentStatus');
@@ -263,13 +272,25 @@ export const updateDealAction = async ({ request }: ActionEvent) => {
 	if (fd.has('finalPaymentAmount'))
 		fields.finalPaymentAmount = amountOrNull(fd, 'finalPaymentAmount');
 	if (fd.has('finalPaymentLink')) fields.finalPaymentLink = str(fd, 'finalPaymentLink', 500);
+	// A link pasted by hand over a Mollie link: stop syncing the old Mollie one.
+	if (fields.depositLink !== undefined && fields.depositLink !== existing.depositLink)
+		fields.depositMollieId = '';
+	if (
+		fields.finalPaymentLink !== undefined &&
+		fields.finalPaymentLink !== existing.finalPaymentLink
+	)
+		fields.finalPaymentMollieId = '';
 	if (fd.has('finalPaymentStatus'))
 		fields.finalPaymentStatus = paymentStatusOf(fd, 'finalPaymentStatus');
 	if (fd.has('activeQuoteId')) {
 		const activeQuoteId = str(fd, 'activeQuoteId', 80);
 		fields.activeQuoteId = activeQuoteId;
 		const activeQuote = existing.quoteVersions.find((q) => q.id === activeQuoteId);
-		if (activeQuote) Object.assign(fields, quoteDealFields(activeQuote));
+		if (activeQuote && activeQuote.id !== existing.activeQuoteId)
+			Object.assign(
+				fields,
+				quoteDealFields(activeQuote, fields.paymentTerm ?? existing.paymentTerm)
+			);
 		// "Geen actieve offerte": the portal falls back to the per-version flag
 		// when the id is empty, so clear that too or the choice is a no-op.
 		else if (!activeQuoteId && existing.quoteVersions.some((q) => q.active)) {
@@ -278,9 +299,36 @@ export const updateDealAction = async ({ request }: ActionEvent) => {
 	}
 	if (fd.has('portalQuestionsEnabled'))
 		fields.portalQuestionsEnabled = str(fd, 'portalQuestionsEnabled', 10) === 'true';
+	if (fd.has('portalQuestionsMode')) {
+		fields.portalQuestionsMode = normalizeQuestionsMode(str(fd, 'portalQuestionsMode', 10));
+		// Old flag kept in step, so the boot migration in db.ts never flips it back.
+		fields.portalQuestionsEnabled = fields.portalQuestionsMode !== 'uit';
+	}
 	if (fd.has('opsQuestionsConfig')) fields.opsQuestions = parseOpsQuestionsConfig(fd);
 	if (fd.has('notes')) fields.notes = str(fd, 'notes', 5000);
 	if (fd.has('portalNote')) fields.portalNote = str(fd, 'portalNote', 2000);
+
+	// Set the event-date hold before checking required status fields.
+	if (fields.status === 'offerte_verstuurd' || fields.status === 'in_optie') {
+		if (!fd.has('offerteVerstuurdOp') && !existing.offerteVerstuurdOp)
+			fields.offerteVerstuurdOp = todayStr();
+		if (!fd.has('geldigTot') && !existing.geldigTot)
+			fields.geldigTot = dateHoldUntil(
+				fields.offerteVerstuurdOp ?? existing.offerteVerstuurdOp,
+				null,
+				fields.eventDate ?? existing.eventDate
+			);
+	}
+	if (fields.geldigTot || fields.offerteVerstuurdOp) {
+		const sent =
+			fields.offerteVerstuurdOp === undefined
+				? existing.offerteVerstuurdOp
+				: fields.offerteVerstuurdOp;
+		const limit = dateHoldUntil(sent, null, null);
+		const until = fields.geldigTot === undefined ? existing.geldigTot : fields.geldigTot;
+		if (limit && until && until > limit)
+			return fail(400, { error: 'Je kunt de datum maximaal 30 dagen na verzending vasthouden.' });
+	}
 
 	// A status change has to come with the data that belongs to it (the same
 	// fields the StatusChange popup asks for). Otherwise nothing is saved.
@@ -294,17 +342,6 @@ export const updateDealAction = async ({ request }: ActionEvent) => {
 	// Convenience auto-stamps when advancing the pipeline and the date wasn't
 	// part of this form (so we never overwrite a value the user just cleared).
 	const today = todayStr();
-	// Sending an offerte or putting a date in option both start the 14-day
-	// hold window (offerte_verstuurd_op → geldig_tot). We handle freeing the
-	// date manually via the "verloopt" chips in the list.
-	if (
-		(fields.status === 'offerte_verstuurd' || fields.status === 'in_optie') &&
-		!fd.has('offerteVerstuurdOp') &&
-		!existing.offerteVerstuurdOp
-	) {
-		fields.offerteVerstuurdOp = today;
-		if (!existing.geldigTot) fields.geldigTot = addDays(today, 14);
-	}
 	if (fields.status === 'geaccepteerd' && !fd.has('geaccepteerdOp') && !existing.geaccepteerdOp) {
 		fields.geaccepteerdOp = today;
 	}
@@ -355,22 +392,18 @@ export const updateDealAction = async ({ request }: ActionEvent) => {
 		fields.depositStatus = 'paid';
 	}
 
-	// Booked: keep the klantlink open until three weeks after the event, and
-	// move that along when the event date changes. Never shortens it, and never
-	// overrides a date typed in this same form.
-	const finalStatus = fields.status ?? existing.status;
-	const eventDate = fields.eventDate !== undefined ? fields.eventDate : existing.eventDate;
-	if (
-		isWon({ status: finalStatus }) &&
-		existing.acceptanceToken &&
-		(fields.status !== undefined || fields.eventDate !== undefined) &&
-		!fd.has('acceptanceExpiresAt')
-	) {
-		const until = portalExpiryAfterEvent(eventDate, existing.acceptanceExpiresAt);
-		if (until) {
-			fields.acceptanceExpiresAt = until;
-			if (!fd.has('acceptanceEnabled')) fields.acceptanceEnabled = true;
+	// A stale expiry form must not shorten a signed booking or reopen a disabled link.
+	const booking = { ...existing, ...fields };
+	if (hasPortalAccord(booking)) {
+		if (
+			existing.acceptanceToken &&
+			(fd.has('status') || fd.has('eventDate') || fd.has('geaccepteerdOp'))
+		) {
+			const until = portalExpiry(booking);
+			if (until) fields.acceptanceExpiresAt = until;
 		}
+	} else if (fd.has('acceptanceExpiresAt')) {
+		fields.acceptanceExpiresAt = optionalDateTime(fd, 'acceptanceExpiresAt');
 	}
 
 	let updated: Deal | null;
@@ -418,19 +451,19 @@ export const generateAcceptanceAction = async ({ request }: ActionEvent) => {
 	const existing = await getDeal(id);
 	if (!existing) return fail(404, { error: 'Aanvraag niet gevonden.' });
 
+	if (portalCancelled(existing)) return fail(400, { error: 'Deze aanvraag is afgewezen.' });
 	const expires = new Date();
 	expires.setUTCDate(expires.getUTCDate() + 30);
 	expires.setUTCHours(23, 59, 59, 999);
-	// A booked deal gets a link that lasts until three weeks after the event.
-	const afterEvent = isWon(existing)
-		? portalExpiryAfterEvent(existing.eventDate, expires.toISOString())
-		: null;
+	const previous = hasPortalAccord(existing) ? existing.acceptanceExpiresAt : null;
+	const acceptanceExpiresAt =
+		previous && previous > expires.toISOString() ? previous : expires.toISOString();
 
 	try {
 		await updateDeal(id, {
 			acceptanceToken: makeToken(),
 			acceptanceEnabled: true,
-			acceptanceExpiresAt: afterEvent ?? expires.toISOString()
+			acceptanceExpiresAt: portalExpiry({ ...existing, acceptanceExpiresAt }) ?? acceptanceExpiresAt
 		});
 	} catch (err) {
 		return fail(500, { error: `Acceptatielink maken mislukt: ${(err as Error).message}` });
@@ -564,7 +597,10 @@ export const extendAcceptanceAction = async ({ request }: ActionEvent) => {
 	if (!existing.acceptanceToken) return fail(400, { error: 'Maak eerst een klantlink.' });
 
 	const today = todayStr();
-	const current = existing.acceptanceExpiresAt?.slice(0, 10) ?? '';
+	if (portalCancelled(existing)) return fail(400, { error: 'Deze aanvraag is afgewezen.' });
+	const current = portalExpiry(existing)?.slice(0, 10) ?? '';
+	if (hasPortalAccord(existing) && (!current || current >= today || !existing.acceptanceEnabled))
+		return fail(400, { error: 'Na akkoord wordt de looptijd automatisch bepaald.' });
 	const from = current && current > today ? current : today;
 	const expires = new Date(`${addDays(from, days)}T23:59:59.999Z`).toISOString();
 
@@ -657,7 +693,7 @@ function missingForStatus(
 
 	if (status === 'offerte_verstuurd' || status === 'in_optie') {
 		if (!has('offerteVerstuurdOp')) missing.push('offerte verstuurd op');
-		if (!has('geldigTot')) missing.push('geldig tot');
+		if (!has('geldigTot')) missing.push('datum in optie t/m');
 	}
 	if (
 		(status === 'offerte_verstuurd' || status === 'in_optie' || status === 'geaccepteerd') &&
@@ -692,4 +728,63 @@ export const deleteInvoiceAction = async ({ request }: ActionEvent) => {
 		return fail(500, { error: `Factuur weghalen mislukt: ${(err as Error).message}` });
 	}
 	return { invoiceDeleted: true };
+};
+
+/**
+ * "Maak Mollie-link": the button sits inside the portaal payment form, so the
+ * amount comes from the field Gijs sees, also when it isn't saved yet.
+ */
+export const createMollieLinkAction = async ({
+	request,
+	url
+}: Pick<RequestEvent, 'request' | 'url'>) => {
+	if (!isMollieConfigured()) return fail(503, { error: 'MOLLIE_API_KEY is niet ingesteld.' });
+	const fd = await request.formData();
+	const id = str(fd, 'id', 64);
+	const kind = fd.get('mollieKind');
+	if (!id || !isPayKind(kind)) return fail(400, { error: 'id of betaling ontbreekt.' });
+
+	const deal = await getDeal(id);
+	if (!deal) return fail(404, { error: 'Aanvraag niet gevonden.' });
+
+	if (
+		fd.get('paymentTerm') !== deal.paymentTerm ||
+		fd.get('activeQuoteId') !== (activeQuoteOf(deal)?.id ?? '')
+	)
+		return fail(400, { error: 'Sla eerst de offerte en de betaalafspraak op.' });
+	if (kind === 'deposit' && deal.paymentTerm === 'achteraf')
+		return fail(400, { error: 'Bij achteraf betalen is geen aanbetaling nodig.' });
+
+	const amount = Number(
+		String(fd.get(kind === 'deposit' ? 'depositAmount' : 'finalPaymentAmount') ?? '').replace(
+			',',
+			'.'
+		)
+	);
+	try {
+		await createDealPaymentLink(deal, kind, Math.round(amount * 100) / 100, url.origin);
+	} catch (err) {
+		return fail(502, { error: (err as Error).message });
+	}
+	return {
+		mollie:
+			kind === 'deposit'
+				? 'Mollie-link voor de aanbetaling staat klaar.'
+				: 'Mollie-link voor de eindbetaling staat klaar.'
+	};
+};
+
+/** Asks Mollie for both payments. The webhook does this by itself, but not on localhost. */
+export const checkMolliePaymentsAction = async ({ request }: ActionEvent) => {
+	if (!isMollieConfigured()) return fail(503, { error: 'MOLLIE_API_KEY is niet ingesteld.' });
+	const fd = await request.formData();
+	const id = str(fd, 'id', 64);
+	if (!id) return fail(400, { error: 'id ontbreekt.' });
+	try {
+		const [deposit, final] = await Promise.all(PAY_KINDS.map((k) => syncDealPayment(id, k)));
+		const label = { paid: 'betaald', open: 'nog open', none: 'geen Mollie-link' };
+		return { mollie: `Aanbetaling: ${label[deposit]}. Eindbetaling: ${label[final]}.` };
+	} catch (err) {
+		return fail(502, { error: (err as Error).message });
+	}
 };

@@ -130,17 +130,6 @@ export function nextAction(d: Deal, today: string): NextAction | null {
 				act: { type: 'link', href: portalSetupHref(d.id) }
 			};
 		}
-		if (link === 'expired') {
-			return {
-				key: 'portaal',
-				label: 'Link verlengen',
-				todo: 'link verlengen',
-				hint: 'Klantlink is verlopen',
-				due: true,
-				tone: 'amber',
-				act: post('?/extendAcceptance', { ...id, days: '30' })
-			};
-		}
 		const until = d.eventDate ? daysBetween(today, d.eventDate) : null;
 		return {
 			key: 'event',

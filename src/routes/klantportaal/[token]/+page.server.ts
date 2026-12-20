@@ -1,16 +1,21 @@
+import { sheetMeta } from '$lib/draaiboek';
 import { error, fail } from '@sveltejs/kit';
 import { getDealByAcceptanceToken, updateDeal, type DealInput } from '$lib/server/deals';
 import {
 	OPS_AUDIT_LIMIT,
 	TERMS_VERSION,
+	activeQuoteOf,
 	clientVisibleQuotes,
 	invoicePaymentStatus,
-	portalExpiryAfterEvent,
+	portalExpiry,
+	portalPaymentTerm,
+	questionsOpen,
 	termsSummaryFor,
 	toPublicQuote,
 	type OpsAuditEntry
 } from '$lib/deals';
-import { sendPortalAcceptedEmails } from '$lib/server/portal-email';
+import { sendPortalAcceptedEmails, sendPortalMessage } from '$lib/server/portal-email';
+import { refreshOpenPayments } from '$lib/server/mollie';
 import type { Actions, PageServerLoad } from './$types';
 
 const tokenPattern = /^[A-Za-z0-9_-]{24,120}$/;
@@ -20,10 +25,15 @@ const str = (fd: FormData, key: string, max = 3000): string =>
 		.trim()
 		.slice(0, max);
 
+const todayNL = () =>
+	new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+const recentMessages = new Map<string, number>();
 const publicDeal = (deal: Awaited<ReturnType<typeof getDealByAcceptanceToken>>) => {
 	if (!deal) throw error(404, 'Niet gevonden');
+	const paymentTerm = portalPaymentTerm(deal);
 	return {
 		name: deal.name,
+		revision: deal.updatedAt,
 		eventDate: deal.eventDate,
 		eventDateText: deal.eventDateText,
 		location: deal.location,
@@ -32,15 +42,15 @@ const publicDeal = (deal: Awaited<ReturnType<typeof getDealByAcceptanceToken>>) 
 		choice: deal.choice,
 		offerteAmount: deal.offerteAmount,
 		geldigTot: deal.geldigTot,
-		paymentTerm: deal.paymentTerm,
+		paymentTerm,
 		acceptedTermsAt: deal.acceptedTermsAt,
 		acceptedByName: deal.acceptedByName,
 		acceptedAtLocation: deal.acceptedAtLocation,
 		depositAmount: deal.depositAmount,
-		depositLink: deal.depositLink,
+		depositLink: deal.acceptedTermsAt && paymentTerm !== 'achteraf' ? deal.depositLink : '',
 		depositStatus: deal.depositStatus,
 		finalPaymentAmount: deal.finalPaymentAmount,
-		finalPaymentLink: deal.finalPaymentLink,
+		finalPaymentLink: deal.acceptedTermsAt ? deal.finalPaymentLink : '',
 		finalPaymentStatus: deal.finalPaymentStatus,
 		quoteVersions: clientVisibleQuotes(deal).map(toPublicQuote),
 		// Facturen we put in the portal: just enough for the list. The full
@@ -56,26 +66,36 @@ const publicDeal = (deal: Awaited<ReturnType<typeof getDealByAcceptanceToken>>) 
 			}))
 			.sort((a, b) => a.date.localeCompare(b.date)),
 		activeQuoteId: deal.activeQuoteId,
-		portalQuestionsEnabled: deal.portalQuestionsEnabled,
+		questionsOpen: questionsOpen(deal),
+		questionsLater: deal.portalQuestionsMode === 'auto' && !questionsOpen(deal),
 		// `notes` is internal and deliberately absent here; `portalNote` is the
 		// client-facing one. So are the two audit trails — `acceptedIp`,
 		// `acceptedUserAgent` and `opsAudit` are evidence we keep, not something
 		// to hand back to the browser.
 		portalNote: deal.portalNote,
 		opsQuestions: deal.opsQuestions.filter((q) => q.enabled),
-		opsJson: deal.opsJson,
+		opsJson: Object.fromEntries(
+			deal.opsQuestions.filter((q) => q.enabled).map((q) => [q.key, deal.opsJson[q.key] ?? ''])
+		),
+		draaiboek: sheetMeta(deal),
 		opsCompletedAt: deal.opsCompletedAt
 	};
 };
 
 export const load: PageServerLoad = async ({ params }) => {
 	if (!tokenPattern.test(params.token)) throw error(404, 'Niet gevonden');
-	const deal = await getDealByAcceptanceToken(params.token);
-	return { deal: publicDeal(deal), termsVersion: TERMS_VERSION, token: params.token };
+	const found = await getDealByAcceptanceToken(params.token);
+	const deal = found ? await refreshOpenPayments(found) : found;
+	return {
+		today: todayNL(),
+		deal: publicDeal(deal),
+		termsVersion: TERMS_VERSION,
+		token: params.token
+	};
 };
 
 /**
- * Two independent actions on purpose.
+ * Independent actions on purpose.
  *
  * `accept` is a one-shot legal event: it records who signed, when, from where,
  * and a frozen snapshot of exactly what they agreed to. `saveOps` is ongoing
@@ -85,6 +105,29 @@ export const load: PageServerLoad = async ({ params }) => {
  * timestamp. Split, neither can contaminate the other's record.
  */
 export const actions: Actions = {
+	message: async ({ params, request }) => {
+		if (!tokenPattern.test(params.token)) throw error(404, 'Niet gevonden');
+		const deal = await getDealByAcceptanceToken(params.token);
+		if (!deal) throw error(404, 'Niet gevonden');
+		const message = str(await request.formData(), 'message', 2001);
+		if (!message || message.length > 2000)
+			return fail(400, { messageError: 'Schrijf een bericht van maximaal 2.000 tekens.', message });
+		if (deal.origin === 'portal_demo') return { demoMessage: true };
+		const now = Date.now();
+		for (const [id, time] of recentMessages) if (now - time > 30000) recentMessages.delete(id);
+		if (recentMessages.has(deal.id))
+			return fail(429, { messageError: 'Wacht even voordat je nog een bericht stuurt.', message });
+		recentMessages.set(deal.id, now);
+		if (!(await sendPortalMessage(deal, message))) {
+			recentMessages.delete(deal.id);
+			return fail(503, {
+				messageError:
+					'Versturen lukt nu even niet. Probeer het later nog eens of stuur ons een WhatsAppje.',
+				message
+			});
+		}
+		return { messageSent: true };
+	},
 	accept: async ({ params, request, url, getClientAddress }) => {
 		if (!tokenPattern.test(params.token)) throw error(404, 'Niet gevonden');
 		const deal = await getDealByAcceptanceToken(params.token);
@@ -93,6 +136,10 @@ export const actions: Actions = {
 		// The signature is captured exactly once. Anyone who still has the link
 		// can re-open the portal, but can no longer rewrite who signed or the
 		// recorded evidence.
+		if (deal.geldigTot && deal.geldigTot < todayNL())
+			return fail(409, {
+				error: 'De prijs blijft hetzelfde. Vraag ons even of de datum nog vrij is.'
+			});
 		if (deal.acceptedTermsAt) {
 			return fail(400, { error: 'Er is al akkoord gegeven op deze offerte.' });
 		}
@@ -108,21 +155,31 @@ export const actions: Actions = {
 		}
 		if (!acceptedByName || !acceptedAtLocation) {
 			return fail(400, {
-				error: 'Vul je volledige naam en plaats van ondertekening in voor de digitale handtekening.'
+				error: 'Vul je naam en plaats van ondertekening in voor de digitale handtekening.'
 			});
 		}
 
 		const signedAt = new Date().toISOString();
 		const signerIp = getClientAddress();
 		const signerUserAgent = request.headers.get('user-agent') ?? '';
-		const activeQuote =
-			deal.quoteVersions.find((q) => q.id === deal.activeQuoteId) ??
-			deal.quoteVersions.find((q) => q.active);
+		const activeQuote = activeQuoteOf(deal);
+		if (
+			!activeQuote ||
+			fd.get('revision') !== deal.updatedAt ||
+			fd.get('termsVersion') !== TERMS_VERSION ||
+			fd.get('quoteId') !== activeQuote.id
+		) {
+			return fail(409, {
+				error:
+					'Er is iets veranderd. Vernieuw de pagina en bekijk de offerte nog even voor je tekent.'
+			});
+		}
 		// Exactly the lines the portal rendered next to the checkbox, taken from the
 		// same helper, so the frozen evidence can never describe different terms
 		// than the ones that were on screen.
-		const termsSummary = termsSummaryFor(deal.paymentTerm);
-		const enabledQuestions = deal.portalQuestionsEnabled
+		const paymentTerm = portalPaymentTerm(deal);
+		const termsSummary = termsSummaryFor(paymentTerm);
+		const enabledQuestions = questionsOpen(deal)
 			? deal.opsQuestions.filter((question) => question.enabled)
 			: [];
 
@@ -130,7 +187,7 @@ export const actions: Actions = {
 			signedAt,
 			termsVersion: TERMS_VERSION,
 			termsUrl: '/terms',
-			paymentTerm: deal.paymentTerm,
+			paymentTerm,
 			termsSummary,
 			signer: {
 				fullName: acceptedByName,
@@ -157,7 +214,7 @@ export const actions: Actions = {
 				activeQuoteId: deal.activeQuoteId,
 				activeQuote,
 				quoteVersions: deal.quoteVersions,
-				portalQuestionsEnabled: deal.portalQuestionsEnabled
+				portalQuestionsEnabled: questionsOpen(deal)
 			},
 			// The answers as they stood at signing. Later edits go to opsJson and
 			// this copy stays put, so we can always show what was agreed to.
@@ -179,16 +236,19 @@ export const actions: Actions = {
 			acceptedUserAgent: signerUserAgent,
 			acceptanceSnapshot
 		};
-		// Signed: keep this portal open until three weeks after the event, for
-		// the practical questions, the facturen and the payments.
-		const until = portalExpiryAfterEvent(deal.eventDate, deal.acceptanceExpiresAt);
+		const until = portalExpiry({ ...deal, acceptedTermsAt: signedAt });
 		if (until) fields.acceptanceExpiresAt = until;
 
 		// Compare-and-set on accepted_terms_at: a double submit or a retried
 		// request must not overwrite who signed, nor send the mails twice.
-		const accepted = await updateDeal(deal.id, fields, { onlyIfNotAccepted: true });
+		const accepted = await updateDeal(deal.id, fields, {
+			onlyIfNotAccepted: true,
+			revision: deal.updatedAt
+		});
 		if (!accepted) {
-			return fail(400, { error: 'Er is al akkoord gegeven op deze offerte.' });
+			return fail(409, {
+				error: 'De aanvraag is gewijzigd. Vernieuw de pagina om de laatste gegevens te zien.'
+			});
 		}
 
 		// Fired after the write succeeds, and awaited-but-never-thrown inside, so
@@ -197,6 +257,7 @@ export const actions: Actions = {
 			{
 				name: deal.name,
 				email: deal.email,
+				payAfterwards: paymentTerm === 'achteraf',
 				eventDate: deal.eventDate,
 				eventDateText: deal.eventDateText,
 				location: deal.location,
@@ -217,8 +278,8 @@ export const actions: Actions = {
 		const deal = await getDealByAcceptanceToken(params.token);
 		if (!deal) throw error(404, 'Niet gevonden');
 
-		if (!deal.portalQuestionsEnabled) {
-			return fail(400, { error: 'De praktische vragen staan voor deze offerte uit.' });
+		if (!questionsOpen(deal)) {
+			return fail(400, { error: 'De praktische vragen staan nog niet open.' });
 		}
 
 		const fd = await request.formData();
