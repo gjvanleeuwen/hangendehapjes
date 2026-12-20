@@ -4,6 +4,8 @@
 		BUSINESS_CITY,
 		FACEBOOK_URL,
 		INSTAGRAM_URL,
+		LEGAL_ENTITY,
+		PHOTOGRAPHERS,
 		TIKTOK_URL,
 		WHATSAPP_URL
 	} from '$lib/site-config';
@@ -26,9 +28,16 @@
 				</p>
 				<p class="text-sm text-muted-foreground">{t.footer.tagline}</p>
 			</div>
-			<p class="text-xs text-muted-foreground md:mt-auto">
-				© {year} Hangende Hapjes · {BUSINESS_CITY}
-			</p>
+			<div class="flex flex-col gap-2 text-xs text-muted-foreground md:mt-auto">
+				<p class="leading-relaxed">
+					{t.footer.tradeNameOf}<br />
+					{LEGAL_ENTITY.name}<br />
+					KvK {LEGAL_ENTITY.kvk}<br />
+					{LEGAL_ENTITY.address}<br />
+					IBAN {LEGAL_ENTITY.iban}
+				</p>
+				<p>© {year} Hangende Hapjes · {BUSINESS_CITY}</p>
+			</div>
 		</div>
 		{#if t.footer.readingLinks && t.footer.readingLinks.length > 0}
 			<div class="flex flex-col gap-2 text-sm">
@@ -163,15 +172,14 @@
 					</svg>
 				</a>
 			</div>
-			<p class="text-xs text-muted-foreground">
-				{t.footer.photoCredit}
-				<a
-					href="http://www.dijkstrafotografie.com/"
-					target="_blank"
-					rel="noopener"
-					class="underline hover:text-foreground">Dijkstra Fotografie</a
-				>
-			</p>
+			<div class="flex flex-col gap-0.5 text-xs text-muted-foreground md:items-end">
+				<p>{t.footer.photoCredit}</p>
+				{#each PHOTOGRAPHERS as p (p.url)}
+					<a href={p.url} target="_blank" rel="noopener" class="underline hover:text-foreground"
+						>{p.name}</a
+					>
+				{/each}
+			</div>
 		</div>
 	</div>
 </footer>

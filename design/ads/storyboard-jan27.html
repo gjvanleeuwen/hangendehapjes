@@ -3,13 +3,10 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Storyboard statische ads, januari 2027</title>
+		<title>Storyboard advertenties, januari 2027</title>
 		<link rel="stylesheet" href="templates/_fonts.css" />
 		<style>
-			/* Storyboard, geen export. Elke ad is ÉÉN beeld dat het hele verhaal vertelt:
-			   niemand hoeft te swipen. Meerdere foto's zitten in hetzelfde beeld (layouts hieronder).
-			   Kop, primaire tekst en knop zijn de velden uit Ads Manager.
-			   Tekst, foto's en layout per ad: de ADS-lijst onderaan. */
+			/* GROUPS bevat de originele fotoadvertenties. sections bepaalt de selectie. */
 			body { background: #e9e6dd; color: var(--ink); padding: 40px 32px 80px; }
 			h1 { font-weight: 600; font-size: 28px; }
 			.lead { max-width: 760px; margin-top: 8px; line-height: 1.5; opacity: 0.8; }
@@ -71,31 +68,290 @@
 			.todo { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 12%; background: repeating-linear-gradient(45deg, #ddd8cc, #ddd8cc 14px, #e6e2d8 14px, #e6e2d8 28px); color: var(--teal); font: 500 15px/1.45 'Outfit', sans-serif; }
 			.split .todo { top: 40%; padding-top: 22%; clip-path: polygon(0 24.5%, 100% 1%, 100% 100%, 0 100%); }
 			/* optioneel prijslabel, klein, in de huisstijl */
-			.label { position: absolute; left: 5%; top: 5%; background: var(--teal); color: var(--bone); font: 500 13px 'Outfit', sans-serif; letter-spacing: 0.02em; padding: 7px 12px; border-radius: 999px; display: none; }
-			body.labels .label { display: block; }
+			.H1 .label { font-size: 12px; }
+			.label { position: absolute; max-width: 90%; text-align: center; left: 5%; top: 5%; background: var(--teal); color: var(--bone); font: 500 13px 'Outfit', sans-serif; letter-spacing: 0.02em; padding: 7px 12px; border-radius: 999px; display: none; }
+			body.story .label { top: 15%; }
+			body.story :is(.T2,.T3,.T5,.M2,.H1-3) .label { top: 59%; }
+			body.story .T2 .label { top: 49%; }
+			.B2a .label,body.story .B2a .label { top: 6%; left:auto; right:5%; }
+			body.labels .label:not(:empty) { display: block; }
+			[hidden]{display:none!important}
+			.bar{position:sticky;top:0;background:#e9e6dd;z-index:5;padding:12px 0;border-bottom:1px solid #00464324;align-items:center}
+			select,.tools button,.variants button,.bar a,.sync{font:inherit;color:var(--teal);cursor:pointer}
+			select{padding:8px 10px;border:1px solid #00464355;border-radius:10px;background:var(--bone);max-width:100%}
+			.bar a{font-size:14px;text-underline-offset:3px}
+			.ad{display:flex;flex-direction:column;min-width:0}
+			.meta{min-height:0;margin-bottom:12px}
+			.post{margin-top:auto}
+			.wall{grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));gap:36px 24px;align-items:start}
+			.wall .ad{max-width:400px}
+			.frame video{display:block;width:100%;height:100%;object-fit:contain}
+			body .frame.nativeStory{aspect-ratio:9/16}
+			body.story .frame.nativeFeed{aspect-ratio:4/5}
+			.tools,.variants,.section-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+			.tools{font-size:13px;margin:10px 0 0}
+			.tools a,.tools button{background:none;color:var(--teal);border:0;text-underline-offset:3px;text-decoration:underline}
+			.variants{margin:0 0 10px;font-size:13px}
+			.variants button,.sync{background:transparent;border:1px solid #00464355;border-radius:22px;padding:5px 11px}
+			.variants button.on{background:var(--teal);border-color:var(--teal);color:white}
+			.sync{font-size:14px}
+			.section-head{margin:34px 0 0;gap:18px}
+			h2.group{margin:0}
+			.kind{font-size:12px;color:#8f2549;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+			.cta{text-decoration:none;color:inherit}
+			.ad .meta code{font-size:12px;overflow-wrap:anywhere}
+			.ad .allocation{color:var(--teal);font-size:14px;font-weight:550;margin-top:12px}
+			.ad:target .post{outline:3px solid var(--magenta)}
+			#ads,.ad,section{scroll-margin-top:100px}
+			.linkrow{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:12px}
+			.linkrow a{color:var(--teal)}
+			@media(max-width:720px){body{padding:22px 14px 50px}.bar{font-size:13px;gap:5px}.bar button,select{padding:6px 9px}.bar .gap{display:none}#ads,.ad,section{scroll-margin-top:166px}.wall .ad{margin:auto;width:100%}}
+			.wall{grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),375px));gap:22px}
+			.wall .ad{width:100%;margin:0}
+			.wall h3{margin-bottom:10px}
+			.post{margin-top:0}
+			.pages{display:flex;justify-content:center;gap:6px;padding-top:10px}
+			.pages button{width:10px;height:10px;border:none;border-radius:50%;background:#ddd;cursor:pointer}
+			.pages .on{background:var(--teal)}
+			.frame button{position:absolute;top:47%;width:32px;height:32px;background:#fffe;border:0;border-radius:50%;font:24px/1 Outfit;cursor:pointer;color:var(--teal)}
+			.prev{left:10px}.next{right:10px}
+			details{margin-top:38px;border-top:1px solid #00464344;padding-top:20px}
+			summary{cursor:pointer;color:var(--teal)}
+			@media(max-width:850px){.wall{grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr))}}
+			.M1 .label,body.story .M1 .label { top:40%; }
+			@media(min-width:1230px){
+				#ads.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;max-width:1580px}
+				.comparison .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+				.comparison .wall:has(>.ad:only-child){grid-template-columns:minmax(0,375px)}
+				.comparison .section-head{padding-top:12px;border-top:2px solid var(--teal)}
+				.comparison .group{font-size:21px}
+				.comparison .wall:has(video) .ad:not(:has(video)) h3{margin-bottom:48px}
+			}
+			#copyReview{margin-top:20px;max-width:1460px;border-radius:14px;background:var(--bone);padding:14px 18px;font-size:17px}
+			#allCopy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:15px;margin-top:16px}
+			#allCopy article{background:#fff;padding:16px;border-radius:12px;font-size:15px;line-height:1.5}
+			#allCopy h3{color:var(--teal);font-size:17px}
+			#allCopy p{margin:8px 0}
+			#allCopy small{color:#8f2549}
+			#allCopy a{color:var(--teal)}
+			#plan{border:1px solid #00464338;border-radius:16px;background:var(--bone);margin:20px 0 0;max-width:1460px;color:var(--ink);font-size:15px;line-height:1.45}
+			#plan summary{padding:14px 18px;font-size:17px}
+			#plan summary span{display:inline-block;margin-left:12px;font-weight:450;font-size:15px}
+			#plan[open] summary{border-bottom:1px solid #00464330}
+			#plan section{padding:18px}
+			#plan h2,#plan h3,#plan a{color:var(--teal)}
+			#plan p{margin:6px 0;max-width:100ch}
+			#plan .history{border-left:3px solid var(--magenta);padding-left:12px;margin:14px 0}
+			#rounds,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+			#rounds{margin:20px 0;gap:24px}
+			#rounds .adset{min-width:0;border-top:2px solid var(--teal);padding-top:12px}
+			#rounds .split{display:block;margin:6px 0 12px;color:var(--teal)}
+			#rounds .split.alert{color:#8f2549}
+			#plan .forecast{background:white;border-radius:12px;padding:14px;margin:14px 0}
+			#plan .forecast label{max-width:380px}
+			#plan .forecast input{width:45%;accent-color:var(--teal)}
+			#plan fieldset{min-width:0;background:#fff;border:1px solid #00464338;border-radius:12px;padding:12px;display:flex;flex-direction:column}
+			#plan legend,#plan button{background:var(--teal);color:white;border:0;border-radius:18px;font:inherit;font-weight:550;padding:5px 13px}
+			#plan button{cursor:pointer}
+			#plan small{font-weight:550;color:#8f2549}
+			#plan fieldset p{font-size:14px;min-height:4.5em;margin-bottom:12px}
+			#plan label{display:flex;gap:6px;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:6px}
+			#plan input{width:37%;min-width:68px;padding:5px;border:1px solid #00464344;border-radius:6px;text-align:right;font:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+			#plan input[aria-invalid=true]{border:2px solid var(--magenta)}
+			#plan output{display:block;color:var(--teal);background:#eff6f2;margin-top:8px;font-size:14px;padding:10px;border-radius:8px}
+			#plan .account{padding:16px;display:grid;grid-template-columns:2fr 3fr;gap:20px;background:var(--teal);color:var(--bone);border-radius:12px;margin-bottom:16px}
+			#plan .account h3{color:white}
+			#versus,#totals{white-space:pre-line;align-self:center;line-height:1.65}
+			#plan .pairnav{display:flex;flex-wrap:wrap;gap:8px}
+			#plan .record{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+			@media(max-width:1180px){#rounds{grid-template-columns:1fr}}
+			@media(max-width:690px){#rounds,.duo,#plan .account{grid-template-columns:1fr}#plan section{padding:10px}#plan summary span{display:block;margin-left:18px}#plan input{font-size:16px}#plan fieldset p{min-height:0}}
 		</style>
 	</head>
 	<body>
-		<h1>Statische ads, januari 2027</h1>
-		<p class="lead">
-			Elke ad is één beeld. Wie niet swipet heeft toch alles gezien: het product, het moment en
-			(in de kop) de prijs. Waar twee of drie foto's samen meer zeggen, staan ze in hetzelfde beeld.
-			Alle tekst is een voorzet om te herschrijven.
-		</p>
+		<h1>Hangende Hapjes · advertenties januari 2027</h1>
+		<p class="lead">7 advertenties voor de eerste test. B2a blijft een voorbeeld tot de toestemming rond is. Het startpakket bevat de andere 6. In de hele selectie zitten ook SW1 en T2 voor later. De foto’s en carrousels zijn er in beide formaten. De video van de tiramisutaart is alleen verticaal.</p>
+		<div class="linkrow"><a href="out/jan27/start-jan27.zip">Eerste test · 6 advertenties en teksten ↓</a><a href="out/jan27/selectie-jan27.zip" id="download">Hele selectie met reserves en schone video ↓</a><a href="out/jan27/selectie/kleur.jpg">Taarten · voor en na ↗</a><a href="out/jan27/selectie/licht.jpg">Video · voor en na ↗</a></div>
+		<details id="copyReview">
+			<summary>Alle advertentieteksten en koppen</summary>
+			<div id="allCopy"></div>
+		</details>
+		<details id="plan">
+			<summary>Budget & resultaten <span>4–17 januari · 6 advertenties · €18 per dag · €252</span></summary>
+			<section>
+				<h2>Drie productsets en één algemene advertentie</h2>
+				<p>Wij stellen €252 voor de eerste 14 dagen voor. B1 en B2 krijgen elk €42. V1 en T1 delen €84, net als M1 en M2. Met toestemming voor B2a én akkoord op het extra budget kan klassiek naar €84. Dan wordt het €294. <a href="testplan-jan27.md">Lees de onderbouwing en de controle voor NotFair</a></p>
+				<p class="history"><b>Oktober</b> · €39,07 voor één aanvraag. De klik kostte €0,22. Van de bezoekers zag 8,3% het formulier, terwijl 11% nodig was. Split kreeg 65% van de uitgaven. Kasteel leverde de enige aanvraag op met 5 klikken. Controleer de verdeling en de werkelijke kosten per formulierbezoek.</p>
+				<p><b>Waarom 40 km?</b> · Wij testen de 4 sets in hetzelfde gebied. Tiramisu trok via Google 54 klikken, klassiek 12 en millefoglie 9 van 18 november t/m 15 december. Controleer het bereik in Meta. Een test op 40–60 km komt pas in beeld als aanvragen in de kern genoeg opleveren.</p>
+				<div class="forecast">
+					<h3>Welk budget geeft genoeg bezoeken?</h3>
+					<label>Per dag zonder B2a <input type="range" min="6" max="42" step="3" value="18" id="daily"><b id="dailyValue"></b></label>
+					<label>Kleinste aandeel per duo <input type="range" min="5" max="50" step="5" value="50" id="share"><b id="shareValue"></b></label>
+					<output id="projection" aria-live="polite"></output>
+					<p>Wij rekenen met 85 getagde bezoeken per 100 klikken. Dit is een aanname. De schuifjes veranderen alleen het voorbeeld. Vul hieronder de werkelijke kosten in en laat B2a leeg als die niet meedoet.</p>
+				</div>
+				<div class="pairnav">
+					<button type="button" data-pair="1">Bekijk de 4 sets ↓</button>
+					<button type="button" data-pair="2">Voor later · SW1 en T2 ↓</button>
+				</div>
+				<div id="rounds"></div>
+				<div class="account">
+					<div><h3>Wat leverde het op?</h3><p>Tel per bruidspaar één serieuze aanvraag, ook bij een opgevolgd deelformulier, DM of WhatsApp. Vul de werkelijke aantallen in, ook als het er 0 zijn.</p></div>
+					<div id="totals" aria-live="polite"></div>
+				</div>
+				<p><b>Dag 1</b> · Controleer meting, leeftijd 24–40 en 40 km rond Hilversum. Advantage+ doelgroep uit. <b>Dag 7</b> · Bekijk verdeling, frequentie, CPM en formulierbereik. Bij een gelijkmatig tempo is circa €126 besteed. Onder 100 getagde bezoeken per advertentie blijft het oordeel open. <b>Dag 14</b> · Vergelijk B1 met de drie productsets samen op kosten per formulierbezoek en per aanvraag. Noteer ook welke taart elk paar kiest.</p>
+				<p><b>Na 17 januari</b> · Beslis per product of het zin heeft door te gaan. SW1 kan naast de beste klassieke carrousel. T2 is voor een datumcheck bij circa 1.000 warme contacten. H1 blijft reserve. Er is geen vervolgbudget ingerekend.</p>
+				<div class="record"><button type="button" id="saveResults">Resultaten als CSV ↓</button><small id="storageNote">Invoer blijft lokaal in deze browser. Geen koppeling met Meta.</small></div>
+			</section>
+		</details>
+		<script id="planScript">
+		(()=>{
+			const plan=document.querySelector('#plan');
+			if(new URLSearchParams(location.search).has('export')){plan.hidden=true;return}
+			const rounds=[
+				['B1','4–17 jan','A · Algemeen','Drie soorten','Verwijst naar de drie taarten op de homepage.'],
+				['B2','4–17 jan','K · Klassiek','Drie taarten','Carrousel met drie voorbeelden en als laatste Charlotte en Gijs.'],
+				['B2a','4–17 jan','K · Klassiek','Samen aansnijden','Alleen na toestemming. Zelfde tekst als B2, andere fotoreeks.'],
+				['V1','4–17 jan','T · Tiramisutaart','Opbouw in beeld','Reel met Nederlandse tekst. Kijktijd geeft extra context.'],
+				['T1','4–17 jan','T · Tiramisutaart','Drieluik','Opbouw, cacao en proeven in één foto.'],
+				['M1','4–17 jan','M · Millefoglie','Samen aansnijden','Waarom wij de taart op locatie afmaken.'],
+				['M2','4–17 jan','M · Millefoglie','Twee beelden','Het verhaal van onze eigen bruiloft.']
+			];
+			const common={cost:'Besteed (€)'},business={leads:'Aanvragen',wins:'Boekingen'};
+			const traffic={clicks:'Linkklikken',visits:'Umami-bezoeken',views:'Met contact_view'};
+			const video={impressions:'Impressies',starts:'3 seconden',ends:'100% bekeken',warm:'Warme doelgroep'};
+			const fields=i=>({...common,...traffic,...business,...(rounds[i][0]==='V1'?video:{})});
+			const euro=n=>n.toLocaleString('nl-NL',{style:'currency',currency:'EUR'});
+			const pct=n=>(100*n).toLocaleString('nl-NL',{maximumFractionDigits:2})+'%';
+			const storageKey='hh-jan27-products-v4';
+			const daily=plan.querySelector('#daily'),share=plan.querySelector('#share');
+			function project(){
+				const day=Number(daily.value),part=Number(share.value)/100,single=day*14/6,amount=single*2*part;
+				plan.querySelector('#dailyValue').textContent='€'+day;
+				plan.querySelector('#shareValue').textContent=pct(part);
+				const visits=cpc=>Math.round(amount*.85/cpc);
+				plan.querySelector('#projection').textContent=`€${day*14} in 14 dagen · €${single} voor B1 en €${single} voor B2 · €${single*2} voor elk duo. Met ${pct(part)} van een duo krijgt een variant ${euro(amount)}. Dat geeft circa ${visits(.22)} bezoeken bij €0,22 per klik en ${visits(.34)} bij €0,34. ${amount<40?'Bij de hoogste klikprijs blijft dit onder de 100 bezoeken.':'Bij beide klikprijzen komt deze schatting op minstens 100 bezoeken.'}`;
+			}
+			for(const slider of [daily,share])slider.oninput=project;
+			project();
+			let saved={};
+			const noStorage=()=>document.querySelector('#storageNote').textContent='Bewaar je resultaten als CSV. Lokale opslag is hier niet beschikbaar.';
+			try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{noStorage()}
+			const cards=rounds.map(([id,date,set,title,note],i)=>
+				`<fieldset id="week-${id}"><legend>${id}</legend><h3>${title}</h3><p>${note}</p>
+				${Object.entries(fields(i)).map(([k,label])=>`<label>${label}<input inputmode="${k==='cost'?'decimal':'numeric'}" autocomplete="off" name="${id}-${k}" placeholder="–" size="7"></label>`).join('')}
+				<output aria-live="polite"></output></fieldset>`);
+			const sets=[0,1,3,5];
+			plan.querySelector('#rounds').innerHTML=sets.map(i=>`<div class="adset">
+				<h3>${rounds[i][2]} · ${rounds[i][1]}</h3><small class="split" id="split-${i}"></small>
+				<div class="duo">${cards[i]}${i===0?'<div><h3>Algemeen of per product?</h3><p>Wij delen de totale uitgaven van de drie productsets door hun gezamenlijke resultaten. Vul ook nullen in bij gecontroleerde aantallen.</p><output id="versus"></output></div>':cards[i+1]}</div></div>`).join('');
+			const controls=[...plan.querySelectorAll('fieldset input')];
+			for(const el of controls)el.value=saved[el.name]??'';
+			const ratio=(cost,n)=>n===null?'nog invullen':n===0?'geen resultaat':euro(cost/n);
+			function score(i,r){
+				const {cost,clicks,visits,views,impressions,starts,ends,warm}=r;
+				if(Object.values(r).some(Number.isNaN))return 'Controleer de gemarkeerde getallen.';
+				if(r.wins!==null&&r.leads!==null&&r.wins>r.leads)return 'Meer boekingen dan aanvragen. Controleer de invoer.';
+				if(cost===0)return 'Geen besteding. Nog geen oordeel.';
+				if(!cost)return 'Vul de werkelijke besteding in.';
+				let result=r.leads!==null||r.wins!==null?' Per aanvraag '+ratio(cost,r.leads)+' · per boeking '+ratio(cost,r.wins)+'.':'';
+				if(rounds[i][0]==='V1'){
+					if(warm!==null)result+=warm>=1000?' Datumcheck later mogelijk na doelgroepcontrole.':' Nog te weinig bereik voor de datumcheck.';
+					if(![impressions,starts,ends].includes(null)){
+						if(!impressions||starts>impressions||ends>starts)result+=' Controleer de videometing.';
+						else result+=' Na 3 s '+pct(starts/impressions)+' · daarvan tot het einde '+(starts?pct(ends/starts):'–')+' · per volledige weergave '+ratio(cost,ends)+'.';
+					}
+				}
+				if([clicks,visits,views].includes(null))return 'Vul klikken, bezoeken en formulierbereik in.'+result;
+				if(!clicks||!visits||views>visits)return 'Controleer de meting en de bestemmingslink.'+result;
+				const cpc=Math.round(cost*100)/100/clicks,reach=views/visits,min=cpc/2;
+				const need=Math.ceil(min*visits-1e-9),actualNeed=Math.ceil(cost/2);
+				const verdict=visits<100?'Nog geen oordeel. '+(100-visits)+' bezoeken tot 100.':
+					cpc>.34+1e-9?'Stop. Klikprijs boven €0,34.':views<need?'Stop. Te weinig formulierbereik.':
+					cost>2*views?'Controleer het verschil tussen klikken en bezoeken.':
+					cpc>.30+1e-9?'Grensgeval. Eerst opnieuw meten.':'Verkeersdoel gehaald. Controleer aanvragen.';
+				return verdict+' Klik '+euro(cpc)+' · bereik '+pct(reach)+' · nodig '+pct(min)+' ('+need+' van '+visits+'). Per formulierbezoek '+ratio(cost,views)+'. Bij dit bedrag zijn minstens '+actualNeed+' formulierbezoeken nodig voor het doel van €2.'+result;
+			}
+			function read(){
+				return rounds.map(([id],i)=>Object.fromEntries(Object.keys(fields(i)).map(k=>{
+					const el=plan.querySelector('[name="'+id+'-'+k+'"]');
+					const str=el.value.trim().replace(',','.');
+					const ok=(k==='cost'?/^\d+([.]\d{1,2})?$/:/^\d+$/).test(str)&&Number.isSafeInteger(Math.round(Number(str)*100));
+					el.setAttribute('aria-invalid',!!str&&!ok);
+					return [k,!str?null:ok?Number(str):NaN];
+				})));
+			}
+			function update(){
+				const rows=read();
+				rows.forEach((row,i)=>plan.querySelector('#week-'+rounds[i][0]+' output').textContent=score(i,row));
+				for(const i of sets){
+					const bar=plan.querySelector('#split-'+i);
+					const a=rows[i].cost,b=i===0?null:rows[i+1].cost;
+					const setBudget=i===0||(i===1&&b===null)?42:84;
+					const total=Math.round((a+b)*100)/100;
+					const complete=a!==null&&b!==null&&total>0;
+					const uneven=complete&&Math.min(a,b)<total*.2;
+					const limit=total>setBudget?' · Boven budget. Stop de set.':total===setBudget?' · Budget bereikt.':'';
+					const split=complete?` · ${rounds[i][0]} ${pct(a/total)} / ${rounds[i+1][0]} ${pct(b/total)}`:'';
+					bar.textContent=Number.isNaN(total)?'Controleer de besteding.':`${euro(total)} van €${setBudget} samen${split}${limit}${uneven?' · Controleer op dag 7 de ongelijke verdeling.':''}`;
+					bar.classList.toggle('alert',uneven||!!limit||Number.isNaN(total));
+				}
+				const totals=plan.querySelector('#totals'),versus=plan.querySelector('#versus');
+				versus.textContent='Controleer de invoer.';
+				if(rows.some(r=>Object.values(r).some(Number.isNaN)||(r.wins!==null&&r.leads!==null&&r.wins>r.leads)||((r.leads||r.wins)&&!r.cost))){
+					totals.textContent='Controleer besteding en aantallen.';return
+				}
+				function subtotal(label,group){
+					const active=group.filter(r=>r.cost>0);
+					const sum=k=>active.reduce((a,r)=>a+(r[k]??0),0);
+					const cost=Math.round(sum('cost')*100)/100;
+					if(!cost)return '';
+					const metric=(k,goal)=>active.some(r=>r[k]===null)?'onvolledig':ratio(cost,sum(k))+(sum(k)?(cost<=goal*sum(k)?' ✓':' boven doel'):'');
+					return label+' · '+euro(cost)+' besteed · per aanvraag '+metric('leads',20)+' · per boeking '+metric('wins',100)+'.';
+				}
+				const products=rows.slice(1).filter((row,i)=>i!==1||row.cost!==null);
+				function compare(label,group){
+					if(group.some(r=>r.cost===null))return label+' · vul bestedingen in';
+					const spent=group.reduce((v,r)=>v+r.cost,0);
+					if(!spent)return label+' · geen besteding';
+					const per=k=>group.some(r=>r.cost&&r[k]===null)?'onvolledig':ratio(spent,group.reduce((v,r)=>v+r[k],0));
+					return label+' · per formulierbezoek '+per('views')+' · per aanvraag '+per('leads');
+				}
+				versus.textContent=[compare('B1',[rows[0]]),compare('Producten',products)].join('\n');
+				totals.textContent=[subtotal('Totaal ingevoerd',rows),subtotal('A · Algemeen',[rows[0]]),subtotal('Producten samen',products),...sets.slice(1).map(i=>subtotal(rounds[i][2],rows.slice(i,i+2))),'Doel ≤ €20 per aanvraag en ≤ €100 per boeking.'].filter(Boolean).join('\n');
+			}
+			plan.addEventListener('input',e=>{
+				if(!controls.includes(e.target))return
+				update();
+				try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(controls.map(el=>[el.name,el.value]))))}catch{noStorage()}
+			});
+			document.querySelector('#saveResults').onclick=()=>{
+				const rows=read();
+				if(rows.some(r=>Object.values(r).some(Number.isNaN))){plan.querySelector('[aria-invalid=true]').focus();return}
+				const columns={...common,...traffic,...business,...video};
+				const lines=[['Ad','Periode','Set',...Object.values(columns),'Beoordeling'],...rounds.map(([id,date,set],i)=>[id,date,set,...Object.keys(columns).map(k=>String(rows[i][k]??'').replace('.',',')),score(i,rows[i])])];
+				const url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(row=>row.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+				const a=document.createElement('a');a.href=url;a.download='resultaten-jan27.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+			};
+			update();
+			if(location.hash==='#plan')plan.open=true;
+		})();
+		</script>
 		<div class="bar">
+			<select id="category" aria-label="Product"></select>
 			<button id="feed" class="on">Feed 4:5</button>
 			<button id="story">Story / Reels 9:16</button>
-			<span class="gap"></span>
-			<button id="labels">Prijslabel op het beeld aan/uit</button>
+			<button id="labels">Prijs op losse foto’s</button>
 		</div>
 		<main id="ads"></main>
-
 		<script>
 			const IMG = '../../static/images/optimized/';
-			const B2_PRIMARY = 'Trouwen in 2027? Wij bakken jullie bruidstaart: een botercrèmetaart in 6 smaken, met afwerking en bloemen naar keuze. Vanaf €11,50 per persoon. Check of jullie datum nog vrij is.';
+			const B2_PRIMARY = 'Red velvet boven en citroen met blauwe bes eronder? Wij ontwerpen en bakken jullie bruidstaart op maat. Jullie kiezen de etages, kleuren, bloemen en afwerking. Met ons proefdoosje proeven jullie thuis alle 6 de smaken en kiezen jullie per laag een favoriet. Richtprijs €11,50 per persoon excl. btw.';
 			/* slotkaart van de carrouselopties (ads met `us`) */
 			const US = ['charlotte-gijs-hangende-hapjes', '50% 50%'];
-			const DATUM = ' Check of jullie datum nog vrij is.';
+			const DATUM = ' Check of jullie trouwdatum nog vrij is.';
+			const TIRAMISU = ' Vanaf €475 voor 50 gasten excl. btw.';
+			const MILLEFOGLIE = ' Vanaf €525 voor 50 gasten excl. btw.';
 			/* photos: [naam, object-position, zoom?, zoompunt?]. layout: full | split | duo | onetwo | bands | hero3 | inset (+ ' left') */
 			const GROUPS = [
 				{
@@ -108,20 +364,30 @@
 							layout: 'onetwo',
 							note: 'Het hele verhaal in één beeld: wij bouwen hem op, jullie strooien de cacao, en dan proeven.',
 							photos: [['tiramisutaart-opbouw', '50% 40%'], ['tiramisutaart-cacao', '50% 50%'], ['tiramisutaart-bruiloft-punt', '55% 50%']],
-							label: 'Vanaf €475 voor 50 gasten',
-							headline: 'Tiramisutaart als bruidstaart',
-							primary: 'Een tiramisutaart als bruidstaart. Wij bouwen hem op locatie op en jullie maken hem zelf af met cacao. Vanaf €475 voor 50 gasten.' + DATUM,
+							label: 'Vanaf €475 voor 50 gasten excl. btw',
+							headline: 'Tiramisutaart, live op jullie bruiloft',
+							primary: 'Wij bouwen de tiramisutaart op tussen jullie gasten. Terwijl wij de lange vingers in de koffie dopen, is er alle tijd voor een praatje. De laatste laag cacao kunnen jullie zelf strooien.' + TIRAMISU + DATUM,
 							us: 'Wij bouwen hem bij jullie op'
 						},
 						{
 							id: 'T2 · het taartmoment',
 							utm: 'tiramisutaart-kasteel',
-							layout: 'inset',
-							note: 'Echte bruiloft groot, de punt als fotoafdruk erop. Het stel in beeld is je doelgroep.',
-							photos: [['tiramisutaart-bruiloft-aansnijden', '50% 50%'], ['tiramisutaart-bruiloft-punt', '60% 45%']],
-							label: 'Vanaf €475 voor 50 gasten',
-							headline: 'Geen fondant. Tiramisu.',
-							primary: 'Trouwen in 2027 en liever tiramisu dan fondant? Onze tiramisutaart snijden jullie samen aan. Vanaf €475 voor 50 gasten.' + DATUM
+							layout: 'full',
+							note: 'Het bruidspaar en de tiramisutaart in één beeld.',
+							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '50% 50%']],
+							label: 'Vanaf €475 voor 50 gasten excl. btw',
+							headline: 'Is jullie trouwdatum nog vrij?',
+							primary: 'Samen één grote tiramisu aansnijden? Wij maken jullie taart op locatie. ‘Just Married’ in de cacao zit bij de prijs in.' + TIRAMISU + ' Stuur ons jullie datum, locatie en aantal gasten.'
+						},
+						{
+							id: 'T5 · datumcheck',
+							utm: 'datum-foto',
+							layout: 'full',
+							note: 'Voor wie de reel al zag. Dezelfde vraag en prijs als in de korte video.',
+							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '50% 72%']],
+							label: 'Vanaf €475 voor 50 gasten excl. btw',
+							headline: 'Is jullie trouwdatum nog vrij?',
+							primary: 'Wij bouwen jullie tiramisutaart op locatie op. Vanaf €475 voor 50 gasten excl. btw.' + DATUM
 						},
 						{
 							id: 'T3 · hapje of taart?',
@@ -129,9 +395,9 @@
 							layout: 'duo',
 							note: 'Twee staande foto\'s naast elkaar: links de tiramisu per gast vanaf het dienblad, rechts de taart.',
 							photos: [['tiramisu-cacao-strooien-dienblad', '50% 45%'], ['tiramisutaart-hapje', '50% 30%']],
-							label: 'Hapje €425 · taart €475',
+							label: 'Hapje vanaf €425 · taart vanaf €475 excl. btw',
 							headline: 'Tiramisu op je bruiloft: hapje of taart?',
-							primary: 'Tiramisu op je bruiloft kan bij ons op twee manieren. Vers per gast gemaakt, lopend tussen jullie gasten door (vanaf €425 voor 50), of als taart die jullie samen aansnijden (vanaf €475 voor 50).' + DATUM
+							primary: 'Tiramisu op je bruiloft kan bij ons op twee manieren. Vers per gast gemaakt, lopend tussen jullie gasten door (vanaf €425 voor 50 excl. btw), of als taart die jullie samen aansnijden (vanaf €475 voor 50 excl. btw).' + DATUM
 						},
 						{
 							id: 'T4 · vers per gast',
@@ -139,9 +405,9 @@
 							layout: 'split',
 							note: 'De cacao van dichtbij boven, het feest eronder. Dit is de ad voor het hangende hapje zelf.',
 							photos: [['tiramisu-hangend-dienblad.jpg', '50% 45%'], ['charlotte-hangend-dienblad-tussen-gasten', '55% 50%']],
-							label: 'Vanaf €425 voor 50 porties',
+							label: 'Vanaf €425 voor 50 porties excl. btw',
 							headline: 'Verse tiramisu, per gast gemaakt',
-							primary: 'Wij lopen met een dienblad om onze nek tussen jouw gasten door en maken elke tiramisu ter plekke: lange vingers, espresso, mascarpone en een mooie laag cacao. Vanaf €425 voor 50 porties.'
+							primary: 'Wij lopen met een dienblad om onze nek tussen jouw gasten door en maken elke tiramisu ter plekke: lange vingers, espresso, mascarpone en een mooie laag cacao. Vanaf €425 voor 50 porties excl. btw.'
 						}
 					]
 				},
@@ -150,14 +416,14 @@
 					landing: '/blog/italiaanse-bruidstaart',
 					ads: [
 						{
-							id: 'M1 · de taart zelf',
+							id: 'M1 · samen aansnijden',
 							utm: 'millefoglie-hero',
-							layout: 'inset left',
-							note: 'Het rode fruit doet het werk. Het aansnijden als fotoafdruk erop.',
-							photos: [['millefoglie-italiaanse-bruidstaart', '50% 50%'], ['millefoglie-bruidstaart-aansnijden', '50% 55%']],
-							label: 'Vanaf €525 voor 50 gasten',
-							headline: 'Millefoglie: de Italiaanse bruidstaart',
-							primary: 'Dunne lagen bladerdeeg, luchtige room en vers rood fruit. In Italië is dit dé bruidstaart. Vanaf €525 voor 50 gasten.' + DATUM,
+							layout: 'full',
+							note: 'Het bruidspaar snijdt samen de millefoglie aan.',
+							photos: [['millefoglie-bruidstaart-aansnijden', '54% 50%']],
+							label: 'Vanaf €525 voor 50 gasten excl. btw',
+							headline: 'Millefoglie, de Italiaanse bruidstaart',
+							primary: 'Wij maken jullie millefoglie vlak voor het aansnijden af met Zwitserse room en vers rood fruit. Zo blijft het bladerdeeg lekker knapperig.' + MILLEFOGLIE + DATUM,
 							us: 'Persoonlijk contact, van proeven tot aansnijden'
 						},
 						{
@@ -166,9 +432,9 @@
 							layout: 'split',
 							note: 'Twee momenten in één beeld: wij aan het werk, jullie met het mes.',
 							photos: [['millefoglie-bruidstaart-room-spuiten', '50% 45%'], ['millefoglie-bruidstaart-aansnijden', '50% 60%']],
-							label: 'Vanaf €525 voor 50 gasten',
-							headline: 'Een bruidstaart die nog niemand had',
-							primary: 'Zoek je een bruidstaart die net wat anders is? Onze millefoglie: bladerdeeg, room en vers rood fruit. Vanaf €525 voor 50 gasten.' + DATUM
+							label: 'Vanaf €525 voor 50 gasten excl. btw',
+							headline: 'Samen het laatste fruit erop',
+							primary: 'Op onze bruiloft hadden wij een millefoglie voor 100 gasten. Samen het fruit erop leggen was echt een hoogtepunt. Dat kan bij jullie taart ook.' + MILLEFOGLIE + DATUM
 						}
 					]
 				},
@@ -178,23 +444,25 @@
 					ads: [
 						{
 							id: 'B1 · welke past bij jullie?',
-							utm: 'drie-taarten',
+							utm: 'drie-taarten-foto',
+							landing: '/#bruidstaarten',
 							layout: 'bands',
 							note: 'Drie taarten in drie stroken: tiramisu boven, de klassieke taart op de sweettable in het midden, het stel dat de millefoglie afmaakt onder.',
 							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '50% 100%', 1.3, '25.5% 100%'], ['sweettable-bruiloft', '50% 70%'], ['millefoglie-bruidstaart-aansnijden.jpg', '50% 79%', 2.4, '47.5% 100%']],
-							label: 'Tiramisu · klassiek · millefoglie',
-							headline: 'Drie bruidstaarten. Welke past bij jullie?',
-							primary: 'Tiramisutaart (vanaf €475 voor 50), klassieke bruidstaart (vanaf €11,50 per persoon) of Italiaanse millefoglie (vanaf €525 voor 50). Welke past bij jullie?' + DATUM
+							label: '',
+							headline: 'Welke bruidstaart snijden jullie aan?',
+							primary: 'Bij onze klassieke bruidstaart kiezen jullie per laag een smaak. Liever tiramisutaart of Italiaanse millefoglie? Dan bouwen wij de taart op tussen jullie gasten. Jullie kunnen zelf de cacao strooien of het laatste fruit erop leggen.'
 						},
 						{
-							id: 'B2a · klassiek, rode rozen',
-							utm: 'bruidstaart-rode-rozen',
+							id: 'B2a · klassiek, aansnijden',
+							utm: 'bruidstaart-aansnijden-bloemen',
+							preview: true,
 							layout: 'full',
-							note: 'Het aansnijmoment op een echte bruiloft. Zelfde tekst op alle vier, alleen de taart verschilt.',
-							photos: [['bruidstaart-aansnijden-rode-rozen', '52% 50%']],
-							label: 'Vanaf €11,50 per persoon',
-							headline: 'Jullie bruidstaart, door ons gebakken',
-							primary: B2_PRIMARY,
+							note: 'Detail van het aansnijden, met de bloemen en de twee figuurtjes.',
+							photos: [['noa_aansnijden.jpeg', '50% 40%']],
+							label: 'Richtprijs €11,50 per persoon excl. btw',
+							headline: 'Een bruidstaart die écht in de smaak valt',
+							primary: B2_PRIMARY + DATUM,
 							us: 'Wij bakken hem zelf'
 						},
 						{
@@ -203,9 +471,9 @@
 							layout: 'full',
 							note: 'Alleen de taart, strak met orchidee.',
 							photos: [['bruidstaart-botercreme-orchidee', '50% 50%']],
-							label: 'Vanaf €11,50 per persoon',
+							label: 'Vanaf €11,50 per persoon excl. btw',
 							headline: 'Jullie bruidstaart, door ons gebakken',
-							primary: B2_PRIMARY
+							primary: B2_PRIMARY + DATUM
 						},
 						{
 							id: 'B2c · klassiek, semi-naked',
@@ -213,9 +481,9 @@
 							layout: 'full',
 							note: 'Semi-naked met verse bloemen.',
 							photos: [['semi-naked-bruidstaart-verse-bloemen', '50% 50%']],
-							label: 'Vanaf €11,50 per persoon',
+							label: 'Vanaf €11,50 per persoon excl. btw',
 							headline: 'Jullie bruidstaart, door ons gebakken',
-							primary: B2_PRIMARY
+							primary: B2_PRIMARY + DATUM
 						},
 						{
 							id: 'B2d · klassiek, herfst',
@@ -223,9 +491,9 @@
 							layout: 'full',
 							note: 'De herfsttaart met paddenstoelen: de meest afwijkende van de vier.',
 							photos: [['bruidstaart-herfst-paddenstoelen', '50% 50%']],
-							label: 'Vanaf €11,50 per persoon',
+							label: 'Vanaf €11,50 per persoon excl. btw',
 							headline: 'Jullie bruidstaart, door ons gebakken',
-							primary: B2_PRIMARY
+							primary: B2_PRIMARY + DATUM
 						},
 						{
 							id: 'B3 · elke laag een andere smaak',
@@ -234,9 +502,9 @@
 							note: 'Tegen het idee dat bruidstaart droog is en overal hetzelfde smaakt: de smaak staat per laag op de taart. LET OP: de drie smaken zijn een voorbeeld, vul in wat deze taart echt had.',
 							photos: [['semi-naked-bruidstaart-verse-bloemen', '50% 50%']],
 							tags: [['Citroen blauwe bes', '16%'], ['Red velvet', '40%'], ['Chocolade hazelnoot karamel', '68%']],
-							label: 'Vanaf €11,50 per persoon',
+							label: 'Vanaf €11,50 per persoon excl. btw',
 							headline: 'Elke laag een andere smaak',
-							primary: 'Bruidstaart: mooi, maar droog en overal hetzelfde? Niet bij ons. Wij bakken hem op maat en jullie kiezen per laag de smaak en de vulling, uit 6 smaken. Vanaf €11,50 per persoon.' + DATUM
+							primary: 'Bruidstaart: mooi, maar droog en overal hetzelfde? Niet bij ons. Wij bakken hem op maat en jullie kiezen per laag de smaak en de vulling, uit 6 smaken. Vanaf €11,50 per persoon excl. btw.' + DATUM
 						},
 						{
 							id: 'B4 · eerst proeven',
@@ -245,9 +513,9 @@
 							note: 'Het sterkste bewijs dat hij lekker is: je proeft hem eerst. Deze foto bestaat nog niet.',
 							photos: [],
 							todo: 'Foto nodig: het proefdoosje open, van boven, met de 6 smaken naast elkaar. Liefst met een hand of vork erin.',
-							label: 'Proeven inbegrepen',
+							label: 'Inbegrepen bij je bestelling',
 							headline: 'Proef eerst alle 6 smaken, thuis op de bank',
-							primary: 'Twijfel je of een bruidstaart wel lekker is? Proef hem eerst. Jullie krijgen een proefdoosje met alle 6 smaken en kiezen daarna per laag wat het wordt.' + DATUM
+							primary: 'Twijfel je of een bruidstaart wel lekker is? Proef hem eerst. Jullie krijgen een proefdoosje met alle 6 smaken en kiezen daarna per laag wat het wordt. Bij jullie bestelling zit het doosje inbegrepen. Bestellen jullie geen taart, dan kost het €35.' + DATUM
 						},
 						{
 							id: 'B5 · de binnenkant',
@@ -256,19 +524,19 @@
 							note: 'Buitenkant boven, binnenkant onder. De onderste foto bestaat nog niet; een beeld uit de bakvideo kan ook.',
 							photos: [['bruidstaart-botercreme-perzik-rozen', '50% 35%']],
 							todo: 'Foto nodig: een aangesneden punt van dichtbij, zodat je de lagen en de vulling ziet.',
-							label: 'Vanaf €11,50 per persoon',
+							label: 'Vanaf €11,50 per persoon excl. btw',
 							headline: 'Zo ziet hij er vanbinnen uit',
-							primary: 'Een bruidstaart moet niet alleen mooi zijn. Jullie kiezen per laag de smaak en de vulling, en proeven eerst. Vanaf €11,50 per persoon.' + DATUM
+							primary: 'Een bruidstaart moet niet alleen mooi zijn. Jullie kiezen per laag de smaak en de vulling, en proeven eerst. Vanaf €11,50 per persoon excl. btw.' + DATUM
 						},
 						{
 							id: 'SW1 · sweettable',
-							utm: 'sweettable',
+							utm: 'sweettable-foto',
 							layout: 'hero3',
-							note: 'De hele tafel boven (liggende foto past hier wel), drie sweets van dichtbij eronder.',
+							note: 'Het overzicht boven (liggende foto past hier wel), drie sweets van dichtbij eronder.',
 							photos: [['sweettable-bruiloft', '50% 55%'], ['red-velvet-cookies', '50% 45%'], ['chocolade-brownies', '50% 45%'], ['bananencake-karamelcreme', '35% 50%']],
-							label: 'Sweets €6 tot €8 per portie',
-							headline: 'Maak er een sweettable van',
-							primary: 'Naast de bruidstaart bakken we cookies, brownies, tartelettes en meer. Jullie verdelen de porties zelf tussen taart en sweets. Sweets zo’n €6 tot €8 per portie.' + DATUM
+							label: '',
+							headline: 'Jullie sweettable op maat',
+							primary: 'Een kleine bruidstaart met heel veel brownies? Of liever drie etages en voor iedereen een red velvet cookie erbij? Wij bakken jullie favoriete combinatie. Jullie kiezen zelf hoeveel van elk.' + DATUM
 						}
 					]
 				},
@@ -282,56 +550,245 @@
 							layout: 'split',
 							note: 'Burrata boven, tiramisu onder, de naad van de site ertussen. De vraag staat in de kop. Kaart 1 werkt ook alleen.',
 							photos: [['burrata-bowl-live-opmaken', '50% 50%'], ['tiramisu-hangend-dienblad.jpg', '50% 50%']],
-							label: 'Vanaf €425 voor 50 porties',
+							label: 'Burrata vanaf €450 · tiramisu vanaf €425 excl. btw',
 							headline: 'Hartig of zoet?',
-							primary: 'Hartig of zoet? Wij lopen met een dienblad om onze nek tussen jouw gasten door en maken elke portie ter plekke. Burrata vanaf €450, tiramisu vanaf €425, voor 50 porties.',
+							primary: 'Burrata bij de borrel of tiramisu als toetje? Wij lopen met een dienblad om onze nek tussen je gasten door en maken elk schaaltje ter plekke. Voor 50 porties betaal je vanaf €450 voor burrata of €425 voor tiramisu, excl. btw.',
+							us: 'Wij zijn Charlotte en Gijs',
 							more: [
-								{ photos: [['charlotte-hangend-dienblad-tussen-gasten', '60% 50%']], headline: 'Hartig: burrata, ter plekke gemaakt', label: 'Burrata vanaf €450 voor 50', note: 'Swipe: Charlotte met de burrata tussen de gasten.' },
-								{ photos: [['gijs-burrata-bowl-evenement', '55% 40%']], headline: 'Zoet: tiramisu, vers per gast', label: 'Tiramisu vanaf €425 voor 50', note: 'Swipe: Gijs met de tiramisu. (Bestandsnaam zegt burrata, de foto is tiramisu.)' }
+								{ photos: [['charlotte-hangend-dienblad-tussen-gasten', '60% 50%']], headline: 'Hartig: burrata, ter plekke gemaakt', label: 'Burrata vanaf €450 voor 50 excl. btw', note: 'Swipe: Charlotte met de burrata tussen de gasten.' },
+								{ photos: [['gijs-burrata-bowl-evenement', '55% 40%']], headline: 'Zoet: tiramisu, vers per gast', label: 'Tiramisu vanaf €425 voor 50 excl. btw', note: 'Swipe: Gijs met de tiramisu. (Bestandsnaam zegt burrata, de foto is tiramisu.)' }
 							]
 						}
 					]
 				}
 			];
 
-			const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-			document.getElementById('ads').innerHTML = GROUPS.map(
-				(g) => `
-				<h2 class="group">${g.title}</h2>
-				<div class="wall">
-					${g.ads
-						.flatMap((ad) => (ad.more ? [ad, ...ad.more.map((m, i) => ({ ...ad, ...m, id: ad.id.split(' · ')[0] + ' · kaart ' + (i + 2) + ' (swipe)', layout: 'full', primary: '', more: null }))] : [ad]))
-						.flatMap((ad) => (ad.us ? [ad, { ...ad, id: ad.id.split(' · ')[0] + ' · kaart 2 (swipe): wij', layout: 'full', photos: [US], headline: ad.us, primary: '', label: 'Gijs en Charlotte', note: 'Carrouseloptie: zelfde ad met ons als tweede en laatste kaart. Kaart 1 werkt ook alleen.' }] : [ad]))
-						.map(
-							(ad) => `
-						<div class="ad">
-							<h3>${esc(ad.id)}</h3>
-							<p class="meta">${esc(ad.note)}<br /><code>${g.landing}</code> · <code>${ad.utm}</code></p>
-							<article class="post">
-								<div class="head"><div class="avatar">HH</div><div class="who">hangendehapjes<small>Gesponsord</small></div></div>
-								<div class="frame ${ad.layout}">
-									${ad.photos.map(([p, pos, zoom, origin]) => `<div class="c"><img src="${p.includes('/') ? p : p.includes('.') ? '../../static/images/' + p : IMG + p + '-960.webp'}" style="object-position:${pos}${zoom ? `;transform:scale(${zoom});transform-origin:${origin || pos}` : ''}" alt="" title="${p}" /></div>`).join('')}
-									${(ad.tags || []).map(([t, y]) => `<div class="tag" style="top:${y}">${esc(t)}</div>`).join('')}${ad.todo ? `<div class="todo">${esc(ad.todo)}</div>` : ''}
-									<div class="label">${esc(ad.label)}</div>
-								</div>
-								<div class="cta"><span>Meer informatie</span><span>›</span></div>
-								<div class="headline">${esc(ad.headline)}</div>
-								<div class="primary">${ad.primary ? `<b>hangendehapjes</b> ${esc(ad.primary)}` : "&nbsp;"}</div>
-							</article>
-						</div>`
-						)
-						.join('')}
-				</div>`
-			).join('');
-
-			const $ = (id) => document.getElementById(id);
-			for (const id of ['feed', 'story'])
-				$(id).onclick = () => {
-					document.body.classList.toggle('story', id === 'story');
-					$('feed').classList.toggle('on', id === 'feed');
-					$('story').classList.toggle('on', id === 'story');
+			const $ = id => document.getElementById(id);
+			const root='out/jan27/', dest=root+'selectie/';
+			const isExport=new URLSearchParams(location.search).has('export');
+			const indexed=Object.fromEntries(GROUPS.flatMap(g=>g.ads.map(ad=>[ad.id.split(' ')[0],{landing:g.landing,...ad}])));
+			const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+			function expand(ad){
+				if(ad.media) return [ad];
+				const code=ad.id.split(' ')[0];
+				const cards=[{...ad,code}];
+				for(const [i,m] of (ad.more||[]).entries()){
+					cards.push({...ad,...m,code:code+'-'+(i+2),id:code+' · kaart '+(i+2)+' (swipe)',layout:'full',primary:''});
+				}
+				if(ad.us) cards.push({...ad,code:code+'-wij',id:code+' · laatste kaart (swipe): wij',layout:'full',photos:[US],headline:ad.us,primary:'',label:'',note:'Optionele slotkaart met Charlotte en Gijs.'});
+				return cards;
+			}
+			function photo(ad){
+				return `<div class="frame ${ad.layout}">
+					${ad.photos.map(([p,pos,zoom,origin])=>`<div class="c"><img src="${p.includes('/') ? p : p.includes('.') ? '../../static/images/'+p : IMG+p+'-960.webp'}" style="object-position:${pos}${zoom ? ';transform:scale('+zoom+');transform-origin:'+(origin||pos) : ''}" alt="" title="${p}"></div>`).join('')}
+					${(ad.tags||[]).map(([t,y])=>`<div class="tag" style="top:${y}">${esc(t)}</div>`).join('')}
+					${ad.todo?'<div class="todo">'+esc(ad.todo)+'</div>':''}
+					<div class="label">${esc(ad.label)}</div>
+				</div>`;
+			}
+			// Export mode retains the source layouts, including the hand-adjusted B1 crop.
+			if(isExport){
+				$('ads').innerHTML=Object.values(indexed).flatMap(expand).map(a=>
+					`<div class="ad ${a.code}"><h3>${esc(a.id)}</h3>${photo(a)}</div>`).join('');
+			}
+			const cakeCopy={headline:indexed.B2a.headline,primary:indexed.B2a.primary,landing:indexed.B2a.landing};
+			const still=(code,id,overrides={})=>({...indexed[code],id,code,...overrides});
+			const film=(media,id,time,copy,vertical=false)=>({...copy,id,media,time,vertical,utm:media});
+			const sections=[
+				['overzicht','Bruidstaarten en sweettable',[
+					still('B1','B1 · Drie bruidstaarten'),
+					still('SW1','SW1 · Sweettable')
+				]],
+				['klassiek','Klassieke bruidstaarten',[
+					{...indexed.B2a,id:'B2a · Samen aansnijden',cards:[
+						['B2a',indexed.B2a.headline],['bloemen','Drie lagen met verse bloemen'],
+						['B2a-wij','Wij zijn Charlotte en Gijs']]},
+					{...cakeCopy,id:'B2 · Drie taarten en wij',utm:'klassiek-carrousel',cards:[
+						['bloemen',cakeCopy.headline],['orchidee','Witte orchideeën op jullie taart'],
+						['herfst','Of liever herfstkleuren?'],['B2a-wij','Wij zijn Charlotte en Gijs']]}
+				]],
+				['tiramisu','Tiramisutaart',[
+					still('T1','T1 · Van opbouw tot eerste hap'),
+					still('T2','T2 · Het aansnijden'),
+					film('tiramisutaart','V1 · De hele opbouw','52,6',{...indexed.T1,headline:'Zo maken wij jullie tiramisutaart',primary:'Van de eerste lange vinger tot ‘Just Married’ in de cacao. Wij maken jullie tiramisutaart waar jullie gasten bij zijn.'+TIRAMISU+DATUM},true)
+				]],
+				['mille','Millefoglie',[
+					still('M1','M1 · Samen aansnijden'),
+					still('M2','M2 · Room en aansnijden')
+				]],
+				['reserve','Reserve · buiten de test',[
+					{...indexed.H1,id:'H1 · Hartig of zoet?',cards:[['H1','Hartig of zoet?'],['H1-2','Charlotte met burrata'],['H1-3','Gijs met tiramisu'],['H1-wij','Wij zijn Charlotte en Gijs']]}
+				]]
+			];
+			const positions={};
+			const pairs={
+				ronde1:[['A · Algemeen · €42','B1'],['K · Klassiek · €42 of €84 met B2a','B2','B2a'],['T · Tiramisutaart · €84','V1','T1'],['M · Millefoglie · €84','M1','M2']],
+				ronde2:[['Voor later · Sweettable','SW1'],['Voor later · Datumcheck','T2']]
+			};
+			const allocations={
+				B1:'A · Algemeen · Vergelijk met de 3 productsets samen',
+				B2:'K · Klassiek · Carrousel met 3 taarten',
+				B2a:'K · Klassiek · Aansnijden · Wacht op toestemming',
+				V1:'T · Tiramisutaart · Reel met tekst en link naast T1',
+				T1:'T · Tiramisutaart · Drieluik naast V1',
+				M1:'M · Millefoglie · Aansnijden naast M2',
+				M2:'M · Millefoglie · Twee beelden naast M1',
+				SW1:'Vervolg · Sweettable naast de beste klassieke carrousel',
+				T2:'Vervolg · Datumcheck',
+				H1:'Losse hapjes · Buiten deze test'
+			};
+			let story=false,labels=false,withText=true;
+			const fmt=()=>story?'story':'feed';
+			const matched=new Set(['orchidee','herfst','bloemen']);
+			function imagePath(code,standalone){
+				if(matched.has(code))return dest+code+'-'+fmt()+'.jpg';
+				const addPrice=standalone&&labels&&indexed[code]?.label;
+				return root+'photos/'+code+'-'+fmt()+(addPrice?'-prijs':'')+'.jpg';
+			}
+			function card(ad){
+				const i=positions[ad.utm]||0;
+				const key=ad.media+(withText?'-tekst':'')+(ad.vertical?'':'-'+fmt());
+				const file=ad.media?dest+key+'.mp4':imagePath(ad.cards?.[i][0]||ad.code,!ad.cards);
+				const cta=new URL(ad.landing,'https://hangendehapjes.nl');
+				cta.search=new URLSearchParams({utm_source:'instagram',utm_medium:'paid',utm_campaign:'trouwen-jan27',utm_content:ad.utm});
+				const headline=ad.cards?ad.cards[i][1]:ad.headline;
+				const image=ad.media?`<video muted playsinline loop controls preload="none" src="${file}" poster="${dest+key}-cover.jpg" aria-label="${esc(ad.id)}"></video>`:
+					`<div class="c"><img src="${file}" alt="${esc(headline)}" draggable="false"></div>`;
+				const dots=ad.cards?`<div class="pages">${ad.cards.map(([_,name],j)=>`<button title="${esc(name)}" aria-label="Kaart ${j+1}" class="${i===j?'on':''}" data-go="${j}"></button>`).join('')}</div>`:'';
+				const kind=ad.cards?'Carrousel · '+(i+1)+' / '+ad.cards.length:ad.media?'Video · '+ad.time+' s':'Foto';
+				return `<div class="ad" id="${ad.utm}">
+					<div class="kind">${kind} · ${ad.vertical||story?'9:16':'4:5'}${ad.preview?' · Alleen ter beoordeling':''}</div>
+					<h3>${esc(ad.id)}</h3>
+					${ad.media?`<div class="variants" role="group" aria-label="Tekst in de video">
+						<button data-text="0" aria-pressed="${!withText}" class="${withText?'':'on'}">Zonder tekst</button>
+						<button data-text="1" aria-pressed="${withText}" class="${withText?'on':''}">Met tekst</button>
+					</div>`:''}
+					<article class="post">
+						<div class="head"><div class="avatar">HH</div><div class="who">hangendehapjes<small>Gesponsord</small></div></div>
+						<div class="frame full ${ad.vertical?'nativeStory':''}">
+							${image}
+							${ad.cards?'<button class="prev" data-step="-1" aria-label="Vorige foto">‹</button><button class="next" data-step="1" aria-label="Volgende foto">›</button>':''}
+						</div>
+						<a class="cta" target="_blank" rel="noopener" href="${esc(cta.href)}"><span>Meer informatie</span><span>›</span></a>
+						${dots}
+						<div class="headline">${esc(headline)}</div>
+						<div class="primary"><b>hangendehapjes</b> ${esc(ad.primary)}</div>
+					</article>
+					<div class="tools">
+						${ad.preview?'Toestemming voor advertenties nog te bevestigen.':`<a href="${file}" download>${ad.media?'MP4':ad.cards?'Kaart '+(i+1):'JPG'} ↓</a>`}
+						<button data-copy>Kopieer tekst</button>
+						${ad.media?`<a href="${dest+key}.jpg">Beelden ↗</a>`:''}
+					</div>
+					<p class="allocation">${allocations[ad.id.split(' ')[0]]}</p>
+					<p class="meta">${ad.landing} · <code>${ad.utm}</code></p>
+				</div>`;
+			}
+			function render(){
+				const category=$('category').value;
+				$('ads').classList.toggle('comparison',!!pairs[category]);
+				if(pairs[category]){
+					const pool=sections.flatMap(s=>s[2]);
+					$('ads').innerHTML=pairs[category].map(([set,...codes])=>{
+						const chosen=codes.map(code=>pool.find(ad=>ad.id.split(' ')[0]===code));
+						return `<section><div class="section-head"><h2 class="group">${set}</h2></div><div class="wall">${chosen.map(card).join('')}</div></section>`;
+					}).join('');
+					return;
+				}
+				$('ads').innerHTML=sections.map(([key,title,ads])=>{
+					if(category&&category!==key)return '';
+					const wall=`<section><div class="section-head"><h2 class="group">${title}</h2></div><div class="wall">${ads.map(card).join('')}</div></section>`;
+					return key==='reserve'&&!category?'<details><summary>Reserve · Hartig of zoet?</summary>'+wall+'</details>':wall;
+				}).join('');
+			}
+			$('category').innerHTML='<option value="">Hele selectie</option><option value="ronde1">4–17 jan · Alle 4 de sets</option><option value="ronde2">Voor later · SW1 en T2</option>'+sections.map(([key,title])=>`<option value="${key}">${title}</option>`).join('');
+			if(location.hash==='#copyReview')$('copyReview').open=true;
+			else if(location.hash&&location.hash!=='#plan')$('category').value=location.hash.slice(1);
+			$('category').onchange=()=>{
+				if($('category').value==='ronde1')withText=true;
+				history.replaceState(null,'','#'+$('category').value);
+				render();$('ads').scrollIntoView({block:'start'});
+			};
+			for(const b of document.querySelectorAll('[data-pair]'))b.onclick=()=>{
+				$('category').value='ronde'+b.dataset.pair;
+				if(b.dataset.pair==='1')withText=true;
+				history.replaceState(null,'','#'+$('category').value);
+				render();
+				$('ads').scrollIntoView({block:'start'});
+			};
+			for(const name of ['feed','story'])$(name).onclick=()=>{
+				story=name==='story';
+				document.body.classList.toggle('story',story);
+				$('feed').classList.toggle('on',!story);
+				$('story').classList.toggle('on',story);
+				render();
+			};
+			$('labels').onclick=()=>{
+				labels=!labels;
+				$('labels').classList.toggle('on',labels);
+				for(const ad of sections.flatMap(s=>s[2])){
+					if(!ad.media&&$(ad.utm)&&!ad.cards)$(ad.utm).outerHTML=card(ad);
+				}
+			};
+			function change(el,step,go){
+				const ad=sections.flatMap(s=>s[2]).find(a=>a.utm===el.id);
+				const n=ad.cards.length;
+				positions[el.id]=go===undefined?((positions[el.id]||0)+step+n)%n:Number(go);
+				el.outerHTML=card(ad);
+			}
+			let start;
+			$('ads').addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});
+			$('ads').addEventListener('touchend',e=>{
+				const el=e.target.closest('.ad');
+				const dx=e.changedTouches[0].clientX-start;
+				if(el?.querySelector('.pages')&&Math.abs(dx)>50)change(el,dx<0?1:-1);
+			});
+			$('ads').onclick=async e=>{
+				const b=e.target.closest('button');
+				if(!b)return;
+				const el=b.closest('.ad');
+				if(b.hasAttribute('data-text')&&withText!==(b.dataset.text==='1')){
+					const current=el.querySelector('video');
+					const at=current.currentTime, playing=!current.paused;
+					current.pause();
+					withText=b.dataset.text==='1';
+					const ad=sections.flatMap(s=>s[2]).find(a=>a.utm===el.id);
+					el.outerHTML=card(ad);
+					const next=$(ad.utm).querySelector('video');
+					$(ad.utm).querySelector('.variants .on').focus({preventScroll:true});
+					if(at>0){
+						next.preload='auto';
+						next.addEventListener('loadedmetadata',()=>{next.currentTime=at},{once:true});
+					}
+					if(playing)await next.play().catch(()=>{});
+				}
+				if(b.matches('[data-step],[data-go]'))change(el,Number(b.dataset.step),b.dataset.go);
+				if(b.matches('[data-copy]')){
+					const value=el.querySelector('.primary').textContent.replace(/^hangendehapjes /,'')+'\n\n'+el.querySelector('.headline').textContent;
+					try{await navigator.clipboard.writeText(value);b.textContent='Gekopieerd';setTimeout(()=>b.textContent='Kopieer tekst',1600)}
+					catch{window.prompt('Advertentietekst',value)}
+				}
+			};
+			if(!isExport){
+				const pool=sections.flatMap(s=>s[2]);
+				const order=[...Object.values(pairs).flatMap(groups=>groups.flatMap(([, ...ids])=>ids)),'H1'];
+				$('allCopy').innerHTML=order.map(code=>{
+					const ad=pool.find(a=>a.id.split(' ')[0]===code);
+					return `<article><small>${code} · ${esc(allocations[code])}</small>
+						<h3>${esc(ad.headline)}</h3><p>${esc(ad.primary)}</p>
+						${ad.cards?`<p>Volgende kaarten · ${ad.cards.slice(1).map(c=>esc(c[1])).join(' · ')}</p>`:''}
+						<a href="#${ad.utm}" data-view="${ad.utm}">Bekijk advertentie ↓</a></article>`;
+				}).join('');
+				$('allCopy').onclick=e=>{
+					const id=e.target.dataset.view;
+					if(!id)return;
+					e.preventDefault();
+					$('category').value=sections.find(s=>s[2].some(a=>a.utm===id))[0];
+					positions[id]=0;
+					$('category').onchange();
+					$(id).scrollIntoView({block:'start'});
 				};
-			$('labels').onclick = () => $('labels').classList.toggle('on', document.body.classList.toggle('labels'));
+				render();
+			}else $('copyReview').hidden=true;
 		</script>
 	</body>
 </html>

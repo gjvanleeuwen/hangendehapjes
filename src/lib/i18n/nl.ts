@@ -122,8 +122,8 @@ export const nl: Translations = {
 					id: 'klassiek',
 					kicker: 'Klassiek · op maat',
 					name: 'Klassieke bruidstaart',
-					pitch: 'Botercrèmetaart in 6 smaken, met afwerking en bloemen naar keuze.',
-					priceFrom: 'Vanaf €11,50',
+					pitch: 'Wij bakken jullie taart op maat. Kies per laag uit 6 smaken en bepaal zelf de kleuren, afwerking en bloemen.',
+					priceFrom: 'Richtprijs €11,50',
 					priceNote: 'per persoon',
 					href: '/blog/bruidstaart',
 					image: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
@@ -355,7 +355,8 @@ export const nl: Translations = {
 		tiktok: 'TikTok',
 		whatsapp: 'WhatsApp',
 		emailLabel: 'E-mail',
-		photoCredit: 'Foto’s door',
+		photoCredit: 'Foto’s door:',
+		tradeNameOf: 'Hangende Hapjes is een handelsnaam van',
 		readingLinks: [
 			{
 				label: 'Tiramisu op je bruiloft',

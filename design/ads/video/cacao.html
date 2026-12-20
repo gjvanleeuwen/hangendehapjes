@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{margin:0}svg{display:block;width:100vw}g{animation:dust .8s both}
+@keyframes dust{0%{transform:translateY(-2390px)}46%,54%{transform:translateY(0)}100%{transform:translateY(2390px)}}
+</style>
+<svg viewBox="0 0 1080 1920"><g>
+<rect x="-10" y="-30" width="1100" height="1980" fill="#004643"/>
+</g></svg>
+<script>
+let seed=79
+const rnd=()=> (seed=seed*16807%2147483647)/2147483647
+for(const edge of [0,1920]) for(let i=0;i<1100;i++){
+ const a=rnd()**3, y=edge+(edge?1:-1)*370*a
+ const fill=i%17===0?'#d03861':i%9===0?'#f6f4ee':'#004643'
+ document.querySelector('g').insertAdjacentHTML('beforeend',`<circle cx="${rnd()*1080}" cy="${y}" r="${(3+17*rnd())*(1-.83*a)}" fill="${fill}"/>`)
+}
+</script>

@@ -24,6 +24,19 @@ export const BUSINESS_ADDRESS = {
 	addressLocality: BUSINESS_CITY,
 	addressCountry: 'NL'
 } as const;
+/** Legal entity behind the trade name, shown in the footer. */
+export const LEGAL_ENTITY = {
+	name: 'His & Hers Entertainment en Catering B.V.',
+	kvk: '42252192',
+	address: 'Hoogstraat 25, 1211 JL Hilversum',
+	iban: 'NL06 BUNQ 2224 1197 47'
+} as const;
+/** Photo credits in the footer. */
+export const PHOTOGRAPHERS = [
+	{ name: 'Dijkstra Fotografie', url: 'http://www.dijkstrafotografie.com/' },
+	{ name: 'Jenny Alvarez', url: 'https://jennyalvarez.com/' },
+	{ name: 'Nu Fotograferen', url: 'https://www.nufotograferen.nl/' }
+] as const;
 export const BUSINESS_GEO = { latitude: 52.2292, longitude: 5.1669 } as const;
 /** Where we work most; keep in line with the service area on the Google profile. */
 export const SERVICE_AREA_PLACES = [

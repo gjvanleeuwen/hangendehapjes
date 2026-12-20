@@ -26,3 +26,8 @@ vite.config.ts.timestamp-*
 /data
 /reports
 __pycache__/
+
+# January ad source recordings, retained in place
+/design/20260808_152613.mp4
+/design/20260808_163345.mp4
+/design/20260808_163359.mp4

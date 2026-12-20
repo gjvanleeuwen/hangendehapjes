@@ -143,7 +143,7 @@
 			id: 'tiramisu-taart',
 			question: 'Maken jullie ook andere (italiaanse) bruidstaarten?',
 			answer:
-				'Ja! Charlotte heeft veel patisserie-ervaring en maakt naast de tiramisutaart nog twee bruidstaarten. Een Italiaanse millefoglie (of mille-feuille) met knapperig bladerdeeg, Zwitserse room en vers rood fruit, vanaf 25 personen. Die maken we op locatie af, en het laatste fruit mogen jullie zelf leggen. En een klassieke hoge bruidstaart op maat, ook vanaf 25 personen, met 6 smaken om per laag uit te kiezen. Hierboven bij "Liever een andere bruidstaart?" lees je meer over allebei.'
+				'Ja! Wij maken ook een Italiaanse millefoglie met knapperig bladerdeeg, Zwitserse room en vers rood fruit. Die maken wij op locatie af en jullie kunnen zelf het laatste fruit erop leggen. Of wij bakken een klassieke bruidstaart op maat. Van de 6 smaken kiezen jullie per laag een favoriet. Beide taarten maken wij vanaf 25 personen.'
 		}
 	];
 
@@ -362,9 +362,9 @@
 			</section>
 
 			<BlogOtherCakes ids={['italiaans', 'klassiek']} event="tiramisu">
-				Charlotte heeft veel patisserie-ervaring en maakt ook een prachtige Italiaanse millefoglie
-				(die hadden we zelf op onze bruiloft) en een klassieke hoge bruidstaart, in 8 verschillende
-				smaken (incl tiramisu optie).
+				Op onze eigen bruiloft hadden wij een Italiaanse millefoglie. Liever een klassieke
+				bruidstaart? Die bakken wij op maat. Jullie kiezen per laag uit 6 smaken. Tiramisu is er
+				daar ook eentje van!
 			</BlogOtherCakes>
 
 			<section class="mt-12 space-y-4">

@@ -119,8 +119,8 @@ export const en: Translations = {
 					id: 'klassiek',
 					kicker: 'Classic · made to order',
 					name: 'Classic wedding cake',
-					pitch: 'Buttercream cake in 6 flavours, with the finish and flowers of your choice.',
-					priceFrom: 'From €11.50',
+					pitch: 'We bake your cake to order. Choose from 6 flavours for each tier and pick your colours, finish and flowers.',
+					priceFrom: 'Guide price €11.50',
 					priceNote: 'per person',
 					href: '/blog/bruidstaart',
 					image: '/images/bruidstaart-aansnijden-rode-rozen.jpg',
@@ -351,7 +351,8 @@ export const en: Translations = {
 		tiktok: 'TikTok',
 		whatsapp: 'WhatsApp',
 		emailLabel: 'Email',
-		photoCredit: 'Photography by',
+		photoCredit: 'Photography by:',
+		tradeNameOf: 'Hangende Hapjes is a trade name of',
 		resourceLinks: [
 			{
 				label: 'Catering in Hilversum',

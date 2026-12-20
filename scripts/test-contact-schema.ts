@@ -39,7 +39,7 @@ const cases: Case[] = [
 		check: (o) => {
 			if (field(o, 'locale') !== 'nl') return `locale should default to "nl"`;
 			if (field(o, 'phone') !== '') return `phone should default to ""`;
-			if (field(o, 'referral') !== '') return `referral should default to ""`;
+			if (field(o, 'referral') !== undefined) return 'legacy referral should be absent';
 			if (field(o, 'attribution') !== '') return `attribution should default to ""`;
 			if (field(o, 'subject') !== '') return `honeypot should default to ""`;
 			if (field(o, 'metaConsent') !== false) return `metaConsent should default to false`;
@@ -65,7 +65,11 @@ const cases: Case[] = [
 			metaConsent: true
 		}),
 		shouldPass: true,
-		check: (o) => (field(o, 'locale') === 'en' ? null : 'locale should be "en"')
+		check: (o) => {
+			if (field(o, 'referral') !== undefined) return 'legacy referral should be ignored';
+			if (field(o, 'locale') !== 'en') return 'locale should be "en"';
+			return null;
+		}
 	},
 
 	// Meta consent
@@ -233,10 +237,16 @@ const cases: Case[] = [
 		expectIssueOn: 'email'
 	},
 	{
-		name: 'attribution over 2000 chars fails',
-		input: withBase({ attribution: 'x'.repeat(2001) }),
-		shouldPass: false,
-		expectIssueOn: 'attribution'
+		name: 'attribution at 4000 chars is kept',
+		input: withBase({ attribution: 'x'.repeat(4000) }),
+		shouldPass: true,
+		check: (o) => (field(o, 'attribution') === 'x'.repeat(4000) ? null : 'attribution lost')
+	},
+	{
+		name: 'oversized attribution is dropped without losing the enquiry',
+		input: withBase({ attribution: 'x'.repeat(4001) }),
+		shouldPass: true,
+		check: (o) => (field(o, 'attribution') === '' ? null : 'oversized attribution kept')
 	},
 
 	// Locale

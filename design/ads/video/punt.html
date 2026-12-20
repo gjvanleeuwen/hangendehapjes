@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{margin:0}svg{display:block;width:100vw}
+#fan {transform-origin:540px 960px;animation:sweep .8s both}
+@keyframes sweep{
+0%{transform:scale(.001) rotate(-105deg);opacity:0}
+5%{opacity:1}
+46%{transform:scale(1.05) rotate(-8deg)}
+54%{transform:scale(1.05) rotate(8deg)}
+88%{opacity:1}
+95%,100%{transform:scale(.001) rotate(105deg);opacity:0}
+}
+</style>
+<svg viewBox="0 0 1080 1920">
+<g id="fan">
+<circle cx="540" cy="960" r="1150" fill="#004643"/>
+<g transform="translate(540 960)">
+<path d="M0 0L-830 -830A1174 1174 0 0 1 0 -1174Z" fill="#d03861"/>
+<path d="M0 0L0 -1174A1174 1174 0 0 1 830 -830Z" fill="#f6f4ee"/>
+<g stroke="#f6f4ee" stroke-width="8" fill="none">
+<path d="M-830 -830L830 830M830 -830L-830 830M-1174 0H1174M0 0V1174"/>
+<circle r="1060" stroke-dasharray="17 27"/>
+</g></g></g></svg>

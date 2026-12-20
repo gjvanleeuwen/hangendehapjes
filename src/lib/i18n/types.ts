@@ -200,6 +200,7 @@ export type Translations = {
 		whatsapp: string;
 		emailLabel: string;
 		photoCredit: string;
+		tradeNameOf: string;
 		readingLinks?: { label: string; href: string }[];
 		resourceLinks?: { label: string; href: string }[];
 	};

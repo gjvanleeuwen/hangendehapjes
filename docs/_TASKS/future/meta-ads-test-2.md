@@ -1,6 +1,8 @@
 # Meta ads test 2: awareness video + date-check retargeting
 
-Status: concept, not started. Saved 22 October 2026 to tackle later.
+For January 2027 use [the budget and measurement plan](../../../design/ads/testplan-jan27.md) and [the storyboard calculator](../../../design/ads/storyboard-jan27.html#plan). They replace the older budget split, products and first video below. The account has not been changed.
+
+The original October 2026 concept follows for background.
 
 Builds on test 1 (tiramisu-nov26). Read `docs/_ANALYSIS/meta-ads-tiramisu-nov26-results.md` first: it has the results, the lessons and the form-reach decision rule this plan relies on.
 
@@ -35,6 +37,16 @@ Instagram's weakness becomes the filter: most viewers are curious scrollers, and
 **Ad 1:** 15 to 30 second vertical video, in the voice of the founding Instagram post. Charlotte and Gijs walk among guests with the trays and make a portion per guest; the cake being finished with cacao. Say the names (Hangende Hapjes, De Toetjes Vrouw, De Borrel Baas) so people can search for them later. Burned-in captions. Material: the Mux clip on the tiramisu page and the source files of the two organic tiramisu reels. See `docs/_TASKS/ads-creative-handover.md` for photos, formats and voice rules. Gijs writes or approves the copy.
 
 **Ad 2:** 6 to 15 seconds or one strong image. The tiramisu cake or hapje, the existing price line "vanaf €425 voor 50 gasten", and "Check of jullie datum nog vrij is". These viewers already know us, so the ad only needs a reason to act now.
+
+## Later test with customer reviews
+
+Keep the first January test focused on 2 or 3 ads at €5 a day. The footage of a guest watching the tiramisutaart come together already shows what the experience feels like. Keep the photos clean and Charlotte and Gijs on the final carousel card.
+
+Once the warm audience is large enough, try one review in the **primary text** of the date-check ad. Use a single wedding photo cleared for paid ads. Keep the same photo, headline, price, audience and date-check CTA as the version without the quote. Give each version its own `utm_content`. Compare form reach against CPC ÷ €2 after about 100 visitors per version. If the budget cannot support both, save the comparison for another round.
+
+- Look for a couple’s specific comment about the flavour, how guests reacted, how the cake matched their brief or how planning went. Use a short verbatim excerpt. Confirm permission for paid use of the quote, attribution and image separately. Avoid implying that the reviewer is pictured unless verified.
+- The [site reviews](../../../src/lib/i18n/nl.ts) include Michael’s comment that “iedereen vond de tiramisu erg lekker.” It covers tiramisu generally. Confirm the product before using it for a tiramisutaart. Stip Hilversum’s review concerns burrata at an office opening. Neither establishes a classic wedding cake testimonial.
+- If a relevant quote helps, try a separate testimonial ad later. Keep the carousel photo-led and avoid a review-only slide. Do not rely on an unverified star rating or review count.
 
 ## Goal metrics
 

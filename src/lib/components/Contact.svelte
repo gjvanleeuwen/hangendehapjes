@@ -14,7 +14,6 @@
 		sourceBucket
 	} from '$lib/attribution';
 	import { cn } from '$lib/utils.js';
-	import { onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
 	import * as v from 'valibot';
 	import SectionHeading from './SectionHeading.svelte';
@@ -65,10 +64,6 @@
 	// Facebook, everyone else has nothing to consent to.
 	let metaConsent = $state(false);
 	let showMetaConsent = $state(false);
-	// Read in onMount: attribution lives in localStorage, which SSR cannot see.
-	onMount(() => {
-		showMetaConsent = isMetaAttribution(getAttribution());
-	});
 	let submitting = $state(false);
 	let started = $state(false);
 	let lastField = ''; // last input the visitor focused, for contact_abandon
@@ -96,7 +91,11 @@
 
 	function next() {
 		if (step < totalSteps && canAdvance) {
-			if (step === 1) saveLead();
+			if (step === 1) {
+				// On a first visit the layout can capture the campaign after this form mounts.
+				showMetaConsent = isMetaAttribution(getAttribution());
+				saveLead();
+			}
 			step += 1;
 			// Funnel: how many people make it past step 1 vs. drop off there.
 			window.umami?.track('contact_step', { step, locale, surface });
