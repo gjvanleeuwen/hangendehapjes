@@ -37,7 +37,8 @@ The [cut list](../out/jan27/selectie/tiramisutaart.json) gives reel start, actio
 
 | Reel | Check |
 | --- | --- |
-| 0:00, 0:13.5, 0:24.3 | Cream flows before the cut in. Leave before the bag changes hands or grip. |
+| 0:00, 0:13.5 | Cream flows before the cut in. Leave before the bag changes hands or grip. |
+| 0:24.3 | No second piping: cut from the full second layer straight to the spatula. |
 | 0:04.7 | Show the first placements on the right before cutting to the full ring at 0:08.3. |
 | 0:20.7 | Match the second ring to the filled layer before the board gets wiped. |
 | 0:28.4 | Keep the full width for the exchange with a guest. |

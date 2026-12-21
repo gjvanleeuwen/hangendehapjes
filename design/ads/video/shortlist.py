@@ -71,7 +71,8 @@ PHASES=[
     take("Crème gladstrijken",1713.95,75,1.31),
     take("Tweede ring leggen",1827.78,78,1.31),
     take("Tweede laag vol",2532.4,30,1.31),
-    take("Laatste laag mascarpone",2626.2,123,1.31),
+    # Skip the second piping: straight from the full second layer to the spatula.
+    take("Crème uitstrijken",2874.0,123,1.31),
     take("Een gast kijkt mee",2950.60,123,1),
     take("Cacao zeven",3071.35,105,1.30),
     take("Cacao tot de rand",3207.7,39,1.30),

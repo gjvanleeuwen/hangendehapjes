@@ -176,9 +176,9 @@ try{
    await p.locator('main').screenshot({path:target+'ronde'+n+'.jpg'});
  }
  await p.goto(url+"?export=1");
- assert.equal(await p.locator(".ad").count(),23);
+ assert.equal(await p.locator(".ad").count(),25);
  assert.equal(await p.locator('img[src*="aansnijden-rode-rozen"]').count(),0);
  assert.equal(await p.locator('.B2a img[src$="noa_aansnijden.jpeg"]').count(),1);
  writeFileSync(target+"selectie.json",JSON.stringify(items,null,2));
- console.log("Verified",items.length,"ads and all three carousels");
+ console.log("Verified",items.length,"ads and all four carousels");
 }finally{await browser.close()}

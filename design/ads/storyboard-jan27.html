@@ -52,6 +52,9 @@
 			.bands .c:nth-child(1) { top: 0; }
 			.bands .c:nth-child(2) { top: 33.65%; }
 			.bands .c:nth-child(3) { bottom: 0; }
+			.frame img { transform: scale(var(--z, 1)); transform-origin: var(--o); }
+			/* 9:16: de stroken worden hoger, zoom mee zodat de uitsnede gelijk blijft aan 4:5 */
+			body.story .bands img { transform: scale(calc(var(--z, 1) * var(--k, 1.3))); transform-origin: var(--os); }
 			/* hero3: liggende foto boven, drie details eronder */
 			.hero3 .c:nth-child(1) { left: 0; top: 0; width: 100%; height: 61%; }
 			.hero3 .c:nth-child(n + 2) { bottom: 0; width: 32.5%; height: 38%; }
@@ -352,7 +355,7 @@
 			const DATUM = ' Check of jullie trouwdatum nog vrij is.';
 			const TIRAMISU = ' Vanaf €475 voor 50 gasten excl. btw.';
 			const MILLEFOGLIE = ' Vanaf €525 voor 50 gasten excl. btw.';
-			/* photos: [naam, object-position, zoom?, zoompunt?]. layout: full | split | duo | onetwo | bands | hero3 | inset (+ ' left') */
+			/* photos: [naam, object-position, zoom?, zoompunt?, zoompunt 9:16?, extra zoom 9:16 (standaard 1.3)?]. layout: full | split | duo | onetwo | bands | hero3 | inset (+ ' left') */
 			const GROUPS = [
 				{
 					title: 'Tiramisu',
@@ -364,6 +367,9 @@
 							layout: 'onetwo',
 							note: 'Het hele verhaal in één beeld: wij bouwen hem op, jullie strooien de cacao, en dan proeven.',
 							photos: [['tiramisutaart-opbouw', '50% 40%'], ['tiramisutaart-cacao', '50% 50%'], ['tiramisutaart-bruiloft-punt', '55% 50%']],
+							more: [
+								{ photos: [['assets/tiramisutaart_hapje.jpg', '50% 100%']], headline: 'Samen de eerste hap', label: '', note: 'Swipe: het stel proeft, de taart vooraan.' }
+							],
 							label: 'Vanaf €475 voor 50 gasten excl. btw',
 							headline: 'Tiramisutaart, live op jullie bruiloft',
 							primary: 'Wij bouwen de tiramisutaart op tussen jullie gasten. Terwijl wij de lange vingers in de koffie dopen, is er alle tijd voor een praatje. De laatste laag cacao kunnen jullie zelf strooien.' + TIRAMISU + DATUM,
@@ -374,9 +380,12 @@
 							utm: 'tiramisutaart-kasteel',
 							layout: 'full',
 							note: 'Het bruidspaar en de tiramisutaart in één beeld.',
-							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '50% 50%']],
+							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '44% 50%']],
 							label: 'Vanaf €475 voor 50 gasten excl. btw',
 							headline: 'Is jullie trouwdatum nog vrij?',
+							more: [
+								{ photos: [['assets/20260911_144213.jpg', '50% 60%']], headline: '‘Just Married’ in de cacao', label: '', note: 'Swipe: de hele taart, net aangesneden.' }
+							],
 							primary: 'Samen één grote tiramisu aansnijden? Wij maken jullie taart op locatie. ‘Just Married’ in de cacao zit bij de prijs in.' + TIRAMISU + ' Stuur ons jullie datum, locatie en aantal gasten.'
 						},
 						{
@@ -448,7 +457,7 @@
 							landing: '/#bruidstaarten',
 							layout: 'bands',
 							note: 'Drie taarten in drie stroken: tiramisu boven, de klassieke taart op de sweettable in het midden, het stel dat de millefoglie afmaakt onder.',
-							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '50% 100%', 1.3, '25.5% 100%'], ['sweettable-bruiloft', '50% 70%'], ['millefoglie-bruidstaart-aansnijden.jpg', '50% 79%', 2.4, '47.5% 100%']],
+							photos: [['assets/tiramisutaart-bruiloft-aansnijden-clean.jpg', '50% 100%', 1.3, '25.5% 100%', '44% 100%', 1], ['sweettable-bruiloft', '50% 70%', 1.35, '46% 25%', '46% 45%'], ['millefoglie-bruidstaart-aansnijden.jpg', '50% 79%', 2.4, '47.5% 100%', '47.5% 93%']],
 							label: '',
 							headline: 'Welke bruidstaart snijden jullie aan?',
 							primary: 'Bij onze klassieke bruidstaart kiezen jullie per laag een smaak. Liever tiramisutaart of Italiaanse millefoglie? Dan bouwen wij de taart op tussen jullie gasten. Jullie kunnen zelf de cacao strooien of het laatste fruit erop leggen.'
@@ -580,7 +589,7 @@
 			}
 			function photo(ad){
 				return `<div class="frame ${ad.layout}">
-					${ad.photos.map(([p,pos,zoom,origin])=>`<div class="c"><img src="${p.includes('/') ? p : p.includes('.') ? '../../static/images/'+p : IMG+p+'-960.webp'}" style="object-position:${pos}${zoom ? ';transform:scale('+zoom+');transform-origin:'+(origin||pos) : ''}" alt="" title="${p}"></div>`).join('')}
+					${ad.photos.map(([p,pos,zoom,origin,storyOrigin,storyZoom])=>`<div class="c"><img src="${p.includes('/') ? p : p.includes('.') ? '../../static/images/'+p : IMG+p+'-960.webp'}" style="object-position:${pos};--z:${zoom||1};--o:${origin||pos};--os:${storyOrigin||origin||pos};--k:${storyZoom||1.3}" alt="" title="${p}"></div>`).join('')}
 					${(ad.tags||[]).map(([t,y])=>`<div class="tag" style="top:${y}">${esc(t)}</div>`).join('')}
 					${ad.todo?'<div class="todo">'+esc(ad.todo)+'</div>':''}
 					<div class="label">${esc(ad.label)}</div>
@@ -605,11 +614,11 @@
 						['B2a-wij','Wij zijn Charlotte en Gijs']]},
 					{...cakeCopy,id:'B2 · Drie taarten en wij',utm:'klassiek-carrousel',cards:[
 						['bloemen',cakeCopy.headline],['orchidee','Witte orchideeën op jullie taart'],
-						['herfst','Of liever herfstkleuren?'],['B2a-wij','Wij zijn Charlotte en Gijs']]}
+						['B2a-wij','Wij zijn Charlotte en Gijs']]}
 				]],
 				['tiramisu','Tiramisutaart',[
-					still('T1','T1 · Van opbouw tot eerste hap'),
-					still('T2','T2 · Het aansnijden'),
+					{...indexed.T1,id:'T1 · Van opbouw tot eerste hap',code:'T1',cards:[['T1',indexed.T1.headline],['T1-2','Samen de eerste hap']]},
+					{...indexed.T2,id:'T2 · Het aansnijden',code:'T2',cards:[['T2',indexed.T2.headline],['T2-2','‘Just Married’ in de cacao']]},
 					film('tiramisutaart','V1 · De hele opbouw','52,6',{...indexed.T1,headline:'Zo maken wij jullie tiramisutaart',primary:'Van de eerste lange vinger tot ‘Just Married’ in de cacao. Wij maken jullie tiramisutaart waar jullie gasten bij zijn.'+TIRAMISU+DATUM},true)
 				]],
 				['mille','Millefoglie',[
