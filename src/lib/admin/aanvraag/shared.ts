@@ -322,10 +322,12 @@ export const attentionChips = (d: Deal, today: string, soon: string): Chip[] => 
 		const expired = d.geldigTot < today;
 		chips.push({
 			key: 'verloopt',
-			label: expired ? 'optie verlopen' : 'optie verloopt',
+			label: expired ? 'optie checken' : 'optie bijna checken',
 			tone: expired ? 'red' : 'amber',
 			tab: 'pijplijn',
-			title: `Datum in optie t/m ${formatDateNL(d.geldigTot)}`
+			// The hold never lapses by itself: this is our moment to check in, and
+			// we only release the date after telling the klant.
+			title: `Even checken bij de klant (optie t/m ${formatDateNL(d.geldigTot)}). Na die datum mogen we hem vrijgeven, maar pas nadat we de klant hebben ingelicht.`
 		});
 	}
 	// After-sales: nobody tells the admin the event happened or the money came

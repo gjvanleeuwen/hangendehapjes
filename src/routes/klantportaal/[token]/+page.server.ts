@@ -136,10 +136,6 @@ export const actions: Actions = {
 		// The signature is captured exactly once. Anyone who still has the link
 		// can re-open the portal, but can no longer rewrite who signed or the
 		// recorded evidence.
-		if (deal.geldigTot && deal.geldigTot < todayNL())
-			return fail(409, {
-				error: 'De prijs blijft hetzelfde. Vraag ons even of de datum nog vrij is.'
-			});
 		if (deal.acceptedTermsAt) {
 			return fail(400, { error: 'Er is al akkoord gegeven op deze offerte.' });
 		}

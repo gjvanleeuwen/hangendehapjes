@@ -29,15 +29,19 @@
 		kind === 'offerte' ? latest.offerte : kind === 'factuur' ? latest.factuur : null;
 
 	const holdText =
+		'We houden je datum 30 dagen na verzending van de offerte voor je in optie. Daarna kunnen we hem vrijgeven als er een andere aanvraag binnenkomt, maar dat laten we je altijd eerst weten. De prijs blijft hetzelfde.';
+	const oldHoldText =
 		'We houden je datum maximaal 30 dagen na verzending van de offerte vrij. Daarna blijft de prijs hetzelfde en kijken we of de datum nog vrij is.';
 	const defaultTerms = (kind: DocumentKind) => {
 		const saved = latestFor(kind);
 		if (saved)
 			return kind === 'offerte'
-				? saved.terms.replace(
-						'Voor deze offerte houden wij de evenementdatum vast tot de verloopdatum (14 dagen na verzenden).',
-						holdText
-					)
+				? saved.terms
+						.replace(
+							'Voor deze offerte houden wij de evenementdatum vast tot de verloopdatum (14 dagen na verzenden).',
+							holdText
+						)
+						.replace(oldHoldText, holdText)
 				: saved.terms;
 		if (kind === 'offerte') {
 			return [

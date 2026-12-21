@@ -28,7 +28,7 @@
 		{
 			title: '1. Offerte en boeking',
 			body: [
-				'We houden de evenementdatum maximaal 30 dagen na verzending van de offerte vrij. De prijs voor dezelfde aanvraag blijft daarna geldig. We controleren dan opnieuw of de datum nog beschikbaar is.',
+				'We houden de evenementdatum 30 dagen na verzending van de offerte in optie voor de opdrachtgever. Daarna kunnen we de datum vrijgeven als er een andere aanvraag binnenkomt, maar dat laten we de opdrachtgever altijd eerst weten. De prijs voor dezelfde aanvraag blijft geldig.',
 				'De offerte vermeldt wat is inbegrepen: datum, locatie, aantal gasten, gekozen concept, service, prijs, btw en eventuele extra afspraken.',
 				'De boeking is definitief zodra de opdrachtgever akkoord geeft en de afgesproken aanbetaling is ontvangen. Is de aanbetaling niet op tijd ontvangen, dan wordt de datum weer vrijgegeven.'
 			]

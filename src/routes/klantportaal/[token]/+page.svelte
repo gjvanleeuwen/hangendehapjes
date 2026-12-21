@@ -606,115 +606,112 @@
 						{/if}
 						<p class="mt-2 mb-4 text-sm">
 							{#if d.geldigTot && d.geldigTot < data.today}
-								De prijs blijft hetzelfde. We houden je datum niet meer vrij.
-								<button class="underline underline-offset-2" type="button" onclick={compose}
-									>Vraag ons even of je datum nog vrij is.</button
-								>
+								Je optie liep t/m <strong>{formatDateNL(d.geldigTot)}</strong>. We houden je datum
+								nog even vast, maar komt er een andere aanvraag voor dezelfde dag, dan kunnen we hem
+								vrijgeven. Dat laten we je altijd eerst weten. De prijs blijft hetzelfde.
 							{:else if d.geldigTot}
-								Neem gerust de tijd. We houden je datum vrij t/m <strong
-									>{formatDateNL(d.geldigTot)}</strong
-								>. Ook daarna blijft de prijs hetzelfde.
+								Je datum staat t/m <strong>{formatDateNL(d.geldigTot)}</strong> voor je in optie. Daarna
+								kunnen we hem vrijgeven als er een andere aanvraag binnenkomt, maar dat laten we je altijd
+								eerst weten. De prijs blijft hetzelfde.
 							{:else}
-								Neem gerust de tijd. We houden je datum maximaal 30 dagen vrij. De prijs blijft ook
-								daarna hetzelfde.
+								We houden je datum 30 dagen voor je in optie. Daarna kunnen we hem vrijgeven als er
+								een andere aanvraag binnenkomt, maar dat laten we je altijd eerst weten. De prijs
+								blijft hetzelfde.
 							{/if}
 						</p>
 						<a href="#stappen" class="mb-3 block text-sm underline underline-offset-4 md:hidden"
 							>Hoe gaat het verder?</a
 						>
-						{#if !d.geldigTot || d.geldigTot >= data.today}<details
-								id="akkoord"
-								bind:open={signing}
+						<details id="akkoord" bind:open={signing}>
+							<summary class={btnClass + ' cursor-pointer gap-2'}
+								>{#if signing}Terug naar de offerte{:else if otherQuotes.length && total != null}Bekijk
+									en onderteken · {formatEUR(total)}{:else}Bekijk en onderteken{/if}<ChevronDown
+									class="size-4"
+								/></summary
 							>
-								<summary class={btnClass + ' cursor-pointer gap-2'}
-									>{#if signing}Terug naar de offerte{:else if otherQuotes.length && total != null}Bekijk
-										en onderteken · {formatEUR(total)}{:else}Bekijk en onderteken{/if}<ChevronDown
-										class="size-4"
-									/></summary
+							<div class="pt-5">
+								<form
+									method="POST"
+									action="?/accept"
+									use:enhance={() => {
+										submitting = true;
+										return async ({ update }) => {
+											try {
+												await update();
+												await tick();
+												window.scrollTo(0, 0);
+											} finally {
+												submitting = false;
+											}
+										};
+									}}
 								>
-								<div class="pt-5">
-									<form
-										method="POST"
-										action="?/accept"
-										use:enhance={() => {
-											submitting = true;
-											return async ({ update }) => {
-												try {
-													await update();
-													await tick();
-													window.scrollTo(0, 0);
-												} finally {
-													submitting = false;
-												}
-											};
-										}}
-									>
-										<h2 class="font-heading text-xl font-semibold">Je offerte ondertekenen</h2>
-										<p class="mt-2 text-sm">
-											Je kiest voor <b>{activeQuote.label}</b> ({eventDate}) {#if total != null}
-												voor <b>{formatEUR(total)}</b> inclusief btw{/if}.
-										</p>
-										<input type="hidden" name="quoteId" value={activeQuote.id} />
-										<input type="hidden" name="revision" value={d.revision} />
-										<div class="mt-3 grid gap-3 sm:grid-cols-2">
-											<div class="min-w-0 space-y-1.5">
-												<Label for="acceptedByName" class="text-sm">Naam</Label>
-												<Input
-													id="acceptedByName"
-													name="acceptedByName"
-													required
-													maxlength={160}
-													value={d.acceptedByName || (d.name.startsWith('[Demo]') ? '' : d.name)}
-													class="w-full max-w-full text-base"
-												/>
-											</div>
-											<div class="min-w-0 space-y-1.5">
-												<Label for="acceptedAtLocation" class="text-sm"
-													>Plaats van ondertekening</Label
-												>
-												<Input
-													id="acceptedAtLocation"
-													name="acceptedAtLocation"
-													required
-													maxlength={160}
-													value={d.acceptedAtLocation}
-													placeholder="Bijv. Hilversum"
-													class="w-full max-w-full text-base"
-												/>
-											</div>
+									<h2 class="font-heading text-xl font-semibold">Je offerte ondertekenen</h2>
+									<p class="mt-2 text-sm">
+										Je kiest voor <b>{activeQuote.label}</b> ({eventDate}) {#if total != null}
+											voor <b>{formatEUR(total)}</b> inclusief btw{/if}.
+									</p>
+									<input type="hidden" name="quoteId" value={activeQuote.id} />
+									<input type="hidden" name="revision" value={d.revision} />
+									<div class="mt-3 grid gap-3 sm:grid-cols-2">
+										<div class="min-w-0 space-y-1.5">
+											<Label for="acceptedByName" class="text-sm">Naam</Label>
+											<Input
+												id="acceptedByName"
+												name="acceptedByName"
+												required
+												maxlength={160}
+												value={d.acceptedByName || (d.name.startsWith('[Demo]') ? '' : d.name)}
+												class="w-full max-w-full text-base"
+											/>
 										</div>
-										<!--
+										<div class="min-w-0 space-y-1.5">
+											<Label for="acceptedAtLocation" class="text-sm"
+												>Plaats van ondertekening</Label
+											>
+											<Input
+												id="acceptedAtLocation"
+												name="acceptedAtLocation"
+												required
+												maxlength={160}
+												value={d.acceptedAtLocation}
+												placeholder="Bijv. Hilversum"
+												class="w-full max-w-full text-base"
+											/>
+										</div>
+									</div>
+									<!--
 								Rendered from termsSummaryFor(), the same helper the acceptance
 								snapshot freezes. Whatever a client reads here is literally what
 								gets stored as the thing they agreed to.
 							-->
-										<label class="mt-4 flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-											<input
-												type="checkbox"
-												name="terms"
-												value="yes"
-												required
-												class="mt-0.5 size-4 shrink-0"
-											/>
-											<span>
-												{termsBefore}<a
-													href="/terms"
-													class="underline"
-													target="_blank"
-													rel="noreferrer">{TERMS_LINK_PHRASE}</a
-												>{termsAfter}
-											</span>
-										</label>
-										<input type="hidden" name="termsVersion" value={data.termsVersion} />
-										<Button
-											type="submit"
-											disabled={submitting}
-											class="mt-4 min-h-11 w-full rounded-full whitespace-normal"
-											>Ondertekenen en akkoord geven</Button
-										>
-									</form>
-								</div>
-							</details>{/if}
+									<label class="mt-4 flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+										<input
+											type="checkbox"
+											name="terms"
+											value="yes"
+											required
+											class="mt-0.5 size-4 shrink-0"
+										/>
+										<span>
+											{termsBefore}<a
+												href="/terms"
+												class="underline"
+												target="_blank"
+												rel="noreferrer">{TERMS_LINK_PHRASE}</a
+											>{termsAfter}
+										</span>
+									</label>
+									<input type="hidden" name="termsVersion" value={data.termsVersion} />
+									<Button
+										type="submit"
+										disabled={submitting}
+										class="mt-4 min-h-11 w-full rounded-full whitespace-normal"
+										>Ondertekenen en akkoord geven</Button
+									>
+								</form>
+							</div>
+						</details>
 					{:else}
 						<details class="receipt mt-4 border-t pt-2" open={!paymentReceived}>
 							<summary

@@ -277,7 +277,7 @@ export type DealInput = {
 	createdAt?: string | null; // backfill override for past aanvragen
 };
 
-export const TERMS_VERSION = '2026-12-20-v3';
+export const TERMS_VERSION = '2026-12-20-v4';
 
 export type QuoteLineItem = {
 	description: string;
